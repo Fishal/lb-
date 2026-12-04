@@ -79,6 +79,21 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
   text-shadow:0 1px 3px rgba(0,0,0,.5);
 }
 .tr{display:flex;align-items:center;gap:8px}
+#refreshBtn{
+  width:36px;
+  height:36px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  color:var(--mute);
+  transition:all .15s;
+}
+#refreshBtn:active{transform:scale(.92)}
+#refreshBtn.spin svg{animation:spin360 .7s linear}
+@keyframes spin360{to{transform:rotate(360deg)}}
 #rulesBtn{
   width:36px;
   height:36px;
@@ -120,7 +135,7 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
   letter-spacing:.04em;
 }
 
-/* ============ TABS (Today / Weekly / Monthly) ============ */
+/* ============ TABS ============ */
 .tabs{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -149,35 +164,39 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
 .tabs button.on span{filter:none}
 .tabs button span{display:block;font-size:18px;margin-bottom:2px}
 
-/* ============ SUMMARY (Prize pool / Qualification) ============ */
-.sum{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:10px;
+/* ============ YESTERDAY WIN BUTTON ============ */
+.ywin{
+  display:block;
+  width:100%;
+  border-radius:14px;
+  padding:16px;
   margin-bottom:16px;
+  text-align:center;
+  font-weight:800;
+  font-size:14px;
+  letter-spacing:.04em;
+  color:#0a0e14;
+  background:linear-gradient(180deg,#f5c842,#d4a010);
+  border:1px solid #e0a800;
+  box-shadow:0 6px 20px -6px rgba(245,200,66,.5);
+  transition:all .15s;
   position:relative;
   z-index:2;
 }
-.sum div{
-  text-align:center;
-  border-radius:14px;
-  padding:12px 6px;
-  font-size:9px;
-  color:var(--mute);
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  background:var(--card);
-  border:1px solid var(--line);
-}
-.sum b{
+.ywin:active{transform:scale(.97)}
+.ywin .sub{
   display:block;
-  font-size:15px;
-  color:var(--text);
-  margin-top:4px;
-  letter-spacing:0;
+  font-size:10px;
+  font-weight:600;
+  color:#3a2a00;
+  margin-top:3px;
+  letter-spacing:.06em;
 }
-.sum div:nth-child(1) b{color:var(--gold)}
-.sum div:nth-child(2) b{color:var(--green)}
+.ywin .ico{
+  font-size:22px;
+  display:block;
+  margin-bottom:4px;
+}
 
 /* ============ PRIZE TIERS ============ */
 .tiers{
@@ -337,7 +356,7 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
 }
 .pd.me .base{outline:2px solid var(--green);outline-offset:2px}
 
-/* ============ LEADERBOARD LIST (serial numbers) ============ */
+/* ============ LEADERBOARD LIST ============ */
 .list{
   display:flex;
   flex-direction:column;
@@ -997,6 +1016,52 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
 }
 @keyframes blink{50%{opacity:0}}
 
+/* Yesterday modal */
+.ymodal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  z-index:60;
+  backdrop-filter:blur(4px);
+}
+.ymodal .box{
+  width:100%;
+  max-width:560px;
+  max-height:85vh;
+  overflow-y:auto;
+  background:var(--card);
+  border-radius:20px 20px 0 0;
+  border:1px solid var(--line);
+  padding:20px 18px calc(20px + env(safe-area-inset-bottom));
+  animation:slideUp .3s ease-out;
+}
+@keyframes slideUp{from{transform:translateY(30px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.ymodal .box h3{
+  font-size:15px;
+  margin-bottom:4px;
+  color:var(--gold);
+  letter-spacing:.04em;
+}
+.ymodal .box .subh{
+  font-size:10px;
+  color:var(--mute);
+  margin-bottom:16px;
+}
+.ymodal .close{
+  margin-top:16px;
+  width:100%;
+  border-radius:12px;
+  padding:12px;
+  font-weight:800;
+  color:#0a0e14;
+  background:linear-gradient(180deg,#f5c842,#d4a010);
+  transition:all .12s;
+}
+.ymodal .close:active{transform:scale(.97)}
+
 /* Yesterday */
 .yd{
   margin-top:18px;
@@ -1059,6 +1124,8 @@ html.light .ringb .av{border-color:#f0f4f8}
 html.light .nav button{background:#fff;color:#0f172a}
 html.light .skel{background:linear-gradient(90deg,#e2e8f0,#f1f5f9,#e2e8f0);background-size:200% 100%}
 html.light .sheet .box{background:#fff}
+html.light .ymodal .box{background:#fff}
+html.light .ywin{color:#fff}
 
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -1069,6 +1136,12 @@ html.light .sheet .box{background:#fff}
 <div class="top">
   <h1 id="title" class="f">Leaderboard</h1>
   <div class="tr">
+    <button id="refreshBtn" aria-label="Refresh">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+        <polyline points="21 3 21 9 15 9"/>
+      </svg>
+    </button>
     <button id="themeBtn" aria-label="Theme">☀️</button>
     <button id="rulesBtn" class="f" aria-label="Rules">?</button>
     <div class="cd f" id="cdw">Ends in<br><b id="cdv">--:--:--</b></div>
@@ -1086,6 +1159,7 @@ html.light .sheet .box{background:#fff}
 
 <div id="prof" class="prof hidden"><div class="pw" id="profBody"></div></div>
 <div id="sheet" class="sheet hidden"><div class="box"><h3>How it works</h3><div id="rulesTx" class="rules"></div><button id="sheetClose">Got it</button></div></div>
+<div id="ymodal" class="ymodal hidden"><div class="box"><h3 id="ymTitle">Yesterday's Winners</h3><div class="subh" id="ymDate"></div><div id="ymBody"></div><button class="close" id="ymClose">Close</button></div></div>
 
 <script>
 (function(){
@@ -1184,8 +1258,15 @@ function entriesFor(b){
     (b.top||[]).forEach(function(e){m[e.k]=Object.assign({e:0},m[e.k]||{},e)});
     Object.keys(m).forEach(function(k){if(b.h&&b.h[k]!=null)m[k].c=b.h[k]});
     ent=Object.keys(m).map(function(k){return m[k]}).filter(function(e){return e.c>0}).sort(function(x,y){return y.c-x.c});
-  }else if(s&&s.periods[period])ent=(s.periods[period].top||[]).slice();
-  return ent.slice(0,b.top_n||10).map(function(e,i){return Object.assign({},e,{r:i+1})});
+  }else if(s&&s.periods[period]){
+    ent=(s.periods[period].top||[]).slice();
+  }
+  if(period==="today"){
+    return ent.slice(0,b.top_n||10).map(function(e,i){return Object.assign({},e,{r:i+1})});
+  }else{
+    var topN=b.top_n||10;
+    return ent.map(function(e,i){return Object.assign({},e,{r:i+1})});
+  }
 }
 function prizeFor(e,b){
   if(period!=="today")return 0;
@@ -1206,18 +1287,37 @@ function rowCard(e,prev,top,b,i){
   d.onclick=function(){openProfile(e,e.k===myHash)};
   return d;
 }
-function addYday(box,b){
-  var y=b.yday;if(period!=="today"||!y||!y.entries||!y.entries.length)return;
-  var s=document.createElement("div");s.className="yd";
-  s.innerHTML='<div class="sech"><h3 class="f">Yesterday\'s Top</h3><span>'+esc(y.day||"")+'</span></div>';
-  y.entries.slice(0,10).forEach(function(e){
-    var r=document.createElement("div");r.className="ydr";
-    r.innerHTML='<b class="f">#'+Number(e.r)+'</b><span class="yav"></span><span class="ydn">'+esc(e.n)+'</span><span>'+N(e.c)+' OTP'+(e.rw>0?' · 🎁 '+esc(M(e.rw)):'')+'</span>';
-    r.querySelector(".yav").appendChild(mkAv(e.k,e.i,26,photoFor(e.k)));
-    s.appendChild(r);
-  });
-  box.appendChild(s);
+
+/* Yesterday modal */
+function openYesterday(){
+  var y=board&&board.yday;
+  var modal=$("ymodal");
+  var body=$("ymBody"),title=$("ymTitle"),date=$("ymDate");
+  title.textContent="Yesterday's Winners";
+  date.textContent=y&&y.day?y.day:"-";
+  body.innerHTML="";
+  if(!y||!y.entries||!y.entries.length){
+    body.innerHTML='<div class="msg">No winner data for yesterday.</div>';
+  }else{
+    var list=document.createElement("div");list.className="list";
+    y.entries.slice(0,10).forEach(function(e){
+      var r=document.createElement("div");r.className="row";
+      r.innerHTML='<div class="rn f">'+String(e.r).padStart(2,"0")+'</div><div class="ava"></div>'+
+        '<div class="who"><div class="nm f">'+esc(e.n)+'</div><div class="sb">⚡ <b>'+N(e.c)+'</b> OTP'+(e.rw>0?' · 🎁 '+esc(M(e.rw)):'')+'</div></div>'+
+        '<div class="rt">'+(e.rw>0?'<div class="pzs f">🎁 '+esc(M(e.rw))+'</div><br>':'')+'<div class="n f">'+N(e.c)+'<small>OTP</small></div></div>';
+      r.querySelector(".ava").appendChild(mkAv(e.k,e.i,42,photoFor(e.k)));
+      list.appendChild(r);
+    });
+    body.appendChild(list);
+  }
+  modal.classList.remove("hidden");
+  document.body.style.overflow="hidden";
 }
+function closeYesterday(){
+  $("ymodal").classList.add("hidden");
+  document.body.style.overflow="";
+}
+
 var THEME_KEY="lb_theme",userTheme="";
 try{userTheme=localStorage.getItem(THEME_KEY)||""}catch(e){}
 function applyTheme(){
@@ -1290,25 +1390,24 @@ function renderBoard(b){
   var s=stats(),ent=entriesFor(b);
   if(!s&&period!=="today"){box.innerHTML='<div class="msg">📊 Stats not published yet.</div>';return root}
 
-  // Summary
-  var users=ent.length,otp=ent.reduce(function(a,x){return a+x.c},0);
-  if(s&&s.periods[period]){users=s.periods[period].users;otp=Math.max(otp,s.periods[period].otp)}
-  var totalPrize=0;
-  (b.tiers||[]).forEach(function(t){totalPrize+=Number(t.reward||0)});
-  var qualCount=ent.filter(function(e){return e.c>=(b.tiers&&b.tiers[b.tiers.length-1]?b.tiers[b.tiers.length-1].min:0)}).length;
-  box.insertAdjacentHTML("beforeend",'<div class="sum f"><div>Prize pool today<b>'+esc(M(totalPrize))+'</b></div><div>Qualified<b>'+N(qualCount)+' / '+N(ent.length)+'</b></div></div>');
+  // Yesterday button
+  var yBtn=document.createElement("button");
+  yBtn.className="ywin f";
+  yBtn.innerHTML='<span class="ico">🏆</span>Yesterday\'s Winners<span class="sub">TAP TO VIEW</span>';
+  yBtn.onclick=function(){haptic();openYesterday()};
+  box.appendChild(yBtn);
 
   // Prize tiers
   var tiersEl=renderTiers(b);
   if(tiersEl.children.length)box.appendChild(tiersEl);
 
   // Podium + list
-  if(!ent.length){box.insertAdjacentHTML("beforeend",'<div class="msg">No OTP yet. Be the first! 🚀</div>');addYday(box,b);return root}
+  if(!ent.length){box.insertAdjacentHTML("beforeend",'<div class="msg">No OTP yet. Be the first! 🚀</div>');return root}
   var list=document.createElement("div");list.className="list";
   var top=ent[0].c,frag=document.createDocumentFragment();
   ent.forEach(function(e,i){frag.appendChild(rowCard(e,ent[i-1],top,b,i))});
   box.appendChild(podium(ent,b));
-  list.appendChild(frag);box.appendChild(list);addYday(box,b);
+  list.appendChild(frag);box.appendChild(list);
   return root;
 }
 
@@ -1459,6 +1558,18 @@ if(rb)rb.onclick=function(){
 };
 $("sheetClose").onclick=closeSheet;
 $("sheet").onclick=function(e){if(e.target===$("sheet"))closeSheet()};
+$("ymClose").onclick=closeYesterday;
+$("ymodal").onclick=function(e){if(e.target===$("ymodal"))closeYesterday()};
+
+/* Refresh button */
+$("refreshBtn").onclick=function(){
+  haptic();
+  var btn=$("refreshBtn");
+  btn.classList.add("spin");
+  setTimeout(function(){btn.classList.remove("spin")},700);
+  lastStamp="";
+  load();
+};
 
 function loadExtras(b){
   var jobs=[];
