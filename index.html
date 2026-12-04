@@ -790,7 +790,7 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
   z-index:2;
   font-size:22px;
   margin-top:20px;
-  word-break:break-all;
+  overflow-wrap:anywhere;
   text-shadow:0 2px 8px rgba(0,0,0,.5);
 }
 .join{
@@ -1182,6 +1182,23 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
 }
 .sheet button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b5a2e}
 
+/* ============ LIGHT THEME + YESTERDAY (LB_FULLNAME_PATCH) ============ */
+html.light{--bg:#eef6fa;--text:#06202c;--mute:#3f6678;--line:#9cc7da}
+html.light body{background:linear-gradient(180deg,#f7fcff,#e4f1f7)}
+html.light .cd,html.light .sum div,html.light .msg,html.light .sec,html.light .tot div,
+html.light .cht,html.light .sheet .box,html.light .yd{background:#fff;box-shadow:0 4px 14px rgba(10,60,90,.14)}
+html.light .tabs button:not(.on),html.light .tg button:not(.on){background:#d5eaf3;box-shadow:0 4px 0 #a9cfe0}
+html.light .cd b{color:#b45309}
+html.light .sum div:nth-child(2) b{color:#0369a1}
+html.light .sum div:nth-child(3) b{color:#047857}
+html.light .nx b,html.light .pl .c,html.light .sheet h3,html.light .bc.now .v,html.light .bc.now .d,
+html.light .tot div:nth-child(3) b{color:#9a5b00;text-shadow:none}
+html.light .skel{background:#d5eaf3}
+.hero,.circs .cr,.earns,.dockin{color:#fff}
+.yd{margin-top:22px;padding:16px;border-radius:20px;background:#0b2c3b;position:relative;z-index:2}
+.ydr{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:12px}
+.ydn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+
 /* Accessibility */
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -1222,7 +1239,7 @@ if(!tg||!tg.initData){
   return;
 }
 var tu=tg.initDataUnsafe&&tg.initDataUnsafe.user?tg.initDataUnsafe.user:null;
-var myId=tu?String(tu.id):"",myName=tu?(tu.first_name||tu.username||""):"",tgPhoto=tu&&tu.photo_url?tu.photo_url:"";
+var myId=tu?String(tu.id):"",myName=tu?[tu.first_name,tu.last_name].filter(Boolean).join(" "):"",tgPhoto=tu&&tu.photo_url?tu.photo_url:"";
 
 var $=function(id){return document.getElementById(id)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
@@ -1307,7 +1324,7 @@ function entriesFor(b){
     Object.keys(m).forEach(function(k){if(b.h&&b.h[k]!=null)m[k].c=b.h[k]});
     ent=Object.keys(m).map(function(k){return m[k]}).filter(function(e){return e.c>0}).sort(function(x,y){return y.c-x.c});
   }else if(s&&s.periods[period])ent=(s.periods[period].top||[]).slice();
-  return ent.map(function(e,i){return Object.assign({},e,{r:i+1})});
+  return ent.slice(0,b.top_n||10).map(function(e,i){return Object.assign({},e,{r:i+1})});
 }
 function prizeFor(e,b){
   if(period!=="today")return 0;
@@ -1328,6 +1345,18 @@ function rowCard(e,prev,top,b,i){
   d.onclick=function(){openProfile(e,e.k===myHash)};
   return d;
 }
+function addYday(box,b){
+  var y=b.yday;if(period!=="today"||!y||!y.entries||!y.entries.length)return;
+  var s=document.createElement("div");s.className="yd";
+  s.innerHTML='<div class="sech"><h3 class="f">Yesterday\'s Top</h3><span>'+esc(y.day||"")+'</span></div>';
+  y.entries.slice(0,10).forEach(function(e){
+    var r=document.createElement("div");r.className="ydr";
+    r.innerHTML='<b class="f">#'+Number(e.r)+'</b><span class="yav"></span><span class="ydn">'+esc(e.n)+'</span><span>'+N(e.c)+' OTP'+(e.rw>0?' · 🎁 '+esc(M(e.rw)):'')+'</span>';
+    r.querySelector(".yav").appendChild(mkAv(e.k,e.i,30,photoFor(e.k)));
+    s.appendChild(r);
+  });
+  box.appendChild(s);
+}
 function renderBoard(b){
   var root=document.createDocumentFragment(),box=document.createElement("div");root.appendChild(box);
   if(!b.enabled){box.innerHTML='<div class="msg">🔒 Leaderboard is closed.<br>Check back later.</div>';return root}
@@ -1336,16 +1365,16 @@ function renderBoard(b){
   var users=ent.length,otp=ent.reduce(function(a,x){return a+x.c},0),earn=ent.reduce(function(a,x){return a+(x.e||0)},0);
   if(s&&s.periods[period]){users=s.periods[period].users;otp=Math.max(otp,s.periods[period].otp);earn=s.periods[period].earn}
   box.insertAdjacentHTML("beforeend",'<div class="sum f"><div>Players<b>'+N(users)+'</b></div><div>Total OTP<b>'+N(otp)+'</b></div><div>Total Earn<b>'+esc(M(earn))+'</b></div></div>');
-  if(!ent.length){box.insertAdjacentHTML("beforeend",'<div class="msg">No OTP in this period yet.<br>Be the first on the board! 🚀</div>');return root}
+  if(!ent.length){box.insertAdjacentHTML("beforeend",'<div class="msg">No OTP in this period yet.<br>Be the first on the board! 🚀</div>');addYday(box,b);return root}
   var list=document.createElement("div");list.className="list";
   var top=ent[0].c,frag=document.createDocumentFragment();
   ent.forEach(function(e,i){frag.appendChild(rowCard(e,ent[i-1],top,b,i))});
-  list.appendChild(frag);box.appendChild(list);
+  list.appendChild(frag);box.appendChild(list);addYday(box,b);
   return root;
 }
 
 function renderDock(b){
-  var name=myName||"You",init=(name[0]||"?").toUpperCase();
+  var name=myName||"You",init=(Array.from(name)[0]||"?").toUpperCase();
   $("dAv").replaceChildren(mkAv(myHash||"me",init,40,b.show_photos?(tgPhoto||avatars[myHash]||ownPhoto):""));
   $("dName").textContent=name;
   if(!myId){$("dHint").textContent="Open from Telegram to see your rank";return}
@@ -1359,7 +1388,7 @@ function renderDock(b){
   else if(r>0)$("dHint").textContent="+"+N(Math.max(1,(h[b.order[r-2]]||0)-c+1))+" OTP → #"+(r-1);
   else $("dHint").textContent="Keep going!";
 }
-$("dMid").onclick=$("dEarn").onclick=function(){if(!myHash)return;haptic();openProfile({k:myHash,n:myName||"You",i:((myName||"Y")[0]).toUpperCase(),s:""},true)};
+$("dMid").onclick=$("dEarn").onclick=function(){if(!myHash)return;haptic();openProfile({k:myHash,n:myName||"You",i:Array.from(myName||"Y")[0].toUpperCase(),s:""},true)};
 
 function openProfile(e,isMe){
   profEntry=e;profData=null;profMetric="otp";
@@ -1383,7 +1412,7 @@ function renderProfile(e,p,isMe,loading){
   var rank=(b&&b.order)?b.order.indexOf(e.k)+1:0;
   var all=p?Math.max(p.all,today):today,d7=p?Math.max(p.d7,today):today;
   var earnT=p?p.earn_today:0,earnA=p?p.earn_all:0;
-  var name=isMe?(myName||e.n):e.n,init=isMe?((myName||"Y")[0]).toUpperCase():e.i;
+  var name=isMe?(myName||e.n):e.n,init=isMe?Array.from(myName||"Y")[0].toUpperCase():e.i;
   var plats=p&&p.plats?p.plats:[],sum=plats.reduce(function(a,x){return a+x.c},0);
   var join="";
   if(p&&p.j){
@@ -1446,6 +1475,7 @@ setInterval(tick,1000);
 function renderAll(){
   var b=board;if(!b)return;
   closesAt=b.closes_at?Date.parse(b.closes_at):0;
+  document.documentElement.classList.toggle("light",b.theme==="light");
   $("title").textContent=b.title||"Today Leaderboard";
   tick();renderTabs();
   $("content").replaceChildren(renderBoard(b));
