@@ -1199,6 +1199,51 @@ html.light .skel{background:#d5eaf3}
 .ydr{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:12px}
 .ydn{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 
+/* ============ PREMIUM UI: PODIUM + CROWNS + THEME SWITCH ============ */
+.top h1{min-width:0;flex:1;font-size:18px;line-height:1.3}
+.tr{gap:8px;flex-shrink:0}
+#themeBtn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:17px;
+  background:linear-gradient(180deg,#1e6a8a,#0e3547);box-shadow:0 4px 0 #051e2b,0 6px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+#themeBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #051e2b}
+.podium{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin:4px 0 20px}
+.pd{min-width:0;text-align:center;cursor:pointer;transition:transform .15s}
+.pd:active{transform:scale(.96)}
+.pd.empty{cursor:default;opacity:.55}
+.pd .crown{display:block;width:46px;height:34px;margin:0 auto -7px;position:relative;z-index:3;
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));animation:bob 2.6s ease-in-out infinite}
+.pd.p1 .crown{width:66px;height:49px;margin-bottom:-10px;filter:drop-shadow(0 0 10px rgba(251,191,36,.85))}
+.pd.p2 .crown{animation-delay:.4s}.pd.p3 .crown{animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+.pd .pav{width:max-content;margin:0 auto;padding:3px;border-radius:50%;position:relative;z-index:2}
+.pd.p1 .pav{background:conic-gradient(#fff3b0,#f59e0b,#fff3b0,#b45309,#fff3b0);box-shadow:0 0 28px rgba(251,191,36,.6)}
+.pd.p2 .pav{background:conic-gradient(#fff,#94a3b8,#fff,#64748b,#fff);box-shadow:0 0 18px rgba(203,213,225,.45)}
+.pd.p3 .pav{background:conic-gradient(#ffe0c2,#ea7a2f,#ffe0c2,#9a3412,#ffe0c2);box-shadow:0 0 18px rgba(234,122,47,.45)}
+.pd .base{margin-top:-14px;padding:22px 6px 12px;border-radius:18px 18px 14px 14px;color:#fff;border:1px solid rgba(255,255,255,.18)}
+.pd.p1 .base{min-height:150px;background:linear-gradient(180deg,#f7b928,#a85a06);box-shadow:0 6px 0 #6b3a06,0 14px 28px -8px rgba(245,158,11,.6)}
+.pd.p2 .base{min-height:128px;background:linear-gradient(180deg,#7d8da6,#3b475c);box-shadow:0 6px 0 #242d3d,0 12px 24px -10px rgba(0,0,0,.6)}
+.pd.p3 .base{min-height:116px;background:linear-gradient(180deg,#cf6a2c,#7a2e0c);box-shadow:0 6px 0 #4a1a05,0 12px 24px -10px rgba(0,0,0,.6)}
+.pd .pnm{font-size:12px;line-height:1.3;min-height:31px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.pd .pc{font-size:22px;line-height:1.2;text-shadow:0 2px 4px rgba(0,0,0,.4)}
+.pd.p1 .pc{font-size:27px}
+.pd .pc small{font-size:9px;margin-left:3px;opacity:.85}
+.pd .pe{font-size:10.5px;opacity:.95}
+.pd .pz{display:inline-block;margin-top:5px;padding:2px 7px;border-radius:99px;font-size:10px;background:rgba(0,0,0,.28)}
+.pd.me .base{outline:2px solid #6dffb4;outline-offset:2px}
+.sum div{border:1px solid rgba(120,200,230,.16)}
+
+/* Light mode */
+html.light #themeBtn,html.light #rulesBtn{background:#fff;color:#0b3a52;box-shadow:0 4px 0 #b4d3e1,0 6px 12px rgba(10,60,90,.14)}
+html.light .top h1{background-image:linear-gradient(135deg,#047857,#0369a1 55%,#7e22ce);filter:none;text-shadow:none}
+html.light .tabs button.on{color:#04261b}
+html.light .sum div{border-color:#d3e7f0;color:#3f6678}
+html.light body::before{opacity:.25}
+html.light .prof{background:#eef6fa}
+html.light .pd.empty .base{color:#fff}
+
+@media (prefers-reduced-motion:reduce){.pd .crown{animation:none}}
+
+@media (max-width:370px){.top h1{font-size:14px;letter-spacing:.02em}.top{gap:6px}.tr{gap:6px}#themeBtn,#rulesBtn{width:34px;height:34px}.cd{padding:5px 7px;font-size:9.5px}.cd b{font-size:12px}}
+
 /* Accessibility */
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -1209,6 +1254,7 @@ html.light .skel{background:#d5eaf3}
 <div class="top">
   <h1 id="title" class="f">Today Leaderboard</h1>
   <div class="tr">
+    <button id="themeBtn" aria-label="Dark or light mode">☀️</button>
     <button id="rulesBtn" class="f" aria-label="Rules">?</button>
     <div class="cd f" id="cdw">Day ends in<br><b id="cdv">--:--:--</b></div>
   </div>
@@ -1357,6 +1403,53 @@ function addYday(box,b){
   });
   box.appendChild(s);
 }
+var THEME_KEY="lb_theme",userTheme="";
+try{userTheme=localStorage.getItem(THEME_KEY)||""}catch(e){}
+function applyTheme(){
+  var t=userTheme||(board&&board.theme)||"dark",light=t==="light";
+  document.documentElement.classList.toggle("light",light);
+  $("themeBtn").textContent=light?"🌙":"☀️";
+  var c=light?"#eef6fa":"#020a10";
+  try{tg.setHeaderColor(c);tg.setBackgroundColor(c)}catch(e){}
+}
+$("themeBtn").onclick=function(){
+  userTheme=document.documentElement.classList.contains("light")?"dark":"light";
+  try{localStorage.setItem(THEME_KEY,userTheme)}catch(e){}
+  haptic();applyTheme();
+};
+applyTheme();
+
+/* Rank 1, 2, 3 : tin dhoroner mukut */
+function crown(r){
+  var c=[["#fff3a6","#f59e0b","#92400e"],["#ffffff","#a9b8cc","#475569"],["#ffd7b0","#e0762f","#7c2d12"]][r-1];
+  var shape=[
+    "M6 40 L3 12 L17 24 L22 8 L32 21 L40 3 L48 21 L58 8 L63 24 L77 12 L74 40 Z",
+    "M8 40 L5 11 L24 25 L40 5 L56 25 L75 11 L72 40 Z",
+    "M8 40 L6 18 Q17 32 26 20 Q33 8 40 8 Q47 8 54 20 Q63 32 74 18 L72 40 Z"][r-1];
+  var tips=[[[3,12],[22,8],[40,3],[58,8],[77,12]],[[5,11],[40,5],[75,11]],[[6,18],[40,8],[74,18]]][r-1];
+  var gem=["#ef4444","#38bdf8","#34d399"][r-1],id="cg"+r;
+  return '<svg class="crown" viewBox="0 0 80 59" aria-hidden="true"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c[0]+'"/><stop offset="1" stop-color="'+c[1]+'"/></linearGradient></defs>'+
+   '<g transform="translate(0 4)"><path d="'+shape+'" fill="url(#'+id+')" stroke="'+c[2]+'" stroke-width="2" stroke-linejoin="round"/>'+
+   '<rect x="8" y="40" width="64" height="11" rx="4" fill="url(#'+id+')" stroke="'+c[2]+'" stroke-width="2"/>'+
+   tips.map(function(t){return '<circle cx="'+t[0]+'" cy="'+t[1]+'" r="3.6" fill="'+c[0]+'" stroke="'+c[2]+'" stroke-width="1.5"/>'}).join("")+
+   '<circle cx="40" cy="31" r="5" fill="'+gem+'" stroke="#fff" stroke-width="1.5"/><circle cx="22" cy="45.5" r="2.6" fill="'+gem+'"/><circle cx="40" cy="45.5" r="2.6" fill="#fff"/><circle cx="58" cy="45.5" r="2.6" fill="'+gem+'"/></g></svg>';
+}
+function podium(ent,b){
+  var w=document.createElement("div");w.className="podium f";
+  [2,1,3].forEach(function(r){
+    var e=ent[r-1],d=document.createElement("div");
+    d.className="pd p"+r+(!e?" empty":"")+(e&&myHash&&e.k===myHash?" me":"");
+    var pz=e?prizeFor(e,b):0;
+    d.innerHTML=crown(r)+'<div class="pav"></div><div class="base"><div class="pnm">'+(e?esc(e.n):"Waiting…")+'</div>'+
+      '<div class="pc">'+(e?N(e.c):"-")+'<small>OTP</small></div>'+
+      (e?'<div class="pe">'+esc(M(e.e))+'</div>':"")+(pz>0?'<div class="pz">🎁 '+esc(M(pz))+'</div>':"")+'</div>';
+    var size=r===1?72:56;
+    d.querySelector(".pav").appendChild(e?mkAv(e.k,e.i,size,photoFor(e.k)):mkAv("empty"+r,String(r),size,""));
+    if(e)d.onclick=function(){haptic();openProfile(e,e.k===myHash)};
+    w.appendChild(d);
+  });
+  return w;
+}
 function renderBoard(b){
   var root=document.createDocumentFragment(),box=document.createElement("div");root.appendChild(box);
   if(!b.enabled){box.innerHTML='<div class="msg">🔒 Leaderboard is closed.<br>Check back later.</div>';return root}
@@ -1368,7 +1461,8 @@ function renderBoard(b){
   if(!ent.length){box.insertAdjacentHTML("beforeend",'<div class="msg">No OTP in this period yet.<br>Be the first on the board! 🚀</div>');addYday(box,b);return root}
   var list=document.createElement("div");list.className="list";
   var top=ent[0].c,frag=document.createDocumentFragment();
-  ent.forEach(function(e,i){frag.appendChild(rowCard(e,ent[i-1],top,b,i))});
+  ent.forEach(function(e,i){if(i>2)frag.appendChild(rowCard(e,ent[i-1],top,b,i))});
+  box.appendChild(podium(ent,b));
   list.appendChild(frag);box.appendChild(list);addYday(box,b);
   return root;
 }
@@ -1475,7 +1569,7 @@ setInterval(tick,1000);
 function renderAll(){
   var b=board;if(!b)return;
   closesAt=b.closes_at?Date.parse(b.closes_at):0;
-  document.documentElement.classList.toggle("light",b.theme==="light");
+  applyTheme();
   $("title").textContent=b.title||"Today Leaderboard";
   tick();renderTabs();
   $("content").replaceChildren(renderBoard(b));
