@@ -261,6 +261,27 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
 .pd.p1 .pav{background:linear-gradient(135deg,#f5c842,#d4a010);box-shadow:0 0 20px rgba(245,200,66,.5)}
 .pd.p2 .pav{background:linear-gradient(135deg,#c0c8d8,#8898b0);box-shadow:0 0 14px rgba(192,200,216,.3)}
 .pd.p3 .pav{background:linear-gradient(135deg,#e0a060,#b07030);box-shadow:0 0 14px rgba(224,160,96,.3)}
+.pd .num{
+  position:absolute;
+  left:50%;
+  bottom:-7px;
+  transform:translateX(-50%);
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  font-size:12px;
+  font-weight:800;
+  line-height:1;
+  color:#0a0e14;
+  border:2px solid var(--bg);
+  box-shadow:0 2px 6px rgba(0,0,0,.45);
+  z-index:3;
+}
+.pd.p1 .num{width:26px;height:26px;bottom:-9px;font-size:14px;background:linear-gradient(180deg,#ffe680,#e0a800)}
+.pd.p2 .num{background:linear-gradient(180deg,#f4f7fc,#9aa8c0)}
+.pd.p3 .num{background:linear-gradient(180deg,#ffd0a0,#d08040)}
 .pd .base{
   margin-top:-10px;
   padding:18px 6px 10px;
@@ -941,6 +962,41 @@ button{font-family:inherit;cursor:pointer;border:0;outline:0}
 }
 .sheet button:active{transform:scale(.97)}
 
+/* Rules quote block + typing */
+.sheet .rules{max-height:55vh;overflow-y:auto;white-space:normal}
+.quote{
+  position:relative;
+  margin-bottom:8px;
+  padding:10px 34px 10px 14px;
+  border-radius:10px;
+  border-left:4px solid var(--gold);
+  background:var(--card2);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-weight:600;
+}
+.quote:last-child{margin-bottom:0}
+.quote::after{
+  content:"\201D";
+  position:absolute;
+  top:4px;
+  right:12px;
+  font:800 26px/1 Georgia,serif;
+  color:var(--gold);
+  opacity:.45;
+}
+.quote .rest{visibility:hidden}
+.quote .cur{
+  display:inline-block;
+  width:2px;
+  height:1em;
+  margin-right:-2px;
+  vertical-align:-2px;
+  background:var(--gold);
+  animation:blink .7s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0}}
+
 /* Yesterday */
 .yd{
   margin-top:18px;
@@ -1204,6 +1260,7 @@ function podium(ent,b){
       (e?'<div class="pe">'+esc(M(e.e))+'</div>':"")+(pz>0?'<div class="pz">🎁 '+esc(M(pz))+'</div>':"")+'</div>';
     var size=r===1?68:52;
     d.querySelector(".pav").appendChild(e?mkAv(e.k,e.i,size,photoFor(e.k)):mkAv("empty"+r,String(r),size,""));
+    if(e)d.querySelector(".pav").insertAdjacentHTML("beforeend",'<span class="num">'+r+'</span>');
     if(e)d.onclick=function(){haptic();openProfile(e,e.k===myHash)};
     w.appendChild(d);
   });
@@ -1364,13 +1421,44 @@ function renderAll(){
   renderDock(b);
   if(profEntry&&!$("prof").classList.contains("hidden")&&profEntry.k)renderProfile(profEntry,profData,profEntry.k===myHash,false);
 }
+var typeTimer=0;
+function splitChars(s){
+  if(window.Intl&&Intl.Segmenter)return Array.from(new Intl.Segmenter().segment(s),function(x){return x.segment});
+  return Array.from(s);
+}
+function typeRules(text){
+  clearTimeout(typeTimer);
+  var box=$("rulesTx");box.innerHTML="";
+  var still=window.matchMedia&&window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+  var lines=String(text).split(/\r?\n/).filter(function(l){return l.trim()}).map(function(l){
+    var q=document.createElement("blockquote");q.className="quote";
+    var done=document.createElement("span"),cur=document.createElement("span"),rest=document.createElement("span");
+    cur.className="cur";rest.className="rest";
+    if(still)done.textContent=l;else rest.textContent=l;
+    q.appendChild(done);q.appendChild(rest);box.appendChild(q);
+    return {q:q,done:done,cur:cur,rest:rest,ch:splitChars(l)};
+  });
+  if(still)return;
+  var li=0,ci=0;
+  (function step(){
+    var x=lines[li];if(!x)return;
+    ci++;
+    x.done.textContent=x.ch.slice(0,ci).join("");
+    x.rest.textContent=x.ch.slice(ci).join("");
+    x.q.insertBefore(x.cur,x.rest);
+    if(ci<x.ch.length){typeTimer=setTimeout(step,35);return}
+    li++;ci=0;
+    if(li<lines.length){typeTimer=setTimeout(function(){x.cur.remove();step()},300)}
+  })();
+}
+function closeSheet(){clearTimeout(typeTimer);$("sheet").classList.add("hidden")}
 var rb=$("rulesBtn");
 if(rb)rb.onclick=function(){
-  $("rulesTx").textContent=(board&&board.rules)?board.rules:"Receive OTPs to climb the board. Prizes are paid automatically when the day ends.";
   $("sheet").classList.remove("hidden");
+  typeRules((board&&board.rules)?board.rules:"Receive OTPs to climb the board. Prizes are paid automatically when the day ends.");
 };
-$("sheetClose").onclick=function(){$("sheet").classList.add("hidden")};
-$("sheet").onclick=function(e){if(e.target===$("sheet"))$("sheet").classList.add("hidden")};
+$("sheetClose").onclick=closeSheet;
+$("sheet").onclick=function(e){if(e.target===$("sheet"))closeSheet()};
 
 function loadExtras(b){
   var jobs=[];
