@@ -17,7 +17,6 @@ const firebaseConfig = {
   authDomain: "otp-leaderboard.firebaseapp.com",
   projectId: "otp-leaderboard"
 };
-// ⚠️ এখানে আর কোনো ইমেইল/পাসওয়ার্ড নেই। অ্যাডমিন লগইন ফর্ম দিয়ে ঢুকতে হবে।
 </script>
 <style>
   :root{
@@ -49,8 +48,23 @@ const firebaseConfig = {
     padding-top:calc(12px + env(safe-area-inset-top));
     line-height:1.5;
     -webkit-font-smoothing:antialiased;
+    user-select:none;
+    -webkit-user-select:none;
   }
   .wrap{max-width:760px;margin:auto}
+
+  /* Access Restricted Screen */
+  #restricted {
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 2000; color: #fff; padding: 20px; text-align: center;
+  }
+  #restricted h2 {
+    font-size: 24px; margin-top: 16px; font-weight: 800;
+  }
+  #restricted p {
+    color: var(--mut); font-size: 14px; margin-top: 8px; max-width: 320px;
+  }
 
   /* Header */
   header{
@@ -107,12 +121,13 @@ const firebaseConfig = {
     box-shadow:0 8px 32px rgba(0,0,0,0.4);
   }
 
-  /* iOS: ফন্ট ১৬px না হলে ইনপুটে ট্যাপ করলে পেজ জুম হয়ে যায় */
   input,textarea{
     font:inherit;font-size:16px;width:100%;border:2px solid var(--line);
     border-radius:12px;padding:12px 14px;background:rgba(0,0,0,0.2);
     color:var(--ink);outline:none;transition:all .2s;
     -webkit-appearance:none;appearance:none;
+    user-select:text;
+    -webkit-user-select:text;
   }
   input:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-glow)}
   input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
@@ -204,7 +219,7 @@ const firebaseConfig = {
   /* Empty State */
   .empty{text-align:center;color:var(--mut);padding:40px 10px;font-weight:600;font-size:14px}
 
-  /* Modal / Bottom Sheet (iOS এ ওভারলে ট্যাপ ধরার জন্য cursor:pointer) */
+  /* Modal / Bottom Sheet */
   .ov{
     position:fixed;inset:0;background:rgba(0,0,0,0.8);cursor:pointer;
     -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
@@ -247,6 +262,13 @@ const firebaseConfig = {
 </style>
 </head>
 <body>
+
+<!-- Access Restricted Screen (shown when opened outside Telegram) -->
+<div id="restricted" hidden>
+  <div style="font-size:72px;line-height:1">🔒</div>
+  <h2>Access Restricted</h2>
+  <p>Open this leaderboard from the bot inside Telegram.</p>
+</div>
 
 <!-- Loading Screen -->
 <div id="loader">
@@ -302,6 +324,27 @@ const firebaseConfig = {
 <div id="toast" hidden></div>
 
 <script>
+// ==================== TELEGRAM-ONLY GATE ====================
+(function() {
+  const tg = window.Telegram && window.Telegram.WebApp;
+  const isTelegram = !!(tg && tg.initDataUnsafe && tg.initDataUnsafe.user);
+  const urlParams = new URLSearchParams(window.location.search);
+  const hasTgParam = urlParams.has('tgWebAppData') || urlParams.has('tgWebAppVersion');
+
+  if (!isTelegram && !hasTgParam) {
+    document.getElementById('restricted').hidden = false;
+    document.getElementById('loader').hidden = true;
+    document.getElementById('login').hidden = true;
+    document.getElementById('app').hidden = true;
+    document.body.style.overflow = 'hidden';
+    // পুরো DOM রিমুভ না করে শুধু ব্লক
+    document.documentElement.style.pointerEvents = 'none';
+    document.getElementById('restricted').style.pointerEvents = 'auto';
+    throw new Error('Telegram-only access');
+  }
+})();
+// ==================== END GATE ====================
+
 const $ = id => document.getElementById(id);
 const tg = window.Telegram && Telegram.WebApp;
 try {
@@ -310,8 +353,44 @@ try {
     if (tg.setHeaderColor) tg.setHeaderColor('#0b0f19');
     if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0f19');
     if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+    if (tg.enableClosingConfirmation) tg.enableClosingConfirmation();
   }
 } catch (e) {}
+
+// ==================== ANTI-INSPECT / ANTI-COPY ====================
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  // Block Ctrl+U, Ctrl+S, Ctrl+Shift+I/J/C, F12
+  if (e.ctrlKey && ['u','U','s','S'].includes(e.key)) { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.shiftKey && ['i','I','j','J','c','C'].includes(e.key)) { e.preventDefault(); return false; }
+  if (e.key === 'F12') { e.preventDefault(); return false; }
+  if (e.key === 'F11') { e.preventDefault(); return false; }
+  if (e.ctrlKey && e.shiftKey && e.key === 'K') { e.preventDefault(); return false; }
+  // Block Ctrl+A (select all) on body
+  if (e.ctrlKey && e.key === 'a') { e.preventDefault(); return false; }
+});
+document.addEventListener('dragstart', e => e.preventDefault());
+document.addEventListener('selectstart', e => {
+  if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
+    e.preventDefault();
+  }
+});
+// Detect devtools open (debounce)
+let devtoolsOpen = false;
+setInterval(() => {
+  const threshold = 160;
+  const wDiff = window.outerWidth - window.innerWidth > threshold;
+  const hDiff = window.outerHeight - window.innerHeight > threshold;
+  if (wDiff || hDiff) {
+    if (!devtoolsOpen) {
+      devtoolsOpen = true;
+      document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#0b0f19;color:#ef4444;font-weight:800;font-size:18px;text-align:center;padding:20px">⛔ Developer tools detected. Please close it and reload.</div>';
+    }
+  } else {
+    devtoolsOpen = false;
+  }
+}, 1000);
+// ==================== END ANTI-INSPECT ====================
 
 // Utilities
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -339,7 +418,6 @@ function toast(m) {
   clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500);
 }
 
-// iOS এ clipboard API অনেক সময় কাজ করে না, তাই ফলব্যাক আলাদা করে লেখা
 function copy(v) {
   const fallback = () => {
     try {
@@ -383,7 +461,7 @@ function visible() {
   }).sort((a, b) => b.created - a.created);
 }
 
-// Avatar: wd_users থেকে ছবি, না থাকলে নামের প্রথম অক্ষর
+// Avatar
 const initial = name => ((name || "U").trim().charAt(0).toUpperCase() || "U");
 const avatar = (uid, name, cls = "") => {
   const u = users[uid];
@@ -395,7 +473,6 @@ const avatar = (uid, name, cls = "") => {
 
 const line = (label, v) => `<div class="kv"><label>${label}</label><code>${esc(v)}</code><button class="copy" data-copy="${esc(v)}">Copy</button></div>`;
 
-// নাম ও ইউজারনেম: আগে wd_users (আসল নাম), তারপর রিকোয়েস্টের নাম
 const nameOf = r => { const u = users[r.uid] || {}; return u.name || (r.name && r.name !== "User" ? r.name : "") || r.name || "User"; };
 const unameOf = r => { const u = users[r.uid] || {}; return u.username || r.username || ""; };
 
@@ -445,7 +522,6 @@ function render() {
   needUsers(rows.map(r => r.uid));
 }
 
-// প্রতিটা দেখানো ইউজারের প্রোফাইল (নাম/ছবি) লাইভ শোনা
 const asked = new Set();
 function needUsers(ids) {
   [...new Set(ids)].forEach(u => {
@@ -456,7 +532,6 @@ function needUsers(ids) {
   });
 }
 
-// Actions
 async function send(a) {
   toast("⏳ Processing...");
   try {
@@ -473,7 +548,6 @@ async function send(a) {
   } catch (e) { fail(e); }
 }
 
-// Sheets
 const openSheet = h => { $("sheet").innerHTML = h + `<button class="mt" style="width:100%;background:rgba(255,255,255,0.1);color:#fff" data-close>Close</button>`; $("ov").hidden = false; };
 const closeSheet = () => $("ov").hidden = true;
 
@@ -520,7 +594,6 @@ function settingsSheet() {
     ${me ? `<p class="times" style="margin-top:12px">Logged in: ${esc(me.email || "")}<br>Firebase UID: <code>${esc(me.uid)}</code></p>` : ""}`);
 }
 
-// Search & Data
 async function deepSearch() {
   const q = $("q").value.trim();
   if (!q) { found = null; return render(); }
@@ -546,7 +619,6 @@ function start() {
   watchRecent();
 }
 
-// Event Listeners
 document.addEventListener("click", e => {
   if (e.target === $("ov")) return closeSheet();
   const b = e.target.closest("button,[data-user]"); if (!b) return;
@@ -571,7 +643,6 @@ document.addEventListener("click", e => {
 $("q").addEventListener("input", () => { found = null; render(); });
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") deepSearch(); });
 
-// ---------------------------------------------------------------- Login (iOS-friendly)
 const AUTH_MSG = {
   "auth/invalid-credential": "Email ba password vul. (Firebase Console → Authentication → Users এ এই email আছে কিনা দেখুন)",
   "auth/wrong-password": "Password vul",
@@ -599,7 +670,7 @@ async function doLogin() {
   const btn = $("l_go"); btn.disabled = true; btn.textContent = "Logging in...";
   try {
     await auth.signInWithEmailAndPassword(em, pw);
-    try { localStorage.setItem("wd_email", em); } catch (e) {}   // শুধু ইমেইল মনে রাখে, পাসওয়ার্ড না
+    try { localStorage.setItem("wd_email", em); } catch (e) {}
     $("l_pw").value = "";
   } catch (e) {
     $("l_err").textContent = AUTH_MSG[e.code] || (e.code ? e.code + ": " : "") + (e.message || "Login failed");
@@ -628,7 +699,6 @@ function boot() {
   firebase.initializeApp(firebaseConfig);
   auth = firebase.auth();
   db = firebase.firestore();
-  // iOS Telegram WebView এ WebSocket/stream অনেক সময় আটকে যায়, তাই long polling
   try { db.settings({ experimentalForceLongPolling: true, merge: true }); } catch (e) {}
 
   $("l_go").addEventListener("click", doLogin);
@@ -639,7 +709,6 @@ function boot() {
     p.type = show ? "text" : "password"; $("l_eye").textContent = show ? "Hide" : "Show";
   });
 
-  // iOS এ IndexedDB আটকে গেলে ৭ সেকেন্ড পর লগইন ফর্ম দেখাবে (লোডারে আটকে থাকবে না)
   setTimeout(() => { if (!authSettled) showLogin(); }, 7000);
 
   const P = firebase.auth.Auth.Persistence;
