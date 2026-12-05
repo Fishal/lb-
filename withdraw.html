@@ -14,6 +14,12 @@ const firebaseConfig = {
   authDomain: "otp-leaderboard.firebaseapp.com",
   projectId: "otp-leaderboard"
 };
+
+// ==========================================
+// আপনার অ্যাডমিন ইমেইল এবং পাসওয়ার্ড
+const ADMIN_EMAIL = "fi008024@gmail.com"; 
+const ADMIN_PASS = "Fahim030"; 
+// ==========================================
 </script>
 <style>
   :root{
@@ -59,6 +65,19 @@ const firebaseConfig = {
   }
   .hbtn:active{transform:scale(.95);background:rgba(255,255,255,0.2)}
 
+  /* Loading Screen */
+  #loader {
+    position: fixed; inset: 0; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    z-index: 1000; color: #fff;
+  }
+  .spinner {
+    width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.1);
+    border-top-color: var(--pri); border-radius: 50%; animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
   /* Cards & Panels */
   .panel{
     background:rgba(31,41,55,0.7);
@@ -70,8 +89,6 @@ const firebaseConfig = {
     box-shadow:0 8px 32px rgba(0,0,0,0.3);
   }
 
-  /* Login */
-  #login h2{font-size:18px;margin-bottom:14px;color:#fff}
   input,textarea{
     font:inherit;width:100%;border:2px solid var(--line);
     border-radius:12px;padding:12px 14px;background:rgba(0,0,0,0.2);
@@ -195,26 +212,24 @@ const firebaseConfig = {
   /* Animations */
   @keyframes fadeIn{from{opacity:0}}
   @keyframes slideUp{from{transform:translateY(20px);opacity:0}}
-  @keyframes up{from{transform:translateY(40px);opacity:0}}
   
   [hidden]{display:none!important}
   @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+
+<!-- Loading Screen -->
+<div id="loader">
+  <div class="spinner"></div>
+  <p>Connecting to Secure Server...</p>
+</div>
+
 <div class="wrap">
   <header>
     <h1>💸 Withdraw Manager<small>Send Otp Get Money · Admin</small></h1>
     <button class="hbtn" id="setBtn" hidden>⚙️</button>
   </header>
-
-  <!-- Login Screen -->
-  <form class="panel" id="login" hidden>
-    <h2>🔐 Admin Login</h2>
-    <input id="em" type="email" placeholder="Admin email" autocomplete="username" required>
-    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" class="mt" required>
-    <button class="b-pri mt" style="width:100%">Login to Dashboard</button>
-  </form>
 
   <!-- Main App -->
   <div id="app" hidden>
@@ -469,20 +484,37 @@ document.addEventListener("click", e => {
 
 $("q").addEventListener("input", () => { found = null; render(); });
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") deepSearch(); });
-$("login").addEventListener("submit", e => {
-  e.preventDefault();
-  firebase.auth().signInWithEmailAndPassword($("em").value.trim(), $("pw").value).catch(() => toast("❌ Invalid credentials"));
-});
 
-// Init Firebase
+// Init Firebase & Auto Login
 if (firebaseConfig.apiKey.startsWith("PASTE")) {
-  toast("⚠️ Configure firebaseConfig in withdraw.html"); $("login").hidden = false;
+  toast("⚠️ Configure firebaseConfig in withdraw.html"); 
 } else {
   firebase.initializeApp(firebaseConfig);
   db = firebase.firestore();
+  
+  // Auto Login Logic
   firebase.auth().onAuthStateChanged(u => {
-    $("login").hidden = !!u; $("app").hidden = !u; $("setBtn").hidden = !u;
-    if (u) start();
+    if (u) {
+      // লগইন সফল হলে
+      $("loader").hidden = true;
+      $("app").hidden = false; 
+      $("setBtn").hidden = false;
+      start();
+    } else {
+      // লগইন না থাকলে অটো লগইন ট্রাই করবে
+      if (ADMIN_EMAIL === "your_admin_email@gmail.com") {
+        $("loader").innerHTML = "<p style='color:#ef4444;font-weight:bold;padding:20px;text-align:center'>⚠️ HTML ফাইলে ADMIN_EMAIL এবং ADMIN_PASS সেট করুন!</p>";
+        return;
+      }
+      
+      firebase.auth().signInWithEmailAndPassword(ADMIN_EMAIL, ADMIN_PASS)
+        .then(() => {
+          // লগইন সফল হলে onAuthStateChanged আবার ট্রিগার হবে এবং অ্যাপ ওপেন হবে
+        })
+        .catch((error) => {
+          $("loader").innerHTML = `<p style='color:#ef4444;font-weight:bold;padding:20px;text-align:center'>❌ Login Failed: ${error.message}<br><br>ইমেইল এবং পাসওয়ার্ড চেক করুন।</p>`;
+        });
+    }
   });
 }
 </script>
