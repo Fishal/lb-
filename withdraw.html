@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Withdraw Manager</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ⬇️ আপনার index.html এর firebaseConfig এখানে বসান */
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "PASTE_PROJECT.firebaseapp.com",
+  projectId: "PASTE_PROJECT",
+  appId: "PASTE_APP_ID"
+};
+</script>
+<style>
+:root{--bg1:#5b5fc7;--bg2:#6b3f86;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#4f46e5;--ok:#10b981;--pen:#f59e0b;--no:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;min-height:100vh;padding:12px 12px 40px}
+.wrap{max-width:760px;margin:auto}
+.panel{background:#f8f8fd;border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 10px 30px #1e1b4b33}
+header{display:flex;align-items:center;gap:10px;color:#fff;padding:4px 2px 14px}
+header h1{font-size:19px;flex:1}header small{display:block;font-weight:500;opacity:.85;font-size:12px}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:#eef2ff;color:var(--pri)}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}
+.hbtn{background:#ffffff2b;color:#fff;padding:9px 12px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:99px;font-size:13px;padding:8px 14px}
+.chip.on{background:linear-gradient(135deg,#6366f1,#4f46e5);border-color:#4f46e5;color:#fff;box-shadow:0 6px 14px #4f46e555}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.stat{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:14px;padding:10px 12px;box-shadow:0 4px 12px #0f172a0d}
+.stat span{font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.06em}.stat b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.stat i{font-style:normal;font-size:12px;color:var(--mut);font-weight:600}
+input,textarea{font:inherit;width:100%;border:2px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink);outline:0}
+input:focus,textarea:focus{border-color:var(--pri)}
+.row{display:flex;gap:8px;align-items:center}.mt{margin-top:10px}
+.card{background:var(--card);border-radius:18px;padding:13px;margin-bottom:10px;border:1px solid var(--line);border-left:4px solid var(--c);box-shadow:0 6px 18px #1e1b4b1f}
+.who{display:flex;gap:11px;align-items:center;cursor:pointer}
+.av{width:50px;height:50px;border-radius:50%;flex:none;object-fit:cover;background:linear-gradient(135deg,#818cf8,#c084fc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px;box-shadow:0 0 0 3px #eef2ff}
+.who .n{flex:1;min-width:0}.who .n b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who .n small{color:var(--mut)}
+.amt{text-align:right;font-weight:800;font-size:20px;white-space:nowrap}
+.badge{display:inline-block;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;color:#fff;background:var(--c)}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;border-radius:11px;padding:8px 10px;margin-top:7px;font-size:13px}
+.kv label{color:var(--mut);font-weight:700;font-size:11px}.kv code{font-size:14px;font-weight:700;flex:1;text-align:right;word-break:break-all}
+.copy{padding:6px 11px;font-size:12px}
+.times{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.7}
+.acts{display:flex;gap:8px;margin-top:10px}.acts button{flex:1}
+.b-ok{background:linear-gradient(135deg,#34d399,#059669);color:#fff}.b-no{background:linear-gradient(135deg,#fb7185,#e11d48);color:#fff}.b-pri{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff}
+.empty{text-align:center;color:#fff;padding:36px 10px;font-weight:600}
+.ov{position:fixed;inset:0;background:#0f172a99;display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{background:#f8f8fd;width:100%;max-width:760px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 14px 26px;animation:up .22s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-size:17px;margin-bottom:10px}
+.big{width:110px;height:110px;font-size:42px;margin:0 auto 8px}
+.center{text-align:center}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0f172a;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;font-size:13px;z-index:30;max-width:92%;text-align:center}
+.warn{background:#fef3c7;color:#92400e;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+[hidden]{display:none!important}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+@media(prefers-reduced-motion:reduce){.sheet{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>💸 Withdraw Manager<small>Send Otp Get Money · Admin only</small></h1>
+    <button class="hbtn" id="setBtn" hidden>⚙️ Settings</button>
+  </header>
+
+  <form class="panel" id="login" hidden>
+    <h2 style="margin-bottom:10px">🔐 Admin Login</h2>
+    <input id="em" type="email" placeholder="Admin email" autocomplete="username" required>
+    <input id="pw" type="password" placeholder="Password" autocomplete="current-password" class="mt" required>
+    <button class="b-pri mt" style="width:100%">Login</button>
+  </form>
+
+  <div id="app" hidden>
+    <div class="warn" id="offline" hidden>⚠️ বট এখন অফলাইন মনে হচ্ছে। বট চালু হলে কাজগুলো প্রসেস হবে।</div>
+    <section class="panel">
+      <div class="chips" id="periods"></div>
+      <div class="stats" id="stats"></div>
+    </section>
+    <section class="panel">
+      <div class="chips" id="tabs"></div>
+      <div class="row mt">
+        <input id="q" placeholder="🔍 Name, UID, number, Req ID">
+        <button id="deep">All time</button>
+      </div>
+    </section>
+    <div id="list"></div>
+    <button id="more" style="width:100%" hidden>Load more</button>
+  </div>
+</div>
+<div class="ov" id="ov" hidden><div class="sheet" id="sheet"></div></div>
+<div id="toast" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const tg = window.Telegram && Telegram.WebApp;
+if (tg) { tg.ready(); tg.expand(); }
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = v => "৳" + Number(v || 0).toLocaleString("en-US", {maximumFractionDigits: 2});
+const fmt = t => t ? new Date(t * 1000).toLocaleString("en-GB", {timeZone:"Asia/Dhaka", day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true}).toUpperCase() : "-";
+const COLOR = {pending:"var(--pen)", approved:"var(--ok)", rejected:"var(--no)"};
+const PERIODS = [["today","⚙️ Today"],["yesterday","📅 Yesterday"],["7","🗓 7 Days"],["30","📆 30 Days"],["all","∞ All Time"]];
+const TABS = [["pending","⏳ Pending"],["approved","✅ Approved"],["rejected","❌ Rejected"],["all","📋 All"],["archive","🗄 Archive"]];
+
+let db, period = "today", tab = "pending", limit = 100;
+let recent = [], pend = [], found = null, stats = {}, cfg = {}, users = {}, subs = [], recentSub = null;
+
+function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); }
+function copy(v) {
+  const fallback = () => { const a = document.createElement("textarea"); a.value = v; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); };
+  (navigator.clipboard ? navigator.clipboard.writeText(v).catch(fallback) : Promise.resolve(fallback()));
+  if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+  toast("📋 Copied: " + v);
+}
+const fail = e => toast(e.code === "permission-denied" ? "🚫 এই অ্যাকাউন্টের Admin অনুমতি নেই" : "⚠️ " + e.message);
+
+function inPeriod(r) {
+  if (period === "all") return true;
+  const day = 86400, t0 = Math.floor((Date.now()/1000 + 21600) / day) * day - 21600;
+  if (period === "today") return r.created >= t0;
+  if (period === "yesterday") return r.created >= t0 - day && r.created < t0;
+  return r.created >= t0 - (Number(period) - 1) * day;
+}
+
+function visible() {
+  if (found) return found;
+  const map = new Map([...recent, ...pend].map(r => [r.id, r]));
+  const q = $("q").value.trim().toLowerCase();
+  return [...map.values()].filter(r => {
+    if (tab === "archive") { if (!r.archived) return false; }
+    else if (r.archived || (tab !== "all" && r.status !== tab)) return false;
+    // pending সবসময় দেখাবে, যেন পুরনো রিকোয়েস্ট হারিয়ে না যায়
+    if (!q && tab !== "pending" && tab !== "archive" && !inPeriod(r)) return false;
+    return !q || [r.id, r.uid, r.name, r.username, r.number, r.method].join(" ").toLowerCase().includes(q);
+  }).sort((a, b) => b.created - a.created);
+}
+
+const avatar = (uid, name, cls = "") => users[uid] && /^data:image\//.test(users[uid].photo || "")
+  ? `<img class="av ${cls}" src="${esc(users[uid].photo)}" alt="">`
+  : `<div class="av ${cls}">${esc((name || "U").trim().charAt(0).toUpperCase() || "U")}</div>`;
+const line = (label, v) => `<div class="kv"><label>${label}</label><code>${esc(v)}</code><button class="copy" data-copy="${esc(v)}">Copy</button></div>`;
+
+function card(r) {
+  let acts = "";
+  if (r.status === "pending") acts = `<button class="b-ok" data-act="approve" data-id="${esc(r.id)}">✅ Approve</button><button class="b-no" data-act="reject" data-id="${esc(r.id)}">❌ Reject</button>`;
+  else {
+    acts = `<button data-act="${r.archived ? "unarchive" : "archive"}" data-id="${esc(r.id)}">${r.archived ? "♻️ Restore" : "🗄 Archive"}</button>`;
+    if (r.status === "approved") acts += `<button data-act="repost" data-id="${esc(r.id)}">📢 ${r.ch_sent ? "Post again" : "Post to channel"}</button>`;
+  }
+  return `<article class="card" style="--c:${COLOR[r.status] || "var(--mut)"}">
+    <div class="who" data-user="${esc(r.uid)}">${avatar(r.uid, r.name)}
+      <div class="n"><b>${esc(r.name || "User")}</b><small>${r.username ? "@" + esc(r.username) : "View profile ›"}</small></div>
+      <div class="amt">${money(r.amount)}<br><span class="badge">${esc(r.status.toUpperCase())}</span></div></div>
+    ${line("UID", r.uid)}${line("NUMBER", r.number || "-")}
+    <div class="kv"><label>METHOD</label><code>${esc(r.method)}</code></div>${line("REQ ID", r.id)}
+    <div class="times">🕒 Request: ${fmt(r.created)}${r.processed ? `<br>${r.status === "approved" ? "✅ Approve" : "❌ Reject"}: ${fmt(r.processed)}` : ""}${r.reason ? "<br>📝 " + esc(r.reason) : ""}</div>
+    <div class="acts">${acts}</div></article>`;
+}
+
+function render() {
+  const s = stats[period] || {};
+  const box = (c, t, big, small) => `<div class="stat" style="--c:${c}"><span>${t}</span><b>${big}</b><i>${small}</i></div>`;
+  $("stats").innerHTML = box("var(--pri)","☰ TOTAL", s.total || 0, money(s.total_amt)) + box("var(--pen)","⏳ PENDING", money(s.pending_amt), (s.pending||0) + " req")
+    + box("var(--ok)","✓ APPROVED", money(s.approved_amt), (s.approved||0) + " req") + box("var(--no)","✕ REJECTED", money(s.rejected_amt), (s.rejected||0) + " req");
+  $("periods").innerHTML = PERIODS.map(([k,l]) => `<button class="chip ${k===period?"on":""}" data-period="${k}">${l}</button>`).join("");
+  $("tabs").innerHTML = TABS.map(([k,l]) => `<button class="chip ${k===tab&&!found?"on":""}" data-tab="${k}">${l}${k==="pending"&&pend.length?" ("+pend.length+")":""}</button>`).join("");
+  const rows = visible();
+  $("list").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">📭 কোনো রিকোয়েস্ট নেই</div>`;
+  $("more").hidden = !!found || recent.length < limit;
+  needUsers(rows.map(r => r.uid));
+}
+
+const asked = new Set();
+function needUsers(ids) {
+  [...new Set(ids)].forEach(u => {
+    if (asked.has(u)) return; asked.add(u);
+    subs.push(db.collection("wd_users").doc(u).onSnapshot(d => { if (d.exists) { users[u] = d.data(); clearTimeout(needUsers.t); needUsers.t = setTimeout(render, 150); } }, fail));
+  });
+}
+
+async function send(a) {
+  toast("⏳ Processing...");
+  try {
+    const ref = await db.collection("wd_actions").add({...a, state:"new", at: Date.now(), by: firebase.auth().currentUser.email});
+    const timer = setTimeout(() => toast("⏳ বট থেকে এখনো উত্তর আসেনি। বট চালু আছে কিনা দেখুন।"), 15000);
+    const stop = ref.onSnapshot(d => {
+      const x = d.data();
+      if (x && x.state === "done") { clearTimeout(timer); stop(); toast((x.ok ? "✅ " : "❌ ") + x.msg); if (found) deepSearch(); }
+    }, fail);
+  } catch (e) { fail(e); }
+}
+
+const openSheet = h => { $("sheet").innerHTML = h + `<button class="mt" style="width:100%" data-close>Close</button>`; $("ov").hidden = false; };
+const closeSheet = () => $("ov").hidden = true;
+
+function confirmSheet(act, id) {
+  const r = visible().find(x => x.id === id) || [...recent, ...pend].find(x => x.id === id);
+  if (!r) return;
+  const ok = act === "approve";
+  openSheet(`<h2>${ok ? "✅ Approve" : "❌ Reject"} ${money(r.amount)}?</h2><p>${esc(r.name)} · ${esc(r.method)}</p>${line("NUMBER", r.number)}
+    ${ok ? `<p class="times">ইউজার নোটিফিকেশন পাবে${cfg.channel && cfg.channel_on !== false ? " এবং " + esc(cfg.channel) + " চ্যানেলে পোস্ট হবে (নাম্বার hidden)" : ""}।</p>`
+         : `<textarea id="reason" class="mt" rows="2" placeholder="Reject reason (optional)"></textarea><p class="times">ব্যালেন্স ফেরত যাবে। চ্যানেলে কিছু যাবে না।</p>`}
+    <button class="${ok ? "b-ok" : "b-no"} mt" style="width:100%" data-go="${act}" data-id="${esc(id)}">Confirm ${ok ? "Approve" : "Reject"}</button>`);
+}
+
+async function userSheet(uid) {
+  openSheet(`<p class="center">⏳ Loading...</p>`);
+  try {
+    const [u, q] = await Promise.all([db.collection("wd_users").doc(uid).get(), db.collection("wd_requests").where("uid","==",uid).get()]);
+    const d = u.data() || {}; users[uid] = d;
+    const rows = q.docs.map(x => x.data()).sort((a,b) => b.created - a.created);
+    const st = (c,t,v) => `<div class="stat" style="--c:${c}"><span>${t}</span><b>${v}</b></div>`;
+    openSheet(`<div class="center">${avatar(uid, d.name, "big")}<h2>${esc(d.name || "User")}</h2><p>${d.username ? "@" + esc(d.username) : ""}</p></div>
+      ${line("UID", uid)}
+      <div class="stats">${st("var(--pri)","BALANCE",money(d.balance))}${st("var(--ok)","PAID",money(d.paid))}${st("var(--pen)","PENDING",money(d.pending))}${st("var(--no)","REJECTED",money(d.rejected))}${st("var(--pri)","TOTAL OTP",d.total_otps||0)}${st("var(--pri)","REFERS",d.total_refers||0)}</div>
+      <div class="acts"><button data-u="archive_user" data-uid="${esc(uid)}">🗄 Archive all</button><button data-u="unarchive_user" data-uid="${esc(uid)}">♻️ Restore all</button><button data-u="refresh_user" data-uid="${esc(uid)}">🔄 Refresh</button></div>
+      <h2 class="mt">📜 Lifetime history (${rows.length})</h2>
+      ${rows.map(r => `<div class="card" style="--c:${COLOR[r.status]}"><div class="row"><b style="flex:1">${money(r.amount)} · ${esc(r.method)}</b><span class="badge">${esc(r.status.toUpperCase())}</span></div>${line("NUMBER", r.number||"-")}<div class="times">${fmt(r.created)} · ${esc(r.id)}${r.archived?" · 🗄":""}</div></div>`).join("")}`);
+  } catch (e) { fail(e); closeSheet(); }
+}
+
+function settingsSheet() {
+  openSheet(`<h2>⚙️ Channel & Notification</h2>
+    <label class="times">Channel username (বটকে চ্যানেলের admin বানান)</label><input id="s_ch" value="${esc(cfg.channel||"")}" placeholder="@yourchannel">
+    <label class="times">Brand name</label><input id="s_br" value="${esc(cfg.brand||"Send Otp Get Money")}">
+    <label class="times">1 USDT = কত টাকা (0 দিলে USDT দেখাবে না)</label><input id="s_rt" type="number" step="0.01" value="${esc(cfg.usdt_rate ?? 129.8)}">
+    <label class="row mt"><input id="s_on" type="checkbox" style="width:20px;height:20px" ${cfg.channel_on!==false?"checked":""}> <b>Approve করলে চ্যানেলে পোস্ট হবে</b></label>
+    <button class="b-pri mt" style="width:100%" data-save>💾 Save</button>
+    <div class="acts"><button data-resync>🔄 Resync data</button><button data-logout>🚪 Logout</button></div>`);
+}
+
+async function deepSearch() {
+  const q = $("q").value.trim();
+  if (!q) { found = null; return render(); }
+  try {
+    const c = db.collection("wd_requests");
+    const res = await Promise.all([c.where("uid","==",q).get(), c.where("number","==",q).get(), c.where("id","==",q.toUpperCase()).get(), c.where("username","==",q.replace(/^@/,"")).get(), c.where("name","==",q).get()]);
+    const m = new Map(); res.forEach(s => s.docs.forEach(d => m.set(d.id, d.data())));
+    found = [...m.values()].sort((a,b) => b.created - a.created); render();
+    toast(found.length + " টি পাওয়া গেছে (lifetime)");
+  } catch (e) { fail(e); }
+}
+
+function watchRecent() {
+  if (recentSub) recentSub();
+  recentSub = db.collection("wd_requests").orderBy("created","desc").limit(limit).onSnapshot(s => { recent = s.docs.map(d => d.data()); render(); }, fail);
+}
+
+function start() {
+  subs.push(db.collection("wd_requests").where("status","==","pending").onSnapshot(s => { pend = s.docs.map(d => d.data()); render(); }, fail));
+  subs.push(db.collection("wd_meta").doc("stats").onSnapshot(d => { stats = (d.data()||{}).ranges || {}; render(); }, fail));
+  subs.push(db.collection("wd_meta").doc("config").onSnapshot(d => { cfg = d.data() || {}; }, fail));
+  subs.push(db.collection("wd_meta").doc("bot").onSnapshot(d => { $("offline").hidden = Date.now()/1000 - ((d.data()||{}).alive || 0) < 300; }, fail));
+  watchRecent();
+}
+
+document.addEventListener("click", e => {
+  if (e.target === $("ov")) return closeSheet();
+  const b = e.target.closest("button,[data-user]"); if (!b) return;
+  const d = b.dataset;
+  if (d.copy !== undefined) return copy(d.copy);
+  if (d.period) { period = d.period; if (tab === "pending") tab = "all"; found = null; render(); }
+  else if (d.tab) { tab = d.tab; found = null; render(); }
+  else if (d.act === "approve" || d.act === "reject") confirmSheet(d.act, d.id);
+  else if (d.act) send({type: d.act, rid: d.id});
+  else if (d.go) { const reason = $("reason") ? $("reason").value : ""; closeSheet(); send({type: d.go, rid: d.id, reason}); }
+  else if (d.user) userSheet(d.user);
+  else if (d.u) { closeSheet(); send({type: d.u, uid: d.uid}); }
+  else if (d.close !== undefined) closeSheet();
+  else if (d.save !== undefined) { const data = {channel:$("s_ch").value, brand:$("s_br").value, usdt_rate:$("s_rt").value, channel_on:$("s_on").checked}; closeSheet(); send({type:"settings", data}); }
+  else if (d.resync !== undefined) { closeSheet(); send({type:"resync"}); }
+  else if (d.logout !== undefined) firebase.auth().signOut().then(() => location.reload());
+  else if (b.id === "setBtn") settingsSheet();
+  else if (b.id === "deep") deepSearch();
+  else if (b.id === "more") { limit += 100; watchRecent(); }
+});
+$("q").addEventListener("input", () => { found = null; render(); });
+$("q").addEventListener("keydown", e => { if (e.key === "Enter") deepSearch(); });
+$("login").addEventListener("submit", e => {
+  e.preventDefault();
+  firebase.auth().signInWithEmailAndPassword($("em").value.trim(), $("pw").value).catch(() => toast("❌ Email বা password ভুল"));
+});
+
+if (firebaseConfig.apiKey.startsWith("PASTE")) {
+  toast("⚠️ withdraw.html এ firebaseConfig বসান"); $("login").hidden = false;
+} else {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  firebase.auth().onAuthStateChanged(u => {
+    $("login").hidden = !!u; $("app").hidden = !u; $("setBtn").hidden = !u;
+    if (u) start();
+  });
+}
+</script>
+</body>
+</html>
