@@ -2,24 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta name="theme-color" content="#0b0f19">
 <title>Withdraw Manager · Send Otp Get Money</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
+// Firebase web config (এটা গোপন কিছু না, পাবলিক থাকলে সমস্যা নেই)
 const firebaseConfig = {
   apiKey: "AIzaSyB-36oIAwyzDyyHvabfQ_8bqr6HHOfXnPs",
   authDomain: "otp-leaderboard.firebaseapp.com",
   projectId: "otp-leaderboard"
 };
-
-// ==========================================
-// আপনার অ্যাডমিন ইমেইল এবং পাসওয়ার্ড
-const ADMIN_EMAIL = "fi008024@gmail.com"; 
-const ADMIN_PASS = "Fahim030"; 
-// ==========================================
+// ⚠️ এখানে আর কোনো ইমেইল/পাসওয়ার্ড নেই। অ্যাডমিন লগইন ফর্ম দিয়ে ঢুকতে হবে।
 </script>
 <style>
   :root{
@@ -39,16 +37,21 @@ const ADMIN_PASS = "Fahim030";
     --radius:16px;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
   body{
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    background:radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg) 60%);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:#0b0f19;
+    background:radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg) 60%) fixed;
     color:var(--ink);
     min-height:100vh;
-    padding:12px 12px 60px;
+    min-height:100dvh;
+    padding:12px 12px calc(60px + env(safe-area-inset-bottom));
+    padding-top:calc(12px + env(safe-area-inset-top));
     line-height:1.5;
+    -webkit-font-smoothing:antialiased;
   }
   .wrap{max-width:760px;margin:auto}
-  
+
   /* Header */
   header{
     display:flex;align-items:center;gap:12px;
@@ -60,7 +63,7 @@ const ADMIN_PASS = "Fahim030";
   .hbtn{
     background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.1);
     color:#fff;padding:8px 12px;border-radius:12px;font-weight:700;font-size:13px;
-    backdrop-filter:blur(10px);transition:all .2s;
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:all .2s;
   }
   .hbtn:active{transform:scale(.95);background:rgba(255,255,255,0.2)}
 
@@ -68,7 +71,7 @@ const ADMIN_PASS = "Fahim030";
   #loader {
     position: fixed; inset: 0; background: var(--bg);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    z-index: 1000; color: #fff;
+    z-index: 1000; color: #fff; padding: 20px; text-align: center;
   }
   .spinner {
     width: 40px; height: 40px; border: 4px solid rgba(255,255,255,0.1);
@@ -77,10 +80,26 @@ const ADMIN_PASS = "Fahim030";
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
+  /* Login */
+  #login{
+    position:fixed;inset:0;background:var(--bg);z-index:900;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:24px;gap:12px;max-width:460px;margin:auto;
+  }
+  #login h2{color:#fff;font-size:22px;margin-bottom:4px}
+  #login p.sub{color:var(--mut);font-size:12px;margin-bottom:6px}
+  .pw-row{position:relative}
+  .pw-row input{padding-right:56px}
+  .pw-row button{
+    position:absolute;right:6px;top:50%;transform:translateY(-50%);
+    background:transparent;color:var(--mut);padding:8px 10px;font-size:12px;
+  }
+  #l_err{color:#fca5a5;font-size:13px;font-weight:600;min-height:18px}
+
   /* Cards & Panels */
   .panel{
     background:var(--card);
-    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     border:1px solid var(--line);
     border-radius:var(--radius);
     padding:14px;
@@ -88,18 +107,22 @@ const ADMIN_PASS = "Fahim030";
     box-shadow:0 8px 32px rgba(0,0,0,0.4);
   }
 
+  /* iOS: ফন্ট ১৬px না হলে ইনপুটে ট্যাপ করলে পেজ জুম হয়ে যায় */
   input,textarea{
-    font:inherit;width:100%;border:2px solid var(--line);
+    font:inherit;font-size:16px;width:100%;border:2px solid var(--line);
     border-radius:12px;padding:12px 14px;background:rgba(0,0,0,0.2);
     color:var(--ink);outline:none;transition:all .2s;
+    -webkit-appearance:none;appearance:none;
   }
   input:focus,textarea:focus{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-glow)}
+  input[type=checkbox]{-webkit-appearance:auto;appearance:auto}
   .mt{margin-top:12px}
 
   /* Buttons */
   button{
     font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:12px;
     padding:12px 16px;transition:all .2s;font-size:14px;
+    -webkit-appearance:none;appearance:none;touch-action:manipulation;
   }
   button:active{transform:scale(.97)}
   button:disabled{opacity:.5;pointer-events:none}
@@ -108,12 +131,12 @@ const ADMIN_PASS = "Fahim030";
   .b-no{background:linear-gradient(135deg,#ef4444,#dc2626);color:#fff;box-shadow:0 4px 15px var(--no-glow)}
 
   /* Chips / Tabs */
-  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-overflow-scrolling:touch}
   .chips::-webkit-scrollbar{display:none}
   .chip{
     white-space:nowrap;background:rgba(255,255,255,0.05);color:var(--mut);
     border:1px solid var(--line);border-radius:99px;font-size:12px;padding:8px 14px;
-    transition:all .2s;
+    transition:all .2s;flex:none;
   }
   .chip.on{
     background:var(--pri);border-color:var(--pri);color:#fff;
@@ -133,16 +156,15 @@ const ADMIN_PASS = "Fahim030";
   /* Request Card */
   .card{
     background:var(--card);
-    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
     border-radius:16px;padding:14px;margin-bottom:12px;
     border:1px solid var(--line);
     border-left:4px solid var(--c);
     transition:transform .2s;
   }
-  .card:active{transform:scale(.98)}
   .who{display:flex;gap:12px;align-items:center;cursor:pointer}
-  
-  /* Avatar Logic */
+
+  /* Avatar */
   .av{
     width:46px;height:46px;border-radius:50%;flex:none;
     display:grid;place-items:center;font-weight:800;font-size:18px;
@@ -150,7 +172,7 @@ const ADMIN_PASS = "Fahim030";
     background:linear-gradient(135deg,#4f46e5,#7c3aed);
     color:#fff;overflow:hidden;position:relative;
   }
-  .av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
+  img.av{object-fit:cover;display:block}
 
   .who .n{flex:1;min-width:0}
   .who .n b{display:block;font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -182,15 +204,17 @@ const ADMIN_PASS = "Fahim030";
   /* Empty State */
   .empty{text-align:center;color:var(--mut);padding:40px 10px;font-weight:600;font-size:14px}
 
-  /* Modal / Bottom Sheet */
+  /* Modal / Bottom Sheet (iOS এ ওভারলে ট্যাপ ধরার জন্য cursor:pointer) */
   .ov{
-    position:fixed;inset:0;background:rgba(0,0,0,0.8);
-    backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;
+    position:fixed;inset:0;background:rgba(0,0,0,0.8);cursor:pointer;
+    -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    display:flex;align-items:flex-end;justify-content:center;
     z-index:50;animation:fadeIn .2s;
   }
   .sheet{
-    background:var(--bg2);width:100%;max-width:760px;max-height:90vh;overflow-y:auto;
-    border-radius:24px 24px 0 0;padding:20px 16px 30px;
+    background:var(--bg2);width:100%;max-width:760px;max-height:90vh;max-height:90dvh;overflow-y:auto;
+    -webkit-overflow-scrolling:touch;cursor:auto;
+    border-radius:24px 24px 0 0;padding:20px 16px calc(30px + env(safe-area-inset-bottom));
     border-top:1px solid var(--line);
     animation:slideUp .3s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -200,9 +224,9 @@ const ADMIN_PASS = "Fahim030";
 
   /* Toast */
   #toast{
-    position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);
     background:#1f2937;color:#fff;padding:12px 20px;border-radius:14px;
-    font-weight:600;font-size:12px;z-index:100;max-width:90%;text-align:center;
+    font-weight:600;font-size:12px;z-index:2000;max-width:90%;text-align:center;
     box-shadow:0 10px 30px rgba(0,0,0,0.5);border:1px solid var(--line);
     animation:slideUp .3s;
   }
@@ -217,7 +241,7 @@ const ADMIN_PASS = "Fahim030";
   /* Animations */
   @keyframes fadeIn{from{opacity:0}}
   @keyframes slideUp{from{transform:translateY(20px);opacity:0}}
-  
+
   [hidden]{display:none!important}
   @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -230,6 +254,21 @@ const ADMIN_PASS = "Fahim030";
   <p style="font-size:13px;color:#9ca3af">Connecting to Secure Server...</p>
 </div>
 
+<!-- Admin Login -->
+<div id="login" hidden>
+  <h2>🔐 Admin Login</h2>
+  <p class="sub">শুধু অ্যাডমিনদের জন্য। একবার লগইন করলে ডিভাইস মনে রাখবে।</p>
+  <input id="l_em" type="email" placeholder="Email" autocomplete="username"
+         autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email">
+  <div class="pw-row">
+    <input id="l_pw" type="password" placeholder="Password" autocomplete="current-password"
+           autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button type="button" id="l_eye">Show</button>
+  </div>
+  <button class="b-pri" id="l_go" type="button">Login</button>
+  <p id="l_err"></p>
+</div>
+
 <div class="wrap">
   <header>
     <h1>💸 Withdraw Manager<small>Send Otp Get Money · Admin</small></h1>
@@ -239,7 +278,7 @@ const ADMIN_PASS = "Fahim030";
   <!-- Main App -->
   <div id="app" hidden>
     <div class="warn" id="offline" hidden>⚠️ Bot is offline. Actions will queue.</div>
-    
+
     <section class="panel">
       <div class="chips" id="periods"></div>
       <div class="stats" id="stats"></div>
@@ -248,7 +287,7 @@ const ADMIN_PASS = "Fahim030";
     <section class="panel">
       <div class="chips" id="tabs"></div>
       <div class="row mt" style="display:flex;gap:8px">
-        <input id="q" placeholder="🔍 Name, UID, Number, Req ID...">
+        <input id="q" placeholder="🔍 Name, UID, Number, Req ID..." autocomplete="off" autocapitalize="off" autocorrect="off" enterkeyhint="search">
         <button id="deep" style="background:var(--pri);color:#fff;padding:0 14px">🔎</button>
       </div>
     </section>
@@ -265,12 +304,24 @@ const ADMIN_PASS = "Fahim030";
 <script>
 const $ = id => document.getElementById(id);
 const tg = window.Telegram && Telegram.WebApp;
-if (tg) { tg.ready(); tg.expand(); if(tg.setHeaderColor) tg.setHeaderColor('#0b0f19'); }
+try {
+  if (tg) {
+    tg.ready(); tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#0b0f19');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0f19');
+    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+  }
+} catch (e) {}
 
 // Utilities
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = v => "৳" + Number(v || 0).toLocaleString("en-US", {maximumFractionDigits: 2});
-const fmt = t => t ? new Date(t * 1000).toLocaleString("en-GB", {timeZone:"Asia/Dhaka", day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true}).toUpperCase() : "-";
+const fmt = t => {
+  if (!t) return "-";
+  try {
+    return new Date(t * 1000).toLocaleString("en-GB", {timeZone:"Asia/Dhaka", day:"2-digit", month:"2-digit", year:"numeric", hour:"2-digit", minute:"2-digit", second:"2-digit", hour12:true}).toUpperCase();
+  } catch (e) { return new Date(t * 1000).toLocaleString(); }
+};
 
 // Colors
 const COLOR = {pending:"var(--pen)", approved:"var(--ok)", rejected:"var(--no)"};
@@ -278,8 +329,9 @@ const PERIODS = [["today","⚙️ Today"],["yesterday","📅 Yesterday"],["7","�
 const TABS = [["pending","⏳ Pending"],["approved","✅ Approved"],["rejected","❌ Rejected"],["all","📋 All"],["archive","🗄 Archive"]];
 
 // State
-let db, period = "today", tab = "pending", limit = 100;
+let db, auth, period = "today", tab = "pending", limit = 100;
 let recent = [], pend = [], found = null, stats = {}, cfg = {}, users = {}, subs = [], recentSub = null;
+let started = false, authSettled = false;
 
 // UI Helpers
 function toast(m) {
@@ -287,14 +339,27 @@ function toast(m) {
   clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500);
 }
 
+// iOS এ clipboard API অনেক সময় কাজ করে না, তাই ফলব্যাক আলাদা করে লেখা
 function copy(v) {
-  const fallback = () => { const a = document.createElement("textarea"); a.value = v; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); };
-  (navigator.clipboard ? navigator.clipboard.writeText(v).catch(fallback) : Promise.resolve(fallback()));
-  if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+  const fallback = () => {
+    try {
+      const a = document.createElement("textarea");
+      a.value = v; a.setAttribute("readonly", "");
+      a.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+      document.body.appendChild(a);
+      a.focus(); a.select(); a.setSelectionRange(0, 99999);
+      document.execCommand("copy");
+      a.remove();
+    } catch (e) {}
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(v).catch(fallback);
+  } else { fallback(); }
+  try { if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success"); } catch (e) {}
   toast("📋 Copied: " + v);
 }
 
-const fail = e => toast(e.code === "permission-denied" ? "🚫 Admin permission required" : "⚠️ " + e.message);
+const fail = e => toast(e && e.code === "permission-denied" ? "🚫 Admin permission required (Firestore rules এ আপনার UID নেই)" : "⚠️ " + ((e && e.message) || e));
 
 // Filters
 function inPeriod(r) {
@@ -313,35 +378,42 @@ function visible() {
     if (tab === "archive") { if (!r.archived) return false; }
     else if (r.archived || (tab !== "all" && r.status !== tab)) return false;
     if (!q && tab !== "pending" && tab !== "archive" && !inPeriod(r)) return false;
-    return !q || [r.id, r.uid, r.name, r.username, r.number, r.method].join(" ").toLowerCase().includes(q);
+    const u = users[r.uid] || {};
+    return !q || [r.id, r.uid, r.name, u.name, r.username, u.username, r.number, r.method].join(" ").toLowerCase().includes(q);
   }).sort((a, b) => b.created - a.created);
 }
 
-// Avatar Logic
+// Avatar: wd_users থেকে ছবি, না থাকলে নামের প্রথম অক্ষর
+const initial = name => ((name || "U").trim().charAt(0).toUpperCase() || "U");
 const avatar = (uid, name, cls = "") => {
   const u = users[uid];
-  if (u && u.photo && u.photo.startsWith("data:image")) {
-    return `<img class="av ${cls}" src="${esc(u.photo)}" alt="">`;
+  if (u && u.photo && String(u.photo).startsWith("data:image")) {
+    return `<img class="av ${cls}" src="${esc(u.photo)}" alt="" loading="lazy">`;
   }
-  return `<div class="av ${cls}">${esc((name || "U").trim().charAt(0).toUpperCase() || "U")}</div>`;
+  return `<div class="av ${cls}">${esc(initial(name))}</div>`;
 };
 
 const line = (label, v) => `<div class="kv"><label>${label}</label><code>${esc(v)}</code><button class="copy" data-copy="${esc(v)}">Copy</button></div>`;
 
+// নাম ও ইউজারনেম: আগে wd_users (আসল নাম), তারপর রিকোয়েস্টের নাম
+const nameOf = r => { const u = users[r.uid] || {}; return u.name || (r.name && r.name !== "User" ? r.name : "") || r.name || "User"; };
+const unameOf = r => { const u = users[r.uid] || {}; return u.username || r.username || ""; };
+
 // Render Card
 function card(r) {
+  const nm = nameOf(r), un = unameOf(r);
   let acts = "";
   if (r.status === "pending") {
     acts = `<button class="b-ok" data-act="approve" data-id="${esc(r.id)}">✅ Approve</button>
             <button class="b-no" data-act="reject" data-id="${esc(r.id)}">❌ Reject</button>`;
   } else {
-    acts = `<button style="background:rgba(255,255,255,0.05)" data-act="${r.archived ? "unarchive" : "archive"}" data-id="${esc(r.id)}">${r.archived ? "♻️ Restore" : "🗄 Archive"}</button>`;
+    acts = `<button style="background:rgba(255,255,255,0.05);color:#fff" data-act="${r.archived ? "unarchive" : "archive"}" data-id="${esc(r.id)}">${r.archived ? "♻️ Restore" : "🗄 Archive"}</button>`;
     if (r.status === "approved") acts += `<button style="background:rgba(99,102,241,0.2);color:#a5b4fc" data-act="repost" data-id="${esc(r.id)}">📢 ${r.ch_sent ? "Repost" : "Post"}</button>`;
   }
   return `<article class="card" style="--c:${COLOR[r.status] || "var(--mut)"}">
-    <div class="who" data-user="${esc(r.uid)}">${avatar(r.uid, r.name)}
-      <div class="n"><b>${esc(r.name || "User")}</b><small>${r.username ? "@" + esc(r.username) : "View profile ›"}</small></div>
-      <div class="amt">${money(r.amount)}<br><span class="badge">${esc(r.status.toUpperCase())}</span></div>
+    <div class="who" data-user="${esc(r.uid)}">${avatar(r.uid, nm)}
+      <div class="n"><b>${esc(nm)}</b><small>${un ? "@" + esc(un) : "View profile ›"}</small></div>
+      <div class="amt">${money(r.amount)}<br><span class="badge">${esc(String(r.status).toUpperCase())}</span></div>
     </div>
     ${line("UID", r.uid)}${line("NUMBER", r.number || "-")}
     <div class="kv"><label>METHOD</label><code>${esc(r.method)}</code></div>${line("REQ ID", r.id)}
@@ -358,27 +430,28 @@ function card(r) {
 function render() {
   const s = stats[period] || {};
   const box = (c, t, big, small) => `<div class="stat" style="--c:${c}"><span>${t}</span><b>${big}</b><i>${small}</i></div>`;
-  $("stats").innerHTML = 
-    box("var(--pri)","TOTAL", s.total || 0, money(s.total_amt)) + 
+  $("stats").innerHTML =
+    box("var(--pri)","TOTAL", s.total || 0, money(s.total_amt)) +
     box("var(--pen)","PENDING", money(s.pending_amt), (s.pending||0) + " req")
-    + box("var(--ok)","APPROVED", money(s.approved_amt), (s.approved||0) + " req") + 
+    + box("var(--ok)","APPROVED", money(s.approved_amt), (s.approved||0) + " req") +
     box("var(--no)","REJECTED", money(s.rejected_amt), (s.rejected||0) + " req");
-  
+
   $("periods").innerHTML = PERIODS.map(([k,l]) => `<button class="chip ${k===period?"on":""}" data-period="${k}">${l}</button>`).join("");
   $("tabs").innerHTML = TABS.map(([k,l]) => `<button class="chip ${k===tab&&!found?"on":""}" data-tab="${k}">${l}${k==="pending"&&pend.length?" ("+pend.length+")":""}</button>`).join("");
-  
+
   const rows = visible();
   $("list").innerHTML = rows.length ? rows.map(card).join("") : `<div class="empty">📭 No requests found</div>`;
   $("more").hidden = !!found || recent.length < limit;
   needUsers(rows.map(r => r.uid));
 }
 
+// প্রতিটা দেখানো ইউজারের প্রোফাইল (নাম/ছবি) লাইভ শোনা
 const asked = new Set();
 function needUsers(ids) {
   [...new Set(ids)].forEach(u => {
-    if (asked.has(u)) return; asked.add(u);
-    subs.push(db.collection("wd_users").doc(u).onSnapshot(d => { 
-      if (d.exists) { users[u] = d.data(); clearTimeout(needUsers.t); needUsers.t = setTimeout(render, 150); } 
+    if (!u || asked.has(u)) return; asked.add(u);
+    subs.push(db.collection("wd_users").doc(u).onSnapshot(d => {
+      if (d.exists) { users[u] = d.data(); clearTimeout(needUsers.t); needUsers.t = setTimeout(render, 150); }
     }, fail));
   });
 }
@@ -387,14 +460,14 @@ function needUsers(ids) {
 async function send(a) {
   toast("⏳ Processing...");
   try {
-    const ref = await db.collection("wd_actions").add({...a, state:"new", at: Date.now(), by: firebase.auth().currentUser.email});
+    const ref = await db.collection("wd_actions").add({...a, state:"new", at: Date.now(), by: auth.currentUser.email});
     const timer = setTimeout(() => toast("⏳ Waiting for bot response..."), 15000);
     const stop = ref.onSnapshot(d => {
       const x = d.data();
-      if (x && x.state === "done") { 
-        clearTimeout(timer); stop(); 
-        toast((x.ok ? "✅ " : "❌ ") + x.msg); 
-        if (found) deepSearch(); 
+      if (x && x.state === "done") {
+        clearTimeout(timer); stop();
+        toast((x.ok ? "✅ " : "❌ ") + x.msg);
+        if (found) deepSearch();
       }
     }, fail);
   } catch (e) { fail(e); }
@@ -409,7 +482,7 @@ function confirmSheet(act, id) {
   if (!r) return;
   const ok = act === "approve";
   openSheet(`<h2>${ok ? "✅ Approve" : "❌ Reject"} ${money(r.amount)}?</h2>
-    <p style="color:var(--mut);margin-bottom:10px">${esc(r.name)} · ${esc(r.method)}</p>
+    <p style="color:var(--mut);margin-bottom:10px">${esc(nameOf(r))} · ${esc(r.method)}</p>
     ${line("NUMBER", r.number)}
     ${ok ? `<p class="times" style="margin-bottom:10px">User will be notified${cfg.channel && cfg.channel_on !== false ? " and posted to " + esc(cfg.channel) : ""}.</p>`
          : `<textarea id="reason" class="mt" rows="2" placeholder="Reject reason (optional)"></textarea><p class="times">Balance will be refunded. No channel post.</p>`}
@@ -420,27 +493,31 @@ async function userSheet(uid) {
   openSheet(`<p class="center">⏳ Loading profile...</p>`);
   try {
     const [u, q] = await Promise.all([db.collection("wd_users").doc(uid).get(), db.collection("wd_requests").where("uid","==",uid).get()]);
-    const d = u.data() || {}; users[uid] = d;
+    const d = u.data() || {}; if (u.exists) users[uid] = d;
     const rows = q.docs.map(x => x.data()).sort((a,b) => b.created - a.created);
+    const nm = d.name || (rows[0] && rows[0].name) || "User";
+    const un = d.username || (rows[0] && rows[0].username) || "";
     const st = (c,t,v) => `<div class="stat" style="--c:${c}"><span>${t}</span><b>${v}</b></div>`;
-    
-    openSheet(`<div class="center">${avatar(uid, d.name, "big")}<h2>${esc(d.name || "User")}</h2><p style="color:var(--mut);font-size:12px">${d.username ? "@" + esc(d.username) : ""}</p></div>
+
+    openSheet(`<div class="center">${avatar(uid, nm, "big")}<h2>${esc(nm)}</h2><p style="color:var(--mut);font-size:12px">${un ? "@" + esc(un) : ""}</p></div>
       ${line("UID", uid)}
       <div class="stats">${st("var(--pri)","BALANCE",money(d.balance))}${st("var(--ok)","PAID",money(d.paid))}${st("var(--pen)","PENDING",money(d.pending))}${st("var(--no)","REJECTED",money(d.rejected))}${st("var(--pri)","TOTAL OTP",d.total_otps||0)}${st("var(--pri)","REFERS",d.total_refers||0)}</div>
-      <div class="acts"><button data-u="archive_user" data-uid="${esc(uid)}" style="background:rgba(255,255,255,0.05)">🗄 Archive all</button><button data-u="unarchive_user" data-uid="${esc(uid)}" style="background:rgba(255,255,255,0.05)">♻️ Restore all</button><button data-u="refresh_user" data-uid="${esc(uid)}" style="background:rgba(255,255,255,0.05)">🔄 Refresh</button></div>
+      <div class="acts"><button data-u="archive_user" data-uid="${esc(uid)}" style="background:rgba(255,255,255,0.05);color:#fff">🗄 Archive all</button><button data-u="unarchive_user" data-uid="${esc(uid)}" style="background:rgba(255,255,255,0.05);color:#fff">♻️ Restore all</button><button data-u="refresh_user" data-uid="${esc(uid)}" style="background:rgba(255,255,255,0.05);color:#fff">🔄 Refresh</button></div>
       <h2 class="mt">📜 Lifetime history (${rows.length})</h2>
-      ${rows.map(r => `<div class="card" style="--c:${COLOR[r.status]}"><div class="row" style="display:flex;justify-content:space-between"><b>${money(r.amount)} · ${esc(r.method)}</b><span class="badge" style="background:${COLOR[r.status]}">${esc(r.status.toUpperCase())}</span></div>${line("NUMBER", r.number||"-")}<div class="times">${fmt(r.created)} · ${esc(r.id)}${r.archived?" · 🗄":""}</div></div>`).join("")}`);
+      ${rows.map(r => `<div class="card" style="--c:${COLOR[r.status]}"><div class="row" style="display:flex;justify-content:space-between"><b>${money(r.amount)} · ${esc(r.method)}</b><span class="badge" style="background:${COLOR[r.status]}">${esc(String(r.status).toUpperCase())}</span></div>${line("NUMBER", r.number||"-")}<div class="times">${fmt(r.created)} · ${esc(r.id)}${r.archived?" · 🗄":""}</div></div>`).join("")}`);
   } catch (e) { fail(e); closeSheet(); }
 }
 
 function settingsSheet() {
+  const me = auth && auth.currentUser;
   openSheet(`<h2>⚙️ Channel & Notification</h2>
-    <label class="times" style="color:var(--mut)">Channel username (Bot must be admin)</label><input id="s_ch" value="${esc(cfg.channel||"")}" placeholder="@yourchannel">
+    <label class="times" style="color:var(--mut)">Channel username (Bot must be admin)</label><input id="s_ch" value="${esc(cfg.channel||"")}" placeholder="@yourchannel" autocapitalize="off">
     <label class="times" style="color:var(--mut)">Brand name</label><input id="s_br" value="${esc(cfg.brand||"Send Otp Get Money")}">
-    <label class="times" style="color:var(--mut)">1 USDT = BDT (0 to hide USDT)</label><input id="s_rt" type="number" step="0.01" value="${esc(cfg.usdt_rate ?? 129.8)}">
+    <label class="times" style="color:var(--mut)">1 USDT = BDT (0 to hide USDT)</label><input id="s_rt" type="number" inputmode="decimal" step="0.01" value="${esc(cfg.usdt_rate ?? 129.8)}">
     <label class="row mt" style="display:flex;align-items:center;gap:10px;margin-top:14px"><input id="s_on" type="checkbox" style="width:20px;height:20px" ${cfg.channel_on!==false?"checked":""}> <b>Post to channel on approve</b></label>
     <button class="b-pri mt" style="width:100%" data-save>💾 Save Settings</button>
-    <div class="acts"><button data-resync style="background:rgba(255,255,255,0.05)">🔄 Resync data</button><button data-logout style="background:rgba(239,68,68,0.2);color:#fca5a5">🚪 Logout</button></div>`);
+    <div class="acts"><button data-resync style="background:rgba(255,255,255,0.05);color:#fff">🔄 Resync data</button><button data-logout style="background:rgba(239,68,68,0.2);color:#fca5a5">🚪 Logout</button></div>
+    ${me ? `<p class="times" style="margin-top:12px">Logged in: ${esc(me.email || "")}<br>Firebase UID: <code>${esc(me.uid)}</code></p>` : ""}`);
 }
 
 // Search & Data
@@ -485,7 +562,7 @@ document.addEventListener("click", e => {
   else if (d.close !== undefined) closeSheet();
   else if (d.save !== undefined) { const data = {channel:$("s_ch").value, brand:$("s_br").value, usdt_rate:$("s_rt").value, channel_on:$("s_on").checked}; closeSheet(); send({type:"settings", data}); }
   else if (d.resync !== undefined) { closeSheet(); send({type:"resync"}); }
-  else if (d.logout !== undefined) firebase.auth().signOut().then(() => location.reload());
+  else if (d.logout !== undefined) auth.signOut().then(() => location.reload()).catch(() => location.reload());
   else if (b.id === "setBtn") settingsSheet();
   else if (b.id === "deep") deepSearch();
   else if (b.id === "more") { limit += 100; watchRecent(); }
@@ -494,38 +571,88 @@ document.addEventListener("click", e => {
 $("q").addEventListener("input", () => { found = null; render(); });
 $("q").addEventListener("keydown", e => { if (e.key === "Enter") deepSearch(); });
 
-// Init Firebase & Auto Login
-if (firebaseConfig.apiKey.startsWith("PASTE")) {
-  toast("⚠️ Configure firebaseConfig in withdraw.html"); 
-} else {
-  firebase.initializeApp(firebaseConfig);
-  db = firebase.firestore();
-  
-  // Auto Login Logic
-  firebase.auth().onAuthStateChanged(u => {
-    if (u) {
-      // লগইন সফল হলে
-      $("loader").hidden = true;
-      $("app").hidden = false; 
-      $("setBtn").hidden = false;
-      start();
-    } else {
-      // লগইন না থাকলে অটো লগইন ট্রাই করবে
-      if (ADMIN_EMAIL === "your_admin_email@gmail.com") {
-        $("loader").innerHTML = "<p style='color:#ef4444;font-weight:bold;padding:20px;text-align:center'>⚠️ HTML ফাইলে ADMIN_EMAIL এবং ADMIN_PASS সেট করুন!</p>";
-        return;
-      }
-      
-      firebase.auth().signInWithEmailAndPassword(ADMIN_EMAIL, ADMIN_PASS)
-        .then(() => {
-          // লগইন সফল হলে onAuthStateChanged আবার ট্রিগার হবে এবং অ্যাপ ওপেন হবে
-        })
-        .catch((error) => {
-          $("loader").innerHTML = `<p style='color:#ef4444;font-weight:bold;padding:20px;text-align:center'>❌ Login Failed: ${error.message}<br><br>ইমেইল এবং পাসওয়ার্ড চেক করুন।</p>`;
-        });
-    }
-  });
+// ---------------------------------------------------------------- Login (iOS-friendly)
+const AUTH_MSG = {
+  "auth/invalid-credential": "Email ba password vul. (Firebase Console → Authentication → Users এ এই email আছে কিনা দেখুন)",
+  "auth/wrong-password": "Password vul",
+  "auth/user-not-found": "Ei email diye user nai",
+  "auth/invalid-email": "Email format thik na",
+  "auth/user-disabled": "Ei user disable kora ache",
+  "auth/too-many-requests": "Onek bar vul try hoyeche. Kichu khon pore abar try korun",
+  "auth/network-request-failed": "Internet / network problem. Abar try korun",
+  "auth/operation-not-allowed": "Firebase Console এ Email/Password sign-in চালু করুন",
+  "auth/unauthorized-domain": "Firebase Console → Authentication → Settings → Authorized domains এ এই সাইটের domain (যেমন fishal.github.io) যোগ করুন"
+};
+
+function showLogin() {
+  authSettled = true;
+  $("loader").hidden = true;
+  $("app").hidden = true; $("setBtn").hidden = true;
+  $("login").hidden = false;
+  try { const e = localStorage.getItem("wd_email"); if (e && !$("l_em").value) $("l_em").value = e; } catch (e) {}
 }
+
+async function doLogin() {
+  const em = $("l_em").value.trim(), pw = $("l_pw").value;
+  $("l_err").textContent = "";
+  if (!em || !pw) { $("l_err").textContent = "Email ar password dilen"; return; }
+  const btn = $("l_go"); btn.disabled = true; btn.textContent = "Logging in...";
+  try {
+    await auth.signInWithEmailAndPassword(em, pw);
+    try { localStorage.setItem("wd_email", em); } catch (e) {}   // শুধু ইমেইল মনে রাখে, পাসওয়ার্ড না
+    $("l_pw").value = "";
+  } catch (e) {
+    $("l_err").textContent = AUTH_MSG[e.code] || (e.code ? e.code + ": " : "") + (e.message || "Login failed");
+  } finally {
+    btn.disabled = false; btn.textContent = "Login";
+  }
+}
+
+function onAuth(u) {
+  authSettled = true;
+  $("loader").hidden = true;
+  if (u) {
+    $("login").hidden = true; $("app").hidden = false; $("setBtn").hidden = false;
+    if (!started) { started = true; start(); }
+  } else {
+    started = false;
+    showLogin();
+  }
+}
+
+function boot() {
+  if (typeof firebase === "undefined") {
+    $("loader").innerHTML = "<p style='color:#ef4444;font-weight:bold;padding:20px'>❌ Firebase load hoy nai. Internet check kore abar open korun.</p>";
+    return;
+  }
+  firebase.initializeApp(firebaseConfig);
+  auth = firebase.auth();
+  db = firebase.firestore();
+  // iOS Telegram WebView এ WebSocket/stream অনেক সময় আটকে যায়, তাই long polling
+  try { db.settings({ experimentalForceLongPolling: true, merge: true }); } catch (e) {}
+
+  $("l_go").addEventListener("click", doLogin);
+  $("l_pw").addEventListener("keydown", e => { if (e.key === "Enter") doLogin(); });
+  $("l_em").addEventListener("keydown", e => { if (e.key === "Enter") $("l_pw").focus(); });
+  $("l_eye").addEventListener("click", () => {
+    const p = $("l_pw"); const show = p.type === "password";
+    p.type = show ? "text" : "password"; $("l_eye").textContent = show ? "Hide" : "Show";
+  });
+
+  // iOS এ IndexedDB আটকে গেলে ৭ সেকেন্ড পর লগইন ফর্ম দেখাবে (লোডারে আটকে থাকবে না)
+  setTimeout(() => { if (!authSettled) showLogin(); }, 7000);
+
+  const P = firebase.auth.Auth.Persistence;
+  auth.setPersistence(P.LOCAL)
+    .catch(() => auth.setPersistence(P.SESSION))
+    .catch(() => auth.setPersistence(P.NONE))
+    .catch(() => {})
+    .then(() => auth.onAuthStateChanged(onAuth, err => {
+      $("loader").hidden = true; showLogin(); $("l_err").textContent = err && err.message || "Auth error";
+    }));
+}
+
+boot();
 </script>
 </body>
 </html>
