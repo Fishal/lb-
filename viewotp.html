@@ -103,9 +103,12 @@ if (tg && tg.colorScheme === "light") document.documentElement.setAttribute("dat
 var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 if (user && user.first_name) $("uname").textContent = user.first_name;
 
-var match = (location.search + location.hash).match(/[?#&]k=([a-f0-9]{32})(?![a-f0-9])/);
+// ============================================================
+// URL থেকে ডাটা খোঁজা (k= অথবা id=)
+// ============================================================
+var match = (location.search + location.hash).match(/[?#&](?:k|id)=([a-zA-Z0-9]+)(?![a-zA-Z0-9])/);
 if (!match) { $("block").classList.add("on"); return; }
-var KEY = match[1];
+var KEY = match[1]; // এটি এখন chat id অথবা key দুটোই হতে পারে
 $("app").hidden = false;
 
 var items = [], loaded = false, busy = false;
@@ -165,6 +168,7 @@ function load() {
   if (busy) return;
   busy = true;
   $("rf").disabled = true;
+  // এখানে KEY টি সরাসরি ডকুমেন্ট আইডি হিসেবে পাঠানো হচ্ছে
   fetch(BASE + KEY + "?key=" + API_KEY, { cache: "no-store" })
     .then(function (r) {
       if (r.status === 404) return null;
