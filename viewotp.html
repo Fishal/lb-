@@ -103,7 +103,7 @@ if (tg && tg.colorScheme === "light") document.documentElement.setAttribute("dat
 var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
 if (user && user.first_name) $("uname").textContent = user.first_name;
 
-var match = location.hash.match(/[#&]k=([a-f0-9]{32})(&|$)/);
+var match = (location.search + location.hash).match(/[?#&]k=([a-f0-9]{32})(?![a-f0-9])/);
 if (!match) { $("block").classList.add("on"); return; }
 var KEY = match[1];
 $("app").hidden = false;
