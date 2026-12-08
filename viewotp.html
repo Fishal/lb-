@@ -204,18 +204,23 @@ function blockAll(msg){
   $('block').classList.add('on');
 }
 
-if(!tg || !tg.initData || tg.platform === 'unknown'){ blockAll(); return; }
+const PARAMS = new URLSearchParams(location.search);
+const DEMO = PARAMS.get('demo') === '1';                 // ?demo=1 → নকল ডাটা, যেকোনো ব্রাউজারে
+const TEST = PARAMS.get('test') === '1';                 // ?k=...&test=1 → আসল ডাটা, Telegram ছাড়া
+const inTg = !!(tg && tg.initData && tg.platform !== 'unknown');
 
-const KEY = new URLSearchParams(location.search).get('k') || '';
-if(!/^[a-f0-9]{40}$/.test(KEY)){
+if(!inTg && !DEMO && !TEST){ blockAll(); return; }
+
+const KEY = PARAMS.get('k') || '';
+if(!DEMO && !/^[a-f0-9]{40}$/.test(KEY)){
   blockAll('লিংকটি সঠিক নয়। বটে 📥 My OTPs → 👁 View OTP বাটন থেকে আবার খুলুন।');
   return;
 }
 
-tg.ready(); tg.expand();
-try{ tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){}
+if(inTg){ tg.ready(); tg.expand(); }
+try{ inTg && tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){}
 
-const me = tg.initDataUnsafe && tg.initDataUnsafe.user;
+const me = inTg ? (tg.initDataUnsafe && tg.initDataUnsafe.user) : null;
 
 /* ---------- Profile ---------- */
 try{
@@ -230,17 +235,18 @@ try{
 
 /* ---------- Theme ---------- */
 function applyTheme(){
-  document.documentElement.setAttribute('data-theme', tg.colorScheme==='light'?'light':'dark');
-  try{ tg.setHeaderColor && tg.setHeaderColor('bg_color'); }catch(e){}
+  const light = inTg ? tg.colorScheme==='light' : (window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+  document.documentElement.setAttribute('data-theme', light?'light':'dark');
+  try{ inTg && tg.setHeaderColor && tg.setHeaderColor('bg_color'); }catch(e){}
 }
-applyTheme(); tg.onEvent && tg.onEvent('themeChanged',applyTheme);
+applyTheme(); inTg && tg.onEvent && tg.onEvent('themeChanged',applyTheme);
 
 /* ---------- Fullscreen ---------- */
 function safeTop(){
   const a=(tg.safeAreaInset&&tg.safeAreaInset.top)||0, c=(tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top)||0;
   document.documentElement.style.setProperty('--top',(tg.isFullscreen?(a+c):0)+'px');
 }
-if(tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen){
+if(inTg && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen){
   $('fs').style.display='flex';
   $('fs').addEventListener('click',()=>{ try{ tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen(); }catch(e){} });
   ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'].forEach(ev=>tg.onEvent(ev,safeTop));
@@ -329,6 +335,18 @@ async function load(manual){
   loading=true;
   const rf=$('rf');
   if(manual){ rf.classList.add('spin'); if(!items.length) skeleton(); }
+  if(DEMO){
+    const n=nowSec();
+    items=[
+      {number:'393201234567',service:'Facebook',otp:'482913',ts:n-25,flag:'🇮🇹',cc:'it',country:'Italy'},
+      {number:'4915112345678',service:'TikTok',otp:'7731',ts:n-310,flag:'🇩🇪',cc:'de',country:'Germany'},
+      {number:'380671234567',service:'Instagram',otp:'905514',ts:n-2400,flag:'🇺🇦',cc:'ua',country:'Ukraine'},
+      {number:'33612345678',service:'WhatsApp',otp:'228-114',ts:n-9000,flag:'🇫🇷',cc:'fr',country:'France'}
+    ];
+    updated=n; render(); tick();
+    loading=false; setTimeout(()=>rf.classList.remove('spin'),400);
+    return;
+  }
   try{
     const r=await fetch(DOC_URL+'?_='+Date.now(),{cache:'no-store'});
     if(r.status===404){
