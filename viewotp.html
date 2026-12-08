@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>View OTP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#080c17;--card:rgba(20,28,50,.6);--card2:rgba(30,42,75,.8);--line:rgba(255,255,255,.08);
+  --tx:#f2f5ff;--sub:#8b9bc4;--ac:#4f8cff;--acbg:rgba(79,140,255,.15);--ok:#10b981;--okbg:rgba(16,185,129,.2)}
+:root[data-theme="light"]{--bg:#f2f5fc;--card:rgba(255,255,255,.7);--card2:#eef2ff;--line:rgba(0,0,0,.08);
+  --tx:#101828;--sub:#5d6a8a;--ac:#2563eb;--acbg:rgba(37,99,235,.1);--ok:#059669;--okbg:rgba(5,150,105,.15)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);min-height:100vh;padding:12px 16px 70px;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+.block{display:none;text-align:center;margin-top:30vh;line-height:1.8;color:var(--sub)}
+.block.on{display:block}
+.block b{display:block;font-size:52px}
+.header-card,.top-controls,.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.header-card{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:16px}
+.profile-pic{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}
+.greet{font-size:21px;font-weight:800;overflow-wrap:anywhere}
+.greet span{color:var(--ac)}
+.sub{font-size:13px;color:var(--sub);margin-top:4px}
+.top-controls{padding:16px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tot{font-size:13px;color:var(--sub);font-weight:600}
+.tot-num{display:flex;align-items:center;gap:10px}
+.tot-num b{font-size:32px}
+.live{font-size:11px;font-weight:700;color:var(--ok);background:var(--okbg);padding:4px 8px;border-radius:6px}
+.btn{border:0;background:var(--ac);color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.q{width:100%;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--tx);font-size:14px;outline:none}
+.q:focus{border-color:var(--ac)}
+.card{margin-top:12px;padding:16px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.r1{display:flex;align-items:center;gap:12px}
+.lg{width:46px;height:46px;flex:none;border-radius:12px;background:var(--card2);color:var(--ac);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;position:relative}
+.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mid{flex:1;min-width:0}
+.svc{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 8px;border-radius:8px;
+  border:1px solid var(--line);font-size:12px;color:var(--sub);font-weight:600}
+.badge img{width:16px;height:11px;object-fit:cover;border-radius:2px}
+.otp,.num{border:0;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace}
+.otp{font-size:21px;font-weight:800;letter-spacing:1px;color:var(--ac);background:var(--acbg);padding:10px 12px;border-radius:12px}
+.r2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
+  margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.num{font-size:14px;font-weight:600;color:var(--tx);background:var(--card2);padding:7px 12px;border-radius:8px}
+.otp.copied,.num.copied{color:var(--ok);background:var(--okbg)}
+.time{font-size:13px;color:var(--sub)}
+.empty{text-align:center;color:var(--sub);margin-top:50px;line-height:1.8}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);
+  padding:11px 22px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="block" id="block"><b>🔒</b><span id="blockMsg">বট থেকে "View OTP" বাটন চেপে পেজটি খুলুন।</span></div>
+
+<div id="app" hidden>
+  <div class="header-card">
+    <img class="profile-pic" src="bot.png" alt="" onerror="this.remove()">
+    <div>
+      <div class="greet">🤖 Hi <span id="uname">User</span></div>
+      <div class="sub">Last 24 Hours OTP Record</div>
+    </div>
+  </div>
+  <div class="top-controls">
+    <div class="head">
+      <div>
+        <div class="tot">মোট OTP</div>
+        <div class="tot-num"><b id="tot">0</b><span class="live">● Live</span></div>
+      </div>
+      <button class="btn" id="rf">↻ Refresh</button>
+    </div>
+    <input class="q" id="q" placeholder="Number, Service বা OTP খুঁজুন" autocomplete="off">
+  </div>
+  <div id="list"><div class="empty">লোড হচ্ছে...</div></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var PROJECT = "otp-leaderboard", API_KEY = "AIzaSyB-36oIAwyzDyyHvabfQ_8bqr6HHOfXnPs";
+var BASE = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/views/";
+var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+}
+
+if (tg && tg.colorScheme === "light") document.documentElement.setAttribute("data-theme", "light");
+var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+if (user && user.first_name) $("uname").textContent = user.first_name;
+
+var match = location.hash.match(/[#&]k=([a-f0-9]{32})(&|$)/);
+if (!match) { $("block").classList.add("on"); return; }
+var KEY = match[1];
+$("app").hidden = false;
+
+var items = [], loaded = false, busy = false;
+
+// 🇮🇹 -> it
+function flagCode(flag) {
+  var c = Array.from(flag || "").map(function (x) { return x.codePointAt(0) - 0x1F1E6; });
+  if (c.length !== 2 || c.some(function (n) { return n < 0 || n > 25; })) return "";
+  return String.fromCharCode(97 + c[0], 97 + c[1]);
+}
+
+function ago(ts) {
+  var s = Math.max(0, Math.floor(Date.now() / 1000) - ts);
+  if (s < 60) return s + " সেকেন্ড আগে";
+  if (s < 3600) return Math.floor(s / 60) + " মিনিট আগে";
+  return Math.floor(s / 3600) + " ঘণ্টা আগে";
+}
+
+function render() {
+  if (!loaded) return;
+  var q = $("q").value.toLowerCase().trim();
+  var since = Date.now() / 1000 - 86400;
+  var f = items.filter(function (i) {
+    return i.ts > since && (i.number + " " + i.service + " " + i.country + " " + i.otp).toLowerCase().indexOf(q) > -1;
+  });
+  $("tot").textContent = f.length;
+  if (!f.length) {
+    $("list").innerHTML = '<div class="empty">📭<br>কোনো OTP পাওয়া যায়নি।</div>';
+    return;
+  }
+  $("list").innerHTML = f.map(function (i) {
+    var logo = String(i.service).toLowerCase().replace(/[^a-z0-9]/g, "");
+    var cc = flagCode(i.flag);
+    var flag = cc ? '<img src="https://flagcdn.com/w80/' + cc + '.png" alt="">' : esc(i.flag);
+    return '<div class="card"><div class="r1">' +
+      '<div class="lg">' + esc(String(i.service).charAt(0).toUpperCase()) +
+        (logo ? '<img src="logo/' + logo + '.png" alt="">' : "") + '</div>' +
+      '<div class="mid"><div class="svc">' + esc(i.service) + '</div>' +
+        '<div class="badge">' + flag + '<span>' + esc(i.country) + '</span></div></div>' +
+      '<button class="otp" data-c="' + esc(i.otp) + '">' + esc(i.otp) + '</button></div>' +
+      '<div class="r2"><button class="num" data-c="' + esc(i.number) + '">📞 ' + esc(i.number) + '</button>' +
+      '<span class="time">🕐 ' + ago(i.ts) + '</span></div></div>';
+  }).join("");
+}
+
+// লোগো না থাকলে প্রথম অক্ষর দেখাবে
+document.addEventListener("error", function (e) {
+  if (e.target.tagName === "IMG") e.target.remove();
+}, true);
+
+function showEmpty(msg) {
+  if (!loaded) $("list").innerHTML = '<div class="empty">⚠️<br>' + msg + '</div>';
+  else toast(msg);
+}
+
+function load() {
+  if (busy) return;
+  busy = true;
+  $("rf").disabled = true;
+  fetch(BASE + KEY + "?key=" + API_KEY, { cache: "no-store" })
+    .then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(function (j) {
+      items = JSON.parse((j && j.fields && j.fields.json && j.fields.json.stringValue) || "[]");
+      loaded = true;
+      render();
+    })
+    .catch(function (e) { showEmpty("ডাটা লোড হয়নি (" + esc(e.message) + ")"); })
+    .then(function () { busy = false; $("rf").disabled = false; });
+}
+
+var timer;
+function toast(t) {
+  $("toast").textContent = t;
+  $("toast").classList.add("on");
+  clearTimeout(timer);
+  timer = setTimeout(function () { $("toast").classList.remove("on"); }, 1500);
+}
+
+$("list").addEventListener("click", function (e) {
+  var el = e.target.closest("[data-c]");
+  if (!el) return;
+  navigator.clipboard.writeText(el.getAttribute("data-c")).then(function () {
+    el.classList.add("copied");
+    toast("Copied");
+    setTimeout(function () { el.classList.remove("copied"); }, 1200);
+  }).catch(function () { toast("কপি করা যায়নি"); });
+});
+$("rf").addEventListener("click", load);
+$("q").addEventListener("input", render);
+window.addEventListener("hashchange", function () { location.reload(); });
+
+load();
+setInterval(function () { if (!document.hidden) load(); }, 60000);
+setInterval(function () { if (!document.hidden) render(); }, 30000);
+})();
+</script>
+</body>
+</html>
