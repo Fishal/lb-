@@ -2,212 +2,384 @@
 <html lang="bn">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src 'self' https://flagcdn.com data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>View OTP</title>
+<script>
+window.addEventListener('error',function(e){
+  var b=document.getElementById('block'),m=document.getElementById('blockMsg');
+  if(b&&m){m.textContent='Error: '+(e.message||'unknown');b.classList.add('on');}
+});
+</script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{--bg:#080c17;--card:rgba(20,28,50,.6);--card2:rgba(30,42,75,.8);--line:rgba(255,255,255,.08);
-  --tx:#f2f5ff;--sub:#8b9bc4;--ac:#4f8cff;--acbg:rgba(79,140,255,.15);--ok:#10b981;--okbg:rgba(16,185,129,.2)}
-:root[data-theme="light"]{--bg:#f2f5fc;--card:rgba(255,255,255,.7);--card2:#eef2ff;--line:rgba(0,0,0,.08);
-  --tx:#101828;--sub:#5d6a8a;--ac:#2563eb;--acbg:rgba(37,99,235,.1);--ok:#059669;--okbg:rgba(5,150,105,.15)}
+:root{
+  --bg:#080c17; --card:rgba(20,28,50,0.6); --card2:rgba(30,42,75,0.8); --line:rgba(255,255,255,0.08);
+  --tx:#f2f5ff; --sub:#8b9bc4; --ac:#4f8cff; --acbg:rgba(79,140,255,.15);
+  --ok:#10b981; --okbg:rgba(16,185,129,.2);
+  --glow:rgba(79,140,255,.2);
+  --top:0px;
+}
+:root[data-theme="light"]{
+  --bg:#f2f5fc; --card:rgba(255,255,255,0.7); --card2:rgba(241,245,255,0.8); --line:rgba(0,0,0,0.06);
+  --tx:#101828; --sub:#5d6a8a; --ac:#2563eb; --acbg:rgba(37,99,235,.1);
+  --ok:#059669; --okbg:rgba(5,150,105,.15);
+  --glow:rgba(37,99,235,.15);
+}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--tx);min-height:100vh;padding:12px 16px 70px;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
-.block{display:none;text-align:center;margin-top:30vh;line-height:1.8;color:var(--sub)}
-.block.on{display:block}
-.block b{display:block;font-size:52px}
-.header-card,.top-controls,.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
-.header-card{display:flex;align-items:center;gap:14px;padding:16px;margin-bottom:16px}
-.profile-pic{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--ac)}
-.greet{font-size:21px;font-weight:800;overflow-wrap:anywhere}
-.greet span{color:var(--ac)}
-.sub{font-size:13px;color:var(--sub);margin-top:4px}
-.top-controls{padding:16px}
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.tot{font-size:13px;color:var(--sub);font-weight:600}
-.tot-num{display:flex;align-items:center;gap:10px}
-.tot-num b{font-size:32px}
-.live{font-size:11px;font-weight:700;color:var(--ok);background:var(--okbg);padding:4px 8px;border-radius:6px}
-.btn{border:0;background:var(--ac);color:#fff;font-weight:700;padding:10px 16px;border-radius:10px;cursor:pointer}
-.btn:disabled{opacity:.5}
-.q{width:100%;margin-top:12px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
-  background:var(--card2);color:var(--tx);font-size:14px;outline:none}
-.q:focus{border-color:var(--ac)}
-.card{margin-top:12px;padding:16px;animation:in .35s ease both}
-@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.r1{display:flex;align-items:center;gap:12px}
-.lg{width:46px;height:46px;flex:none;border-radius:12px;background:var(--card2);color:var(--ac);
-  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;overflow:hidden;position:relative}
-.lg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.mid{flex:1;min-width:0}
-.svc{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{display:inline-flex;align-items:center;gap:6px;margin-top:4px;padding:4px 8px;border-radius:8px;
-  border:1px solid var(--line);font-size:12px;color:var(--sub);font-weight:600}
-.badge img{width:16px;height:11px;object-fit:cover;border-radius:2px}
-.otp,.num{border:0;cursor:pointer;font-family:ui-monospace,Menlo,Consolas,monospace}
-.otp{font-size:21px;font-weight:800;letter-spacing:1px;color:var(--ac);background:var(--acbg);padding:10px 12px;border-radius:12px}
-.r2{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
-  margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.num{font-size:14px;font-weight:600;color:var(--tx);background:var(--card2);padding:7px 12px;border-radius:8px}
-.otp.copied,.num.copied{color:var(--ok);background:var(--okbg)}
-.time{font-size:13px;color:var(--sub)}
-.empty{text-align:center;color:var(--sub);margin-top:50px;line-height:1.8}
-.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);
-  padding:11px 22px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
-.toast.on{opacity:1}
+html,body{background:var(--bg); overflow-x:hidden;}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+  font-size:16px;color:var(--tx);min-height:100vh;padding:0 16px 60px;
+  padding-top:calc(var(--top) + 10px);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+img{-webkit-user-drag:none;pointer-events:none}
+
+.block{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;
+  gap:12px;text-align:center;padding:30px;background:var(--bg);z-index:99}
+.block.on{display:flex}
+.block .bic{font-size:56px}
+.block h2{font-size:21px}
+.block p{color:var(--sub);font-size:15px;line-height:1.6;max-width:300px}
+
+.header-card{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);
+  border-radius:20px;margin-bottom:20px;box-shadow:0 8px 32px rgba(0,0,0,0.15);}
+.profile-pic{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--ac);
+  box-shadow:0 0 15px var(--glow);flex:none;background:var(--card2);}
+.profile-info{flex:1;min-width:0}
+.greet-txt{font-size:22px;font-weight:800;letter-spacing:-.5px;line-height:1.2;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px;}
+.greet-txt .bot-emoji{font-size:22px;line-height:1;display:inline-flex;align-items:center;filter:drop-shadow(0 0 6px var(--glow));}
+.greet-txt span{color:var(--ac)}
+.sub-txt{font-size:13px;color:var(--sub);margin-top:4px;display:flex;align-items:center;gap:6px;}
+.sub-txt svg{width:14px;height:14px;opacity:0.8;}
+
+.top-controls{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:16px;}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;}
+.tot-wrap{display:flex;flex-direction:column;gap:2px;}
+.tot{font-size:13px;color:var(--sub);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.tot-num{display:flex;align-items:center;gap:10px;}
+.tot-num b{font-size:32px;line-height:1;color:var(--tx);letter-spacing:-1px;font-variant-numeric:tabular-nums;}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ok);
+  background:var(--okbg);padding:4px 8px;border-radius:6px;letter-spacing:0.5px;}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 6px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.upd{font-size:11px;color:var(--sub);margin-top:4px}
+
+.acts{display:flex;gap:8px;}
+.btn{border:0;background:var(--ac);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:10px;
+  cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s ease;box-shadow:0 4px 12px var(--glow);}
+.btn:active{transform:scale(.95);opacity:.9}
+.btn.ghost{background:rgba(255,255,255,0.05);color:var(--tx);border:1px solid var(--line);box-shadow:none;}
+:root[data-theme="light"] .btn.ghost{background:rgba(0,0,0,0.03);}
+.btn svg{width:16px;height:16px}
+.btn.spin svg{animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.search-box{position:relative;width:100%;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);}
+.search-box svg{position:absolute;left:12px;top:calc(50% + 6px);transform:translateY(-50%);width:16px;height:16px;color:var(--sub);pointer-events:none;}
+.q{width:100%;padding:12px 14px 12px 36px;border-radius:10px;border:1px solid var(--line);background:var(--card2);
+  color:var(--tx);font-size:14px;outline:none;-webkit-user-select:text;user-select:text;transition:all .2s;}
+.q:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acbg)}
+.q::placeholder{color:var(--sub)}
+
+.card{margin-top:12px;padding:16px;border-radius:16px;background:var(--card);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);border:1px solid var(--line);position:relative;overflow:hidden;
+  transition:transform .2s ease;animation:cardIn .4s cubic-bezier(0.16,1,0.3,1) both;}
+.card:active{transform:scale(0.98);}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.r1{display:flex;align-items:center;gap:14px}
+.ic{position:relative;width:46px;height:46px;flex:none}
+.ic .lg{width:46px;height:46px;border-radius:12px;object-fit:cover;background:var(--card2);display:flex;
+  align-items:center;justify-content:center;font-weight:800;font-size:20px;color:var(--ac)}
+.mid{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.svc{font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+.country-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);
+  border:1px solid var(--line);padding:4px 8px;border-radius:8px;font-size:12px;color:var(--sub);font-weight:600;width:fit-content;}
+:root[data-theme="light"] .country-badge{background:rgba(0,0,0,0.03);}
+.country-badge img{width:16px;height:11px;border-radius:2px;object-fit:cover;box-shadow:0 1px 3px rgba(0,0,0,0.2);}
+
+.otp{border:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:22px;font-weight:800;letter-spacing:2px;
+  color:var(--ac);background:var(--acbg);padding:10px 16px;border-radius:12px;cursor:pointer;transition:all .2s ease;}
+.otp:active{transform:scale(.92)}
+.otp.copied,.num.copied{background:var(--okbg);color:var(--ok);animation:highlight .4s ease;}
+@keyframes highlight{0%{transform:scale(1)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+.r2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.num{border:0;display:inline-flex;align-items:center;gap:6px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;
+  font-weight:600;color:var(--tx);background:var(--card2);padding:7px 12px;border-radius:8px;cursor:pointer;letter-spacing:.3px;transition:all .2s ease;}
+.num:active{transform:scale(.92)}
+.num svg,.time svg{width:14px;height:14px;flex:none;opacity:.7}
+.time{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--sub);font-weight:500;}
+
+.sk{height:100px;margin-top:12px;border-radius:16px;background:var(--card);border:1px solid var(--line);opacity:.5;animation:shimmer 1.4s ease-in-out infinite;}
+@keyframes shimmer{0%,100%{opacity:.3}50%{opacity:.6}}
+
+.empty{text-align:center;color:var(--sub);margin-top:60px;line-height:1.8;font-size:15px}
+.empty b{display:block;font-size:48px;margin-bottom:10px;opacity:0.8}
+
+.toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,20px) scale(.9);background:var(--tx);color:var(--bg);
+  padding:12px 24px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;z-index:90;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);transition:all .3s cubic-bezier(0.16,1,0.3,1);}
+.toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+@media print{body{display:none!important}}
 </style>
 </head>
 <body>
 
-<div class="block" id="block"><b>🔒</b><span id="blockMsg">বট থেকে "View OTP" বাটন চেপে পেজটি খুলুন।</span></div>
-
-<div id="app" hidden>
-  <div class="header-card">
-    <img class="profile-pic" src="bot.png" alt="" onerror="this.remove()">
-    <div>
-      <div class="greet">🤖 Hi <span id="uname">User</span></div>
-      <div class="sub">Last 24 Hours OTP Record</div>
-    </div>
-  </div>
-  <div class="top-controls">
-    <div class="head">
-      <div>
-        <div class="tot">মোট OTP</div>
-        <div class="tot-num"><b id="tot">0</b><span class="live">● Live</span></div>
-      </div>
-      <button class="btn" id="rf">↻ Refresh</button>
-    </div>
-    <input class="q" id="q" placeholder="Number, Service বা OTP খুঁজুন" autocomplete="off">
-  </div>
-  <div id="list"><div class="empty">লোড হচ্ছে...</div></div>
+<div class="block" id="block">
+  <div class="bic">🔒</div>
+  <h2>অ্যাক্সেস বন্ধ</h2>
+  <p id="blockMsg">এই পেজটি শুধু Telegram বটের ভেতর থেকে খোলা যাবে।</p>
 </div>
 
-<div class="toast" id="toast"></div>
+<div id="app" style="display:none">
+  <div class="header-card">
+    <img class="profile-pic" id="pfp" src="bot.png" alt="Bot Logo">
+    <div class="profile-info">
+      <div class="greet-txt">
+        <span class="bot-emoji" aria-hidden="true">🤖</span>
+        Hi <span id="uname">Telegram User</span>
+      </div>
+      <div class="sub-txt">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Last 24 Hours OTP Record
+      </div>
+    </div>
+  </div>
+
+  <div class="top-controls">
+    <div class="head">
+      <div class="tot-wrap">
+        <div class="tot">মোট OTP</div>
+        <div class="tot-num">
+          <b id="tot">0</b>
+          <span class="live"><i></i>Live</span>
+        </div>
+        <div class="upd" id="upd"></div>
+      </div>
+      <div class="acts">
+        <button class="btn ghost" id="fs" style="display:none" aria-label="Full screen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+        </button>
+        <button class="btn" id="rf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+          Refresh
+        </button>
+      </div>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input class="q" id="q" placeholder="Number, Service বা OTP খুঁজুন" autocomplete="off">
+    </div>
+  </div>
+  <div id="list"></div>
+</div>
+
+<div class="toast" id="toast">Copied</div>
 
 <script>
 (function(){
-"use strict";
-var PROJECT = "otp-leaderboard", API_KEY = "AIzaSyB-36oIAwyzDyyHvabfQ_8bqr6HHOfXnPs";
-var BASE = "https://firestore.googleapis.com/v1/projects/" + PROJECT + "/databases/(default)/documents/views/";
-var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
+'use strict';
 
-function $(id) { return document.getElementById(id); }
-function esc(s) {
-  return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+/* ================= CONFIG ================= */
+const PROJECT_ID   = 'otp-leaderboard';  // Firebase project id
+const COLLECTION   = 'otp_views';        // firebase_sync.php এর FB_COLLECTION
+const AUTO_REFRESH = 20;                 // কত সেকেন্ড পরপর অটো রিফ্রেশ
+const LOGO_DIR     = 'logo/';            // GitHub-এ logo/facebook.png এভাবে রাখুন
+/* ========================================== */
+
+const tg = window.Telegram && window.Telegram.WebApp;
+const $ = id => document.getElementById(id);
+
+function blockAll(msg){
+  const a=$('app'); if(a) a.remove();
+  if(msg) $('blockMsg').textContent = msg;
+  $('block').classList.add('on');
 }
 
-if (tg && tg.colorScheme === "light") document.documentElement.setAttribute("data-theme", "light");
-var user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
-if (user && user.first_name) $("uname").textContent = user.first_name;
+if(!tg || !tg.initData || tg.platform === 'unknown'){ blockAll(); return; }
 
-// ============================================================
-// URL থেকে ডাটা খোঁজা (k= অথবা id=)
-// ============================================================
-var match = (location.search + location.hash).match(/[?#&](?:k|id)=([a-zA-Z0-9]+)(?![a-zA-Z0-9])/);
-if (!match) { $("block").classList.add("on"); return; }
-var KEY = match[1]; // এটি এখন chat id অথবা key দুটোই হতে পারে
-$("app").hidden = false;
-
-var items = [], loaded = false, busy = false;
-
-// 🇮🇹 -> it
-function flagCode(flag) {
-  var c = Array.from(flag || "").map(function (x) { return x.codePointAt(0) - 0x1F1E6; });
-  if (c.length !== 2 || c.some(function (n) { return n < 0 || n > 25; })) return "";
-  return String.fromCharCode(97 + c[0], 97 + c[1]);
+const KEY = new URLSearchParams(location.search).get('k') || '';
+if(!/^[a-f0-9]{40}$/.test(KEY)){
+  blockAll('লিংকটি সঠিক নয়। বটে 📥 My OTPs → 👁 View OTP বাটন থেকে আবার খুলুন।');
+  return;
 }
 
-function ago(ts) {
-  var s = Math.max(0, Math.floor(Date.now() / 1000) - ts);
-  if (s < 60) return s + " সেকেন্ড আগে";
-  if (s < 3600) return Math.floor(s / 60) + " মিনিট আগে";
-  return Math.floor(s / 3600) + " ঘণ্টা আগে";
+tg.ready(); tg.expand();
+try{ tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){}
+
+const me = tg.initDataUnsafe && tg.initDataUnsafe.user;
+
+/* ---------- Profile ---------- */
+try{
+  const pfp = $('pfp');
+  const name = me ? ([me.first_name, me.last_name].filter(Boolean).join(' ') || me.username || 'User') : 'User';
+  if(me) $('uname').textContent = name;
+  const initial = encodeURIComponent((name.charAt(0) || '?').toUpperCase());
+  const fallbackSvg = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56"><rect width="56" height="56" fill="%234f8cff"/><text x="28" y="35" font-size="24" font-family="sans-serif" font-weight="bold" fill="white" text-anchor="middle">'+initial+'</text></svg>';
+  pfp.onerror = function(){ this.onerror=null; this.src=fallbackSvg; };
+  pfp.src = 'bot.png';
+}catch(e){}
+
+/* ---------- Theme ---------- */
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', tg.colorScheme==='light'?'light':'dark');
+  try{ tg.setHeaderColor && tg.setHeaderColor('bg_color'); }catch(e){}
+}
+applyTheme(); tg.onEvent && tg.onEvent('themeChanged',applyTheme);
+
+/* ---------- Fullscreen ---------- */
+function safeTop(){
+  const a=(tg.safeAreaInset&&tg.safeAreaInset.top)||0, c=(tg.contentSafeAreaInset&&tg.contentSafeAreaInset.top)||0;
+  document.documentElement.style.setProperty('--top',(tg.isFullscreen?(a+c):0)+'px');
+}
+if(tg.isVersionAtLeast && tg.isVersionAtLeast('8.0') && tg.requestFullscreen){
+  $('fs').style.display='flex';
+  $('fs').addEventListener('click',()=>{ try{ tg.isFullscreen?tg.exitFullscreen():tg.requestFullscreen(); }catch(e){} });
+  ['fullscreenChanged','safeAreaChanged','contentSafeAreaChanged'].forEach(ev=>tg.onEvent(ev,safeTop));
 }
 
-function render() {
-  if (!loaded) return;
-  var q = $("q").value.toLowerCase().trim();
-  var since = Date.now() / 1000 - 86400;
-  var f = items.filter(function (i) {
-    return i.ts > since && (i.number + " " + i.service + " " + i.country + " " + i.otp).toLowerCase().indexOf(q) > -1;
-  });
-  $("tot").textContent = f.length;
-  if (!f.length) {
-    $("list").innerHTML = '<div class="empty">📭<br>কোনো OTP পাওয়া যায়নি।</div>';
+/* ---------- Copy guard ---------- */
+['contextmenu','dragstart','selectstart','copy','cut'].forEach(ev=>{
+  document.addEventListener(ev,e=>{ if(e.target && e.target.id==='q') return; e.preventDefault(); });
+});
+
+let locked=false, items=[], updated=0, loading=false;
+
+/* ---------- Helpers ---------- */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowSec=()=>Math.floor(Date.now()/1000);
+function ago(ts){
+  const s=Math.max(0,nowSec()-ts);
+  if(s<60) return s+' সেকেন্ড আগে';
+  if(s<3600) return Math.floor(s/60)+' মিনিট আগে';
+  return Math.floor(s/3600)+' ঘণ্টা আগে';
+}
+const IC_PHONE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+const IC_CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+
+function logoHTML(i){
+  const letter=esc((i.service||'?').charAt(0).toUpperCase());
+  const key=String(i.service||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  if(key) return `<img class="lg" src="${LOGO_DIR}${key}.png" alt="" data-ltr="${letter}">`;
+  return `<div class="lg">${letter}</div>`;
+}
+document.addEventListener('error',e=>{
+  const t=e.target; if(!t||t.tagName!=='IMG'||!t.dataset.ltr) return;
+  const d=document.createElement('div'); d.className='lg'; d.textContent=t.dataset.ltr; t.replaceWith(d);
+},true);
+
+/* ---------- Render ---------- */
+function render(){
+  if(locked) return;
+  const since=nowSec()-86400;
+  const q=$('q').value.toLowerCase().trim();
+  const f=items.filter(i=>i.ts>=since && (!q||(i.number+' '+i.service+' '+i.country+' '+i.otp).toLowerCase().includes(q)));
+  $('tot').textContent=f.length;
+
+  const list=$('list');
+  if(!f.length){
+    list.innerHTML='<div class="empty"><b>📭</b>কোনো OTP পাওয়া যায়নি।<br>নম্বর নিয়ে OTP আসার অপেক্ষা করুন।</div>';
     return;
   }
-  $("list").innerHTML = f.map(function (i) {
-    var logo = String(i.service).toLowerCase().replace(/[^a-z0-9]/g, "");
-    var cc = flagCode(i.flag);
-    var flag = cc ? '<img src="https://flagcdn.com/w80/' + cc + '.png" alt="">' : esc(i.flag);
-    return '<div class="card"><div class="r1">' +
-      '<div class="lg">' + esc(String(i.service).charAt(0).toUpperCase()) +
-        (logo ? '<img src="logo/' + logo + '.png" alt="">' : "") + '</div>' +
-      '<div class="mid"><div class="svc">' + esc(i.service) + '</div>' +
-        '<div class="badge">' + flag + '<span>' + esc(i.country) + '</span></div></div>' +
-      '<button class="otp" data-c="' + esc(i.otp) + '">' + esc(i.otp) + '</button></div>' +
-      '<div class="r2"><button class="num" data-c="' + esc(i.number) + '">📞 ' + esc(i.number) + '</button>' +
-      '<span class="time">🕐 ' + ago(i.ts) + '</span></div></div>';
-  }).join("");
+  list.innerHTML=f.map((i,n)=>{
+    const flagImg = /^[a-z]{2}$/.test(i.cc||'') ? `<img src="https://flagcdn.com/w80/${i.cc}.png" alt="">` : esc(i.flag);
+    return `<div class="card" style="animation-delay:${Math.min(n*40,400)}ms">
+      <div class="r1">
+        <div class="ic">${logoHTML(i)}</div>
+        <div class="mid">
+          <div class="svc">${esc(i.service)}</div>
+          <div class="country-badge">${flagImg} <span>${esc(i.country)}</span></div>
+        </div>
+        <button type="button" class="otp" data-c="${esc(i.otp)}">${esc(i.otp)}</button>
+      </div>
+      <div class="r2">
+        <button type="button" class="num" data-c="${esc(i.number)}">${IC_PHONE}${esc(i.number)}</button>
+        <span class="time" data-ts="${Number(i.ts)||0}">${IC_CLOCK}<span class="ago-txt">${esc(ago(i.ts))}</span></span>
+      </div>
+    </div>`;
+  }).join('');
 }
 
-// লোগো না থাকলে প্রথম অক্ষর দেখাবে
-document.addEventListener("error", function (e) {
-  if (e.target.tagName === "IMG") e.target.remove();
-}, true);
-
-function showEmpty(msg) {
-  if (!loaded) $("list").innerHTML = '<div class="empty">⚠️<br>' + msg + '</div>';
-  else toast(msg);
+function tick(){
+  if(locked || document.hidden) return;
+  document.querySelectorAll('.time').forEach(el=>{
+    const ts=parseInt(el.getAttribute('data-ts'),10);
+    const t=el.querySelector('.ago-txt');
+    if(!isNaN(ts) && t) t.textContent=ago(ts);
+  });
+  if(updated) $('upd').textContent='আপডেট: '+ago(updated);
 }
 
-function load() {
-  if (busy) return;
-  busy = true;
-  $("rf").disabled = true;
-  // এখানে KEY টি সরাসরি ডকুমেন্ট আইডি হিসেবে পাঠানো হচ্ছে
-  fetch(BASE + KEY + "?key=" + API_KEY, { cache: "no-store" })
-    .then(function (r) {
-      if (r.status === 404) return null;
-      if (!r.ok) throw new Error(r.status);
-      return r.json();
-    })
-    .then(function (j) {
-      items = JSON.parse((j && j.fields && j.fields.json && j.fields.json.stringValue) || "[]");
-      loaded = true;
-      render();
-    })
-    .catch(function (e) { showEmpty("ডাটা লোড হয়নি (" + esc(e.message) + ")"); })
-    .then(function () { busy = false; $("rf").disabled = false; });
+/* ---------- Firestore থেকে ডাটা ---------- */
+const DOC_URL='https://firestore.googleapis.com/v1/projects/'+encodeURIComponent(PROJECT_ID)
+  +'/databases/(default)/documents/'+COLLECTION+'/'+KEY;
+
+function skeleton(){ $('list').innerHTML='<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; }
+
+async function load(manual){
+  if(locked || loading) return;
+  loading=true;
+  const rf=$('rf');
+  if(manual){ rf.classList.add('spin'); if(!items.length) skeleton(); }
+  try{
+    const r=await fetch(DOC_URL+'?_='+Date.now(),{cache:'no-store'});
+    if(r.status===404){
+      items=[]; render();
+      $('list').innerHTML='<div class="empty"><b>📭</b>এখনো কোনো ডাটা sync হয়নি।<br>বটে 📥 My OTPs চাপুন, তারপর আবার খুলুন।</div>';
+      return;
+    }
+    if(r.status===403){ $('list').innerHTML='<div class="empty"><b>⛔</b>Firebase Rules পড়তে দিচ্ছে না।<br>Admin কে জানান।</div>'; return; }
+    if(!r.ok) throw new Error('HTTP '+r.status);
+
+    const j=await r.json();
+    const fl=j.fields||{};
+    const uid=fl.uid&&fl.uid.stringValue;
+    if(me && uid && String(me.id)!==String(uid)){
+      locked=true; blockAll('এই লিংকটি আপনার নয়। নিজের বট থেকে খুলুন।'); return;
+    }
+    let arr=[];
+    try{ arr=JSON.parse((fl.data&&fl.data.stringValue)||'[]'); }catch(e){ arr=[]; }
+    items=Array.isArray(arr)?arr:[];
+    items.sort((a,b)=>b.ts-a.ts);
+    updated=parseInt((fl.updated&&fl.updated.integerValue)||'0',10)||0;
+    render(); tick();
+  }catch(e){
+    if(!items.length) $('list').innerHTML='<div class="empty"><b>⚠️</b>ইন্টারনেট সংযোগ চেক করুন।</div>';
+  }finally{
+    loading=false;
+    setTimeout(()=>rf.classList.remove('spin'),400);
+  }
 }
 
-var timer;
-function toast(t) {
-  $("toast").textContent = t;
-  $("toast").classList.add("on");
-  clearTimeout(timer);
-  timer = setTimeout(function () { $("toast").classList.remove("on"); }, 1500);
+/* ---------- Copy ---------- */
+let tt;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1500);}
+function cp(t,el){
+  const done=()=>{ toast('Copied: '+t); if(el){ el.classList.add('copied'); setTimeout(()=>el.classList.remove('copied'),1200); } };
+  if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).then(done).catch(()=>fb(t,done)); }
+  else fb(t,done);
 }
+function fb(t,d){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(e){}a.remove();d();}
 
-$("list").addEventListener("click", function (e) {
-  var el = e.target.closest("[data-c]");
-  if (!el) return;
-  navigator.clipboard.writeText(el.getAttribute("data-c")).then(function () {
-    el.classList.add("copied");
-    toast("Copied");
-    setTimeout(function () { el.classList.remove("copied"); }, 1200);
-  }).catch(function () { toast("কপি করা যায়নি"); });
-});
-$("rf").addEventListener("click", load);
-$("q").addEventListener("input", render);
-window.addEventListener("hashchange", function () { location.reload(); });
+$('list').addEventListener('click',e=>{ const el=e.target.closest('[data-c]'); if(el) cp(el.getAttribute('data-c'),el); });
+$('rf').addEventListener('click',()=>load(true));
+$('q').addEventListener('input',render);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(false); });
 
-load();
-setInterval(function () { if (!document.hidden) load(); }, 60000);
-setInterval(function () { if (!document.hidden) render(); }, 30000);
+/* ---------- Init ---------- */
+$('app').style.display='block';
+load(true);
+setInterval(tick,1000);
+setInterval(()=>{ if(!document.hidden) load(false); }, AUTO_REFRESH*1000);
 })();
 </script>
 </body>
