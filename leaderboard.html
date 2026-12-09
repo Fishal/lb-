@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -155,7 +154,7 @@ body{padding-bottom:calc(130px + var(--safe-b))}
     </div>
   </div>
 
-  <div class="foot" id="foot">🎁 Prizes are paid every night at 12:01 AM</div>
+  <div class="foot" id="foot">🎁 Prizes are paid every night at 12:01 AM<br><span style="opacity:.5">v3 • Firestore</span></div>
 </div>
 
 <div class="me-card" id="meCard">
@@ -178,7 +177,7 @@ const FIREBASE_PROJECT_ID = 'otp-leaderboard';
 const FS_COLLECTION = 'lb_live';            // lb_live/today
 const FS_PHOTOS = 'lb_live_photos';         // lb_live_photos/{key}
 // আপনার সার্ভারের sync ফাইলের লিংক (খালি রাখলেও কাজ করবে, cron থেকে আপডেট হবে)
-const SYNC_URL = 'https://YOUR-DOMAIN.com/leaderboard_firebase_sync.php';
+const SYNC_URL = 'https://newmytogether.shop/GETPAIDBOT/leaderboard_firebase_sync.php';
 // বটের লিংক (Telegram এর বাইরে খুললে "Get Number" বাটনে যাবে)
 const BOT_LINK = 'https://t.me/otpincomereal2_bot';
 /* ========================================================= */
@@ -351,9 +350,14 @@ async function load(manual) {
   if (manual) { $('refreshBtn').classList.add('spin'); haptic(); }
   try {
     const res = await fetch(`${FS_BASE}/${FS_COLLECTION}/today`, { cache: 'no-store' });
-    if (res.status === 404) throw new Error('এখনো কোনো ডাটা sync হয়নি');
-    if (res.status === 403) throw new Error('Firestore rules এ lb_live পড়ার অনুমতি নেই');
-    if (!res.ok) throw new Error('HTTP ' + res.status);
+    if (!res.ok) {
+      let detail = '';
+      try { const j = await res.json(); detail = (j.error && j.error.message) || ''; } catch (e) {}
+      if (res.status === 404 && /database/i.test(detail)) throw new Error(`প্রজেক্ট "${FIREBASE_PROJECT_ID}" এ Firestore Database চালু নেই`);
+      if (res.status === 404) throw new Error('এখনো কোনো ডাটা sync হয়নি (lb_live/today নেই)');
+      if (res.status === 403) throw new Error('Firestore rules এ lb_live পড়ার অনুমতি নেই, অথবা প্রজেক্ট ID ভুল');
+      throw new Error('HTTP ' + res.status + (detail ? ' — ' + detail : ''));
+    }
     const doc = await res.json();
     const raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
     if (!raw) throw new Error('এখনো কোনো ডাটা sync হয়নি');
