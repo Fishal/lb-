@@ -154,7 +154,7 @@ body{padding-bottom:calc(130px + var(--safe-b))}
     </div>
   </div>
 
-  <div class="foot" id="foot">🎁 Prizes are paid every night at 12:01 AM<br><span style="opacity:.5">v3 • Firestore</span></div>
+  <div class="foot" id="foot">🎁 Prizes are paid every night at 12:01 AM<br><span style="opacity:.5">v4</span></div>
 </div>
 
 <div class="me-card" id="meCard">
@@ -171,21 +171,23 @@ body{padding-bottom:calc(130px + var(--safe-b))}
 <div class="toast" id="toast"></div>
 
 <script>
-/* ================= CONFIG (এখানে বদলান) ================= */
-// Firebase প্রজেক্ট ID (firebase-sa.json এর "project_id")
-const FIREBASE_PROJECT_ID = 'otp-leaderboard';
-const FS_COLLECTION = 'lb_live';            // lb_live/today
-const FS_PHOTOS = 'lb_live_photos';         // lb_live_photos/{key}
-// আপনার সার্ভারের sync ফাইলের লিংক (খালি রাখলেও কাজ করবে, cron থেকে আপডেট হবে)
-const SYNC_URL = 'https://newmytogether.shop/GETPAIDBOT/leaderboard_firebase_sync.php';
-// বটের লিংক (Telegram এর বাইরে খুললে "Get Number" বাটনে যাবে)
-const BOT_LINK = 'https://t.me/otpincomereal2_bot';
-/* ========================================================= */
-
+/* কোনো config এখানে নেই — বট লিংকের সাথে Firebase প্রজেক্ট ও sync লিংক পাঠায় */
+const params = new URLSearchParams(location.search);
+function cfg(name, re) {
+  let v = params.get(name) || '';
+  try {
+    if (v && re.test(v)) localStorage.setItem('lb_' + name, v);
+    else v = localStorage.getItem('lb_' + name) || '';
+  } catch (e) {}
+  return re.test(v) ? v : '';
+}
+const FIREBASE_PROJECT_ID = cfg('fp', /^[a-z0-9-]{4,40}$/);
+const SYNC_URL = cfg('su', /^https:\/\/[^\s"'<>]+\.php$/);
+const FS_COLLECTION = 'lb_live';
+const FS_PHOTOS = 'lb_live_photos';
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 const tg = window.Telegram && window.Telegram.WebApp;
 const $ = id => document.getElementById(id);
-const params = new URLSearchParams(location.search);
 const ME_ID = (params.get('id') || '').replace(/\D/g, '');
 const ME_KEY = /^[a-f0-9]{20}$/.test(params.get('k') || '') ? params.get('k') : '';
 let data = null, myPhoto = '', lastLoad = 0, loading = false;
@@ -332,7 +334,7 @@ function renderMe(top) {
   } else {
     $('meRank').innerHTML = `<button class="get-btn" id="getBtn">📱 Get Number</button>`;
     $('meHint').textContent = 'আজ এখনো কোনো OTP দেননি';
-    $('getBtn').onclick = () => { haptic('medium'); if (tg && tg.platform && tg.platform !== 'unknown') tg.close(); else location.href = BOT_LINK; };
+    $('getBtn').onclick = () => { haptic('medium'); if (tg && tg.close) tg.close(); };
   }
   card.classList.add('show');
 }
@@ -346,7 +348,9 @@ function renderError(msg) {
 
 /* ---------- Data ---------- */
 async function load(manual) {
-  if (loading) return; loading = true;
+  if (loading) return;
+  if (!FIREBASE_PROJECT_ID) { renderError('বটের 🏆 Leaderboard বাটন থেকে খুলুন'); return; }
+  loading = true;
   if (manual) { $('refreshBtn').classList.add('spin'); haptic(); }
   try {
     const res = await fetch(`${FS_BASE}/${FS_COLLECTION}/today`, { cache: 'no-store' });
@@ -386,7 +390,7 @@ async function loadMyPhoto() {
 
 // সার্ভারকে জানানো: প্রোফাইল ছবি সেভ + ডাটা আপডেট
 async function pingServer() {
-  if (!SYNC_URL || SYNC_URL.includes('YOUR-DOMAIN')) return;
+  if (!SYNC_URL) return;
   const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
   try {
     const body = new URLSearchParams({ action: 'open', id: ME_ID, k: ME_KEY });
