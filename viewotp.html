@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070a14">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src 'self' https://flagcdn.com https://newmytogether.shop https://t.me https://*.telegram.org https://*.telesco.pe data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
 <title>View OTP</title>
 <script>
 window.addEventListener('error',function(e){
@@ -457,10 +457,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 'use strict';
 
 /* ======================= CONFIG ======================= */
-const PROJECT_ID   = 'otp-leaderboard';
+/* এখানে কোনো প্রজেক্ট বা ডোমেইন লেখা নেই — বট লিংকের সাথে পাঠায়:
+   fp = Firebase প্রজেক্ট ID,  b = সার্ভারের ছবি/লোগো ফোল্ডার */
+function urlCfg(name, re){
+  let v = new URLSearchParams(location.search).get(name) || '';
+  try{
+    if(v && re.test(v)) localStorage.setItem('vo_cfg_'+name, v);
+    else v = localStorage.getItem('vo_cfg_'+name) || '';
+  }catch(e){}
+  return re.test(v) ? v : '';
+}
+const PROJECT_ID   = urlCfg('fp', /^[a-z0-9-]{4,40}$/);
+const LOGO_DIR     = urlCfg('b',  /^https:\/\/[^\s"'<>?#]+\/$/);
 const COLLECTION   = 'otp_views';
 const AUTO_REFRESH = 15;                                    // সেকেন্ড
-const LOGO_DIR     = 'https://newmytogether.shop/GETPAIDBOT/';
 const FRESH_MS     = 15000;
 
 /* ======================= STORAGE ======================= */
@@ -548,7 +558,7 @@ const TEST = PARAMS.get('test') === '1';
 const inTg = !!(tg && tg.initData && tg.platform !== 'unknown');
 if(!inTg && !DEMO && !TEST){ blockAll(); return; }
 const KEY = PARAMS.get('k') || '';
-if(!DEMO && !/^[a-f0-9]{40}$/.test(KEY)){ blockAll(t('badLink')); return; }
+if(!DEMO && (!/^[a-f0-9]{40}$/.test(KEY) || !PROJECT_ID)){ blockAll(t('badLink')); return; }
 if(inTg){ tg.ready(); tg.expand(); try{ tg.disableVerticalSwipes && tg.disableVerticalSwipes(); }catch(e){} }
 const me = inTg ? (tg.initDataUnsafe && tg.initDataUnsafe.user) : null;
 
@@ -821,7 +831,7 @@ const IC_COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 function logoHTML(i){
   const letter=esc((i.service||'?').charAt(0).toUpperCase());
   const key=String(i.service||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-  if(key) return `<img class="lg" src="${LOGO_DIR}${key}.png" alt="" data-ltr="${letter}">`;
+  if(key && LOGO_DIR) return `<img class="lg" src="${LOGO_DIR}${key}.png" alt="" data-ltr="${letter}">`;
   return `<div class="lg">${letter}</div>`;
 }
 document.addEventListener('error',e=>{
