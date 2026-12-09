@@ -3,691 +3,497 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0d0822">
+<meta name="theme-color" content="#0e1117">
 <meta name="robots" content="noindex,nofollow">
 <title>Leaderboard</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ================= THEMES ================= */
+/* ============ Flat 2D theme (Telegram এর ডার্ক/লাইট অনুযায়ী অটো) ============ */
 :root{
-  --bg1:#1a0f3d; --bg2:#0b0720; --b1:#7c4dff; --b2:#ff4d9d; --b3:#2fd3ff;
-  --tx:#ffffff; --sub:#b6aedb; --mute:#7f78a8;
-  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12); --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.22);
-  --shadow:0 18px 40px -18px rgba(0,0,0,.65);
-  --ac1:#8b5cff; --ac2:#4f2fe0;
-  --g1a:#fff3b0; --g1b:#ffb300; --g2a:#ffffff; --g2b:#9aa7bd; --g3a:#ffd3ad; --g3b:#c8622a;
-  --blur:18px; --safe-b:env(safe-area-inset-bottom,0px);
+  --bg:#0e1117; --card:#171b26; --card2:#1e2331; --line:#262c3c;
+  --tx:#f3f5fa; --sub:#8f98b0; --mute:#5f6880;
+  --ac:#7c5cff; --ac-soft:rgba(124,92,255,.14);
+  --gold:#f5b70a; --gold-soft:rgba(245,183,10,.14);
+  --silver:#a9b4c8; --silver-soft:rgba(169,180,200,.14);
+  --bronze:#e07b39; --bronze-soft:rgba(224,123,57,.14);
+  --ok:#22c55e; --bad:#ef4444;
+  --safe-b:env(safe-area-inset-bottom,0px);
 }
-[data-theme="ocean"]  {--bg1:#062a4a;--bg2:#020c1b;--b1:#00b4ff;--b2:#00ffc3;--b3:#3a5bff;--sub:#a5c4dc;--mute:#6f8ca6}
-[data-theme="sunset"] {--bg1:#3d0f24;--bg2:#12040c;--b1:#ff6a3d;--b2:#ff2e7e;--b3:#ffc23d;--sub:#e2b4c2;--mute:#a7798a}
-[data-theme="emerald"]{--bg1:#06331f;--bg2:#010f09;--b1:#00e08a;--b2:#00c2ff;--b3:#b6ff3d;--sub:#a9d8c2;--mute:#6f9c87}
-[data-theme="amoled"] {--bg1:#000000;--bg2:#000000;--b1:#5b3dff;--b2:#ff3d9a;--b3:#00c8ff;--glass:rgba(255,255,255,.06);--sub:#a8a8b8;--mute:#6b6b7d}
-[data-theme="light"]  {--bg1:#f1ecff;--bg2:#e6f2ff;--b1:#b69cff;--b2:#ffb3d4;--b3:#9fe3ff;
-  --tx:#17122e;--sub:#5d5680;--mute:#8d87ad;--glass:rgba(255,255,255,.62);--glass2:rgba(255,255,255,.85);
-  --line:rgba(70,50,150,.12);--line2:rgba(70,50,150,.2);--shadow:0 16px 34px -18px rgba(60,40,140,.45)}
+[data-mode="light"]{
+  --bg:#f3f5fa; --card:#ffffff; --card2:#f6f7fb; --line:#e4e7ef;
+  --tx:#141827; --sub:#68708a; --mute:#a0a6b8;
+  --gold-soft:rgba(245,183,10,.16); --silver-soft:rgba(120,135,160,.14); --bronze-soft:rgba(224,123,57,.14);
+  --silver:#8792a8;
+}
+[data-accent="blue"]  {--ac:#3b82f6;--ac-soft:rgba(59,130,246,.14)}
+[data-accent="green"] {--ac:#16b364;--ac-soft:rgba(22,179,100,.14)}
+[data-accent="pink"]  {--ac:#ec4899;--ac-soft:rgba(236,72,153,.14)}
+[data-accent="orange"]{--ac:#f97316;--ac-soft:rgba(249,115,22,.14)}
+[data-accent="gold"]  {--ac:#e0a100;--ac-soft:rgba(224,161,0,.16)}
 
-[data-accent="pink"]  {--ac1:#ff5fa8;--ac2:#d81b72}
-[data-accent="cyan"]  {--ac1:#22d3ee;--ac2:#0e7fd6}
-[data-accent="green"] {--ac1:#2ee88f;--ac2:#0c9a6a}
-[data-accent="orange"]{--ac1:#ff9a3d;--ac2:#e0461b}
-[data-accent="gold"]  {--ac1:#ffd25e;--ac2:#e39b00}
-[data-accent="red"]   {--ac1:#ff5d6c;--ac2:#c41d3a}
-
-[data-glass="off"]{--blur:0px;--glass:rgba(30,22,64,.92);--glass2:rgba(40,30,80,.95)}
-[data-glass="off"][data-theme="light"]{--glass:#ffffff;--glass2:#ffffff}
-[data-anim="off"] *,[data-anim="off"] *::before,[data-anim="off"] *::after{animation:none!important;transition:none!important}
-[data-anim="off"] .pod,[data-anim="off"] .row{opacity:1!important;transform:none!important}
-
-/* ================= BASE ================= */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;overflow-x:hidden;background:var(--bg2)}
-body{font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;color:var(--tx);padding:12px 14px calc(26px + var(--safe-b));
-  -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;transition:background .4s}
-body[data-fs="s"]{zoom:.92} body[data-fs="l"]{zoom:1.08}
+html,body{background:var(--bg);min-height:100%;overflow-x:hidden}
+body{font-family:'Poppins','Hind Siliguri',system-ui,sans-serif;color:var(--tx);padding:14px 14px calc(24px + var(--safe-b));
+  -webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
-.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg2) 70%)}
-.blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:float 16s ease-in-out infinite alternate}
-.blob.a{width:340px;height:340px;background:var(--b1);top:-140px;left:-120px}
-.blob.b{width:300px;height:300px;background:var(--b2);top:38%;right:-160px;opacity:.32;animation-delay:-5s}
-.blob.c{width:380px;height:380px;background:var(--b3);bottom:-200px;left:8%;opacity:.22;animation-delay:-9s}
-[data-theme="light"] .blob{opacity:.55}
-@keyframes float{to{transform:translate(30px,40px) scale(1.08)}}
-.wrap{max-width:560px;margin:0 auto}
+input,textarea{font-family:inherit}
+.wrap{max-width:540px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.fade{animation:fade .4s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
-.glass{background:linear-gradient(145deg,var(--glass2),var(--glass));border:1px solid var(--line);border-radius:24px;
-  backdrop-filter:blur(var(--blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%);box-shadow:var(--shadow);position:relative}
-.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 38%);opacity:.7}
-
-/* ================= HEADER ================= */
-.hdr{padding:14px 14px 12px;display:flex;flex-direction:column;gap:12px}
-.hrow{display:flex;align-items:center;gap:10px}
-.logo{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:22px;flex:none;
-  background:linear-gradient(145deg,var(--g1a),var(--g1b));box-shadow:0 8px 22px -8px var(--g1b)}
+/* ============ Header ============ */
+.hdr{padding:14px}
+.hrow{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px;background:var(--gold-soft);flex:none}
 .brand{flex:1;min-width:0}
-.brand small{display:block;font-size:10.5px;letter-spacing:2px;color:var(--sub);font-weight:700;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand h1{font-size:21px;font-weight:900;line-height:1.15;letter-spacing:-.2px}
-.brand h1 span{background:linear-gradient(90deg,var(--ac1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--glass2);border:1px solid var(--line2);transition:transform .15s}
-.ib:active{transform:scale(.9)}
+.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--sub);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1{font-size:20px;font-weight:800;line-height:1.2}
+.ib{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);flex:none}
+.ib:active{transform:scale(.93)}
 .ib svg{width:19px;height:19px}
-.ib.main{background:linear-gradient(145deg,var(--ac1),var(--ac2));border-color:transparent;color:#fff;box-shadow:0 8px 20px -8px var(--ac1)}
+.ib.ac{background:var(--ac);border-color:var(--ac);color:#fff}
+.ib.adm{background:var(--gold-soft);border-color:transparent;font-size:19px}
 .ib.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.pills{display:flex;gap:7px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;
-  background:var(--glass2);border:1px solid var(--line);color:var(--sub);font-variant-numeric:tabular-nums}
-.pill b{color:var(--tx);font-weight:800}
-.dot{width:7px;height:7px;border-radius:50%;background:#3dff8f;box-shadow:0 0 0 0 rgba(61,255,143,.6);animation:pulse 1.8s infinite}
-.dot.off{background:#ff6b6b;animation:none}
-@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(61,255,143,0)}}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:10px;background:var(--card2);font-size:12px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
+.pill b{color:var(--tx);font-weight:700}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.dot.off{background:var(--bad)}
 
-/* ================= AVATAR + RING ================= */
-.av{position:relative;border-radius:50%;flex:none;--sz:46px;width:var(--sz);height:var(--sz)}
-.av .ph{position:absolute;inset:3px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:800;color:#fff;
-  font-size:calc(var(--sz)*.38);background:var(--avbg,#4a3a9a);border:2px solid rgba(0,0,0,.25);z-index:1}
-.av .ph img{width:100%;height:100%;object-fit:cover;display:block}
-.av .ph::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(140deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
-.av::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--r1,var(--ac1)),var(--r2,var(--b2)),var(--r3,var(--b3)),var(--r1,var(--ac1)))}
-[data-ring="spin"] .av::before{animation:spin 4s linear infinite}
-[data-ring="pulse"] .av::before{animation:ringPulse 2.4s ease-in-out infinite}
-[data-ring="solid"] .av::before{background:linear-gradient(145deg,var(--r1,var(--ac1)),var(--r2,var(--ac2)))}
-@keyframes ringPulse{50%{filter:brightness(1.35);transform:scale(1.04)}}
-.av.glow::after{content:"";position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,var(--r1,var(--ac1)) 0%,transparent 70%);opacity:.45;z-index:-1;animation:halo 3s ease-in-out infinite}
-@keyframes halo{50%{opacity:.8;transform:scale(1.08)}}
+/* ============ Avatar (সাধারণ গোল, ঘোরে না) ============ */
+.av{--sz:44px;--bd:var(--line);width:var(--sz);height:var(--sz);border-radius:50%;flex:none;border:3px solid var(--bd);background:var(--card2);
+  overflow:hidden;display:grid;place-items:center;font-weight:700;color:#fff;font-size:calc(var(--sz)*.4);position:relative}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
 
-/* ================= YOUR POSITION ================= */
-.me{margin-top:12px;padding:14px;display:none}
+/* ============ Your position ============ */
+.me{margin-top:12px;padding:14px;display:none;border-left:4px solid var(--ac)}
 .me.on{display:block}
-.me .mrow{display:flex;align-items:center;gap:14px}
-.me .av{--sz:68px}
+.mrow{display:flex;align-items:center;gap:13px}
+.me .av{--sz:60px;--bd:var(--ac)}
 .me-info{flex:1;min-width:0}
-.me-info small{font-size:10.5px;letter-spacing:1.6px;color:var(--sub);font-weight:800}
-.me-info b{display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me-info em{font-style:normal;font-size:12px;color:var(--sub);display:block;margin-top:2px;line-height:1.35}
+.me-info small{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--sub)}
+.me-info b{display:block;font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-info em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:1px;line-height:1.4}
 .me-rank{text-align:right;flex:none}
-.me-rank b{font-size:34px;font-weight:900;line-height:1;display:block;background:linear-gradient(135deg,var(--ac1),var(--b2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.me-rank span{font-size:12px;color:var(--sub);font-weight:700}
-.prog{height:8px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}
-.prog i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--ac1),var(--b2));transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.me-rank b{display:block;font-size:30px;font-weight:800;line-height:1;color:var(--ac)}
+.me-rank span{font-size:12px;color:var(--sub);font-weight:600}
+.prog{height:6px;border-radius:6px;background:var(--card2);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--ac);border-radius:6px;transition:width .8s ease}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.btn{display:flex;align-items:center;justify-content:center;gap:7px;height:42px;border-radius:14px;font-weight:800;font-size:13.5px;
-  background:var(--glass2);border:1px solid var(--line2);transition:transform .15s}
-.btn:active{transform:scale(.96)}
-.btn.pri{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px var(--ac1)}
-[data-btn="pill"] .btn,[data-btn="pill"] .ib{border-radius:999px}
-[data-btn="square"] .btn,[data-btn="square"] .ib{border-radius:8px}
-[data-btn="outline"] .btn.pri,[data-btn="outline"] .ib.main{background:transparent;color:var(--ac1);border:1.5px solid var(--ac1);box-shadow:none}
+.btn{height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:700;background:var(--card2);border:1px solid var(--line)}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.full{width:100%}
 
-/* ================= PODIUM ================= */
-.sec{display:flex;justify-content:space-between;align-items:center;margin:20px 4px 10px;font-size:12px;color:var(--sub);font-weight:800;letter-spacing:.8px;text-transform:uppercase}
-.podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;align-items:end;gap:8px;margin-top:40px}
-.pod{display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translateY(20px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards;min-width:0}
-.pod.p1{animation-delay:.05s}.pod.p2{animation-delay:.18s}.pod.p3{animation-delay:.3s}
-@keyframes up{to{opacity:1;transform:none}}
-.pod .av{--sz:76px}
-.pod.p1 .av{--sz:100px}
-.p1{--r1:var(--g1a);--r2:var(--g1b);--r3:#ff8a00}
-.p2{--r1:var(--g2a);--r2:var(--g2b);--r3:#d7e0ee}
-.p3{--r1:var(--g3a);--r2:var(--g3b);--r3:#ff9e5e}
-.crown{position:absolute;top:-34px;left:50%;width:46px;transform:translateX(-50%);z-index:3;filter:drop-shadow(0 6px 10px rgba(255,170,0,.55));animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,-5px) rotate(4deg)}}
-.medal{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);z-index:3;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
-  font-weight:900;font-size:14px;color:#2a1a00;background:linear-gradient(145deg,var(--r1),var(--r2));border:3px solid var(--bg2);overflow:hidden;box-shadow:0 6px 14px -4px var(--r2)}
-.medal::after{content:"";position:absolute;top:-50%;left:-80%;width:50%;height:200%;transform:rotate(25deg);background:rgba(255,255,255,.65);animation:shine 3.2s ease-in-out infinite}
-@keyframes shine{0%,65%{left:-80%}100%{left:150%}}
-.pname{margin-top:18px;font-weight:700;font-size:13.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
-.potp{font-weight:900;font-size:19px;margin-top:1px;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,var(--r1),var(--r2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.p1 .potp{font-size:23px}
-.potp small{font-size:10.5px;font-weight:700;margin-left:3px}
-.stand{width:100%;margin-top:10px;border-radius:20px 20px 8px 8px;display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:6px;position:relative;overflow:hidden;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--r2) 30%,transparent),color-mix(in srgb,var(--r2) 4%,transparent));border:1px solid color-mix(in srgb,var(--r1) 35%,transparent);
-  backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur))}
-.stand::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 55%)}
-.p1 .stand{height:104px}.p2 .stand{height:80px}.p3 .stand{height:64px}
-.place{font-size:20px;font-weight:900;color:var(--r1);text-shadow:0 2px 12px var(--r2);position:relative;line-height:1}
-.place sup{font-size:10px;margin-left:1px}
-.prize{font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;color:#2a1a00;background:linear-gradient(90deg,var(--r1),var(--r2));position:relative}
-.youtag{display:inline-block;font-size:9.5px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--ac1),var(--b2));padding:2px 7px;border-radius:9px;margin-left:5px;vertical-align:2px}
+/* ============ Podium (flat) ============ */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end;margin-top:38px}
+.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.p1{--c:var(--gold);--cs:var(--gold-soft)} .p2{--c:var(--silver);--cs:var(--silver-soft)} .p3{--c:var(--bronze);--cs:var(--bronze-soft)}
+.pod .holder{position:relative}
+.pod .av{--sz:72px;--bd:var(--c)}
+.pod.p1 .av{--sz:92px}
+.crown{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:40px}
+.medal{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:800;border:3px solid var(--bg)}
+.pname{margin-top:16px;font-size:13.5px;font-weight:700;max-width:100%;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.potp{font-size:18px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums}
+.p1 .potp{font-size:21px}
+.potp small{font-size:10.5px;font-weight:700;margin-left:2px}
+.stand{width:100%;margin-top:9px;border-radius:14px 14px 6px 6px;background:var(--cs);display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:12px}
+.p1 .stand{height:100px}.p2 .stand{height:80px}.p3 .stand{height:70px}
+.place{font-size:17px;font-weight:800;color:var(--c)}
+.prize{font-size:11px;font-weight:700;padding:3px 10px;border-radius:8px;background:var(--c);color:#fff}
+.you{display:inline-block;font-size:9.5px;font-weight:800;color:#fff;background:var(--ac);padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:2px}
 
-/* ---- cards layout (top3) ---- */
-.top3{display:flex;flex-direction:column;gap:10px}
-.tcard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:22px;opacity:0;transform:translateY(14px);animation:up .6s ease forwards;
-  background:linear-gradient(120deg,color-mix(in srgb,var(--r2) 30%,transparent),var(--glass));border:1px solid color-mix(in srgb,var(--r1) 40%,transparent);
-  backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:var(--shadow);position:relative;overflow:hidden}
-.tcard .av{--sz:64px}
-.tcard .big{font-size:32px;font-weight:900;width:44px;text-align:center;background:linear-gradient(160deg,var(--r1),var(--r2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--r2) 60%,transparent))}
-[data-theme="light"] .tcard .big,[data-theme="light"] .potp,[data-theme="light"] .place{background:linear-gradient(160deg,var(--r2),color-mix(in srgb,var(--r2) 55%,#000));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.tcard .nm{flex:1;min-width:0}
-.tcard .nm b{display:block;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tcard .nm span{font-size:12px;color:var(--sub);font-weight:700}
-.tcard .ot{font-size:20px;font-weight:900;text-align:right}
-.tcard .ot small{display:block;font-size:10.5px;color:var(--sub);font-weight:700}
+/* ============ List ============ */
+.sec{display:flex;justify-content:space-between;margin:22px 4px 10px;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.6px;text-transform:uppercase}
+.list{display:flex;flex-direction:column;gap:7px}
+.row{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:16px}
+.row .rk{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--card2);color:var(--sub);font-size:13px;font-weight:700;flex:none;font-variant-numeric:tabular-nums}
+.row .av{--sz:40px;--bd:var(--card2);border-width:2px}
+.row .nm{flex:1;min-width:0;font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .ot{font-size:13px;font-weight:700;color:var(--ac);background:var(--ac-soft);padding:5px 11px;border-radius:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.me{border-color:var(--ac);background:var(--ac-soft)}
+.row.me .rk{background:var(--ac);color:#fff}
 
-/* ================= LIST ================= */
-.list{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:18px;opacity:0;transform:translateY(10px);animation:up .45s ease forwards}
-.row.glass{border-radius:18px}
-.row .rk{width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-weight:800;font-size:13.5px;background:var(--line);color:var(--sub);flex:none;font-variant-numeric:tabular-nums}
-.row .av{--sz:44px}
-.row .nm{flex:1;min-width:0;font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .ot{font-weight:800;font-size:13px;padding:6px 12px;border-radius:20px;color:#fff;background:linear-gradient(135deg,var(--ac1),var(--ac2));white-space:nowrap;font-variant-numeric:tabular-nums}
-.row.med .rk{color:#2a1a00;background:linear-gradient(145deg,var(--r1),var(--r2));box-shadow:0 4px 12px -4px var(--r2)}
-.row.med{border-color:color-mix(in srgb,var(--r1) 45%,transparent)}
-.row.me{border:1.5px solid var(--ac1);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac1) 22%,transparent),var(--shadow)}
-[data-photos="off"] .row .av{display:none}
+/* ============ States ============ */
+.skel{border-radius:16px;background:var(--card);animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.45}}
+.state{text-align:center;padding:36px 18px;margin-top:14px;color:var(--sub)}
+.state .emo{font-size:44px;margin-bottom:8px}
+.state h3{color:var(--tx);font-size:17px;margin-bottom:6px}
+.state .btn{margin:14px auto 0;width:150px}
+.banner{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--gold-soft);color:var(--gold);font-size:12.5px;font-weight:700;display:none}
+.banner.on{display:block}
+.foot{text-align:center;color:var(--mute);font-size:11.5px;margin:20px 0 4px;line-height:1.7}
 
-/* ================= STATES ================= */
-.skel{border-radius:18px;background:linear-gradient(90deg,var(--glass),var(--glass2),var(--glass));background-size:200% 100%;animation:sh 1.2s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.state{text-align:center;padding:40px 18px;color:var(--sub);margin-top:14px}
-.state .emo{font-size:48px;margin-bottom:10px}
-.state h3{color:var(--tx);font-size:18px;margin-bottom:6px}
-.state .btn{margin:16px auto 0;width:160px}
-.foot{text-align:center;color:var(--mute);font-size:11px;margin:22px 0 4px;line-height:1.7}
-
-/* ================= SHEET (Settings / Snapshot) ================= */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:50}
+/* ============ Sheets ============ */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:86vh;overflow-y:auto;padding:8px 18px calc(22px + var(--safe-b));
-  border-radius:28px 28px 0 0;background:color-mix(in srgb,var(--bg2) 88%,transparent);border-top:1px solid var(--line2);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);transform:translateY(105%);transition:transform .42s cubic-bezier(.16,1,.3,1),visibility .42s}
-[data-theme="light"] .sheet{background:rgba(255,255,255,.92)}
-.sheet{visibility:hidden}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;
+  padding:8px 18px calc(20px + var(--safe-b));transform:translateY(105%);visibility:hidden;transition:transform .35s ease,visibility .35s}
 .sheet.on{transform:none;visibility:visible}
-.grab{width:44px;height:5px;border-radius:9px;background:var(--line2);margin:6px auto 12px}
-.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.sh-h b{font-size:18px;font-weight:900}
-.x{width:34px;height:34px;border-radius:50%;background:var(--glass2);border:1px solid var(--line2);font-weight:900}
-.opt{padding:14px 0;border-bottom:1px solid var(--line)}
-.opt:last-of-type{border-bottom:0}
-.opt .t{font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.opt .d{font-size:11.5px;color:var(--sub);font-weight:500;margin-top:2px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:10px;padding:4px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
-.seg button{border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:800;color:var(--sub);transition:all .2s}
-.seg button.on{background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#fff;box-shadow:0 6px 14px -8px var(--ac1)}
-.sw-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:10px}
-.sw-grid button{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--sub)}
-.sw-grid i{width:38px;height:38px;border-radius:50%;border:2px solid transparent;box-shadow:0 4px 12px -4px rgba(0,0,0,.45);transition:transform .2s}
-.sw-grid button.on i{border-color:var(--tx);transform:scale(1.1)}
-.sw-grid button.on{color:var(--tx)}
-.tg{position:relative;width:48px;height:28px;border-radius:999px;background:var(--line2);flex:none;transition:background .25s}
-.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3);transition:transform .25s}
-.tg.on{background:linear-gradient(135deg,var(--ac1),var(--ac2))}
-.tg.on::after{transform:translateX(20px)}
-.snap{display:block;width:100%;border-radius:20px;margin-top:6px;box-shadow:var(--shadow);-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
+.grab{width:40px;height:5px;border-radius:5px;background:var(--line);margin:6px auto 12px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.sh-h b{font-size:17px;font-weight:800}
+.x{width:32px;height:32px;border-radius:50%;background:var(--card2);font-weight:800}
+.f{padding:13px 0;border-bottom:1px solid var(--line)}
+.f:last-of-type{border-bottom:0}
+.f label,.f .lb{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
+.f .lb.row2{display:flex;justify-content:space-between;align-items:center;margin:0}
+.f small{display:block;font-size:11.5px;color:var(--sub);font-weight:500;margin-top:2px}
+.in{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--tx);font-size:14px;outline:none;-webkit-user-select:text;user-select:text}
+.in:focus{border-color:var(--ac)}
+textarea.in{min-height:70px;resize:vertical}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;padding:4px;border-radius:12px;background:var(--card2)}
+.seg button{padding:8px 2px;border-radius:9px;font-size:13px;font-weight:700;color:var(--sub)}
+.seg button.on{background:var(--ac);color:#fff}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent}
+.sw button.on{border-color:var(--tx)}
+.tg{position:relative;width:46px;height:27px;border-radius:999px;background:var(--line);flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg.on{background:var(--ac)}
+.tg.on::after{transform:translateX(19px)}
+.snap{display:block;width:100%;border-radius:16px;margin-top:6px;-webkit-user-select:auto;user-select:auto;-webkit-touch-callout:default}
 .note{font-size:12px;color:var(--sub);text-align:center;margin-top:8px}
-.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:60;
-  background:linear-gradient(135deg,var(--ac1),var(--ac2));color:#fff;box-shadow:0 12px 30px -10px var(--ac1);transition:transform .35s cubic-bezier(.16,1,.3,1);white-space:nowrap}
+.toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);padding:10px 16px;border-radius:12px;background:var(--tx);color:var(--bg);font-size:13px;font-weight:700;
+  z-index:60;transition:transform .3s ease;white-space:nowrap;max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis}
 .toast.on{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="bg"></div><div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
-
 <div class="wrap">
-  <!-- ===== Header ===== -->
-  <div class="hdr glass">
+  <div class="hdr card">
     <div class="hrow">
       <div class="logo">🏆</div>
-      <div class="brand">
-        <small id="botTitle">Leaderboard</small>
-        <h1 data-i="title">আজকের <span>লিডারবোর্ড</span></h1>
-      </div>
-      <button class="ib" id="setBtn" aria-label="Settings">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-      </button>
-      <button class="ib main" id="refreshBtn" aria-label="Refresh">
+      <div class="brand"><small id="botTitle">Leaderboard</small><h1>আজকের লিডারবোর্ড</h1></div>
+      <button class="ib adm" id="admBtn" style="display:none" aria-label="Admin">🛡️</button>
+      <button class="ib ac" id="refreshBtn" aria-label="Refresh">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
       </button>
     </div>
     <div class="pills">
-      <span class="pill">👥 <b id="cUsers">–</b> <span data-i="users">ইউজার</span></span>
-      <span class="pill">⏳ <span data-i="reset">রিসেট</span> <b id="cReset">--:--:--</b></span>
-      <span class="pill"><i class="dot" id="liveDot"></i><span id="liveText">…</span></span>
+      <span class="pill">👥 <b id="cUsers">–</b> জন</span>
+      <span class="pill">⏳ রিসেট <b id="cReset">--:--:--</b></span>
+      <span class="pill"><i class="dot" id="liveDot"></i><span id="liveText">লোড হচ্ছে…</span></span>
     </div>
   </div>
 
-  <!-- ===== Your Position ===== -->
-  <div class="me glass" id="meBox">
+  <div class="banner" id="offBanner">🔧 লিডারবোর্ড এখন বন্ধ — শুধু অ্যাডমিন হিসেবে আপনি দেখছেন</div>
+
+  <div class="me card" id="meBox">
     <div class="mrow">
-      <div class="av glow" id="meAv"><div class="ph">?</div></div>
-      <div class="me-info">
-        <small data-i="yourPos">আপনার পজিশন</small>
-        <b id="meName">You</b>
-        <em id="meHint">…</em>
-      </div>
+      <div class="av" id="meAv">?</div>
+      <div class="me-info"><small>আপনার পজিশন</small><b id="meName">আপনি</b><em id="meHint">…</em></div>
       <div class="me-rank" id="meRank"></div>
     </div>
     <div class="prog" id="meProg"><i></i></div>
     <div class="acts">
-      <button class="btn pri" id="shareBtn">📤 <span data-i="share">শেয়ার</span></button>
-      <button class="btn" id="snapBtn">📸 <span data-i="snap">স্ক্রিনশট</span></button>
+      <button class="btn pri" id="shareBtn">📤 শেয়ার</button>
+      <button class="btn" id="snapBtn">📸 স্ক্রিনশট</button>
     </div>
   </div>
 
   <div id="content">
-    <div class="podium"><div class="skel" style="height:200px"></div><div class="skel" style="height:250px"></div><div class="skel" style="height:180px"></div></div>
-    <div class="list" style="margin-top:22px"><div class="skel" style="height:62px"></div><div class="skel" style="height:62px"></div><div class="skel" style="height:62px"></div></div>
+    <div class="podium"><div class="skel" style="height:190px"></div><div class="skel" style="height:230px"></div><div class="skel" style="height:170px"></div></div>
+    <div class="list" style="margin-top:22px"><div class="skel" style="height:58px"></div><div class="skel" style="height:58px"></div><div class="skel" style="height:58px"></div></div>
   </div>
 
-  <div class="foot"><span data-i="prizeNote">🎁 প্রাইজ প্রতিদিন রাত ১২:০১ এ দেওয়া হয়</span><br><span style="opacity:.6">v5</span></div>
+  <div class="foot" id="foot"></div>
 </div>
 
-<!-- ===== Sheets ===== -->
 <div class="scrim" id="scrim"></div>
 
-<div class="sheet" id="setSheet">
-  <div class="grab"></div>
-  <div class="sh-h"><b data-i="settings">⚙️ সেটিংস</b><button class="x" data-close>✕</button></div>
-
-  <div class="opt"><div class="t" data-i="sTheme">🎨 থিম</div><div class="sw-grid" id="themeGrid"></div></div>
-  <div class="opt"><div class="t" data-i="sAccent">🖌️ বাটনের রং</div><div class="sw-grid" id="accentGrid"></div></div>
-  <div class="opt"><div class="t" data-i="sLayout">🧩 লেআউট</div><div class="seg" data-k="layout">
-    <button data-v="podium" data-i="lPodium">🏆 পোডিয়াম</button><button data-v="cards" data-i="lCards">🃏 কার্ড</button><button data-v="compact" data-i="lCompact">📋 লিস্ট</button></div></div>
-  <div class="opt"><div class="t" data-i="sBtn">🔘 বাটনের ধরন</div><div class="seg" data-k="btn">
-    <button data-v="round" data-i="bRound">রাউন্ড</button><button data-v="pill" data-i="bPill">পিল</button><button data-v="square" data-i="bSquare">স্কয়ার</button><button data-v="outline" data-i="bOutline">আউটলাইন</button></div></div>
-  <div class="opt"><div class="t" data-i="sRing">💫 প্রোফাইল রিং</div><div class="seg" data-k="ring">
-    <button data-v="spin" data-i="rSpin">ঘুরবে</button><button data-v="pulse" data-i="rPulse">জ্বলবে</button><button data-v="solid" data-i="rSolid">সাধারণ</button></div></div>
-  <div class="opt"><div class="t" data-i="sFont">🔠 লেখার সাইজ</div><div class="seg" data-k="fs">
-    <button data-v="s">A−</button><button data-v="m">A</button><button data-v="l">A+</button></div></div>
-  <div class="opt"><div class="t" data-i="sLang">🌐 ভাষা</div><div class="seg" data-k="lang">
-    <button data-v="bn">বাংলা</button><button data-v="en">English</button></div></div>
-  <div class="opt"><div class="t"><span data-i="sGlass">🪟 গ্লাস ইফেক্ট</span><button class="tg" data-t="glass"></button></div></div>
-  <div class="opt"><div class="t"><span data-i="sAnim">✨ অ্যানিমেশন</span><button class="tg" data-t="anim"></button></div></div>
-  <div class="opt"><div class="t"><span data-i="sPhotos">🖼️ লিস্টে ছবি</span><button class="tg" data-t="photos"></button></div></div>
-  <div class="opt"><div class="t"><span data-i="sHaptic">📳 ভাইব্রেশন</span><button class="tg" data-t="haptic"></button></div></div>
-  <button class="btn" id="resetSet" style="width:100%;margin-top:14px" data-i="sReset">↺ ডিফল্টে ফেরত</button>
-</div>
-
+<!-- ===== Snapshot ===== -->
 <div class="sheet" id="snapSheet">
   <div class="grab"></div>
-  <div class="sh-h"><b data-i="snapTitle">📸 আপনার র‍্যাঙ্ক কার্ড</b><button class="x" data-close>✕</button></div>
+  <div class="sh-h"><b>📸 আপনার র‍্যাঙ্ক কার্ড</b><button class="x" data-close>✕</button></div>
   <img class="snap" id="snapImg" alt="">
+  <div class="acts"><button class="btn pri" id="snapShare">📤 ছবি শেয়ার</button><button class="btn" id="snapSave">⬇️ সেভ</button></div>
+  <div class="note">সেভ না হলে ছবিতে লম্বা চাপ দিয়ে Save করুন</div>
+</div>
+
+<!-- ===== Admin Panel ===== -->
+<div class="sheet" id="admSheet">
+  <div class="grab"></div>
+  <div class="sh-h"><b>🛡️ Admin Panel</b><button class="x" data-close>✕</button></div>
+
+  <div class="f"><div class="lb row2"><span>লিডারবোর্ড চালু<small>বন্ধ করলে মেম্বাররা নিচের মেসেজ দেখবে</small></span><button class="tg" id="aEnabled"></button></div></div>
+  <div class="f"><label>বন্ধ থাকলে মেসেজ</label><input class="in" id="aOffMsg" maxlength="200"></div>
+  <div class="f"><label>টাইটেল (উপরে ছোট লেখা)</label><input class="in" id="aTitle" maxlength="40"></div>
+  <div class="f"><label>কতজন দেখাবে</label><div class="seg" id="aLimit" data-k="list_limit">
+    <button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button><button data-v="100">100</button></div></div>
+  <div class="f"><label>কতজনের প্রোফাইল ছবি দেখাবে</label><div class="seg" id="aPhotos" data-k="photo_top">
+    <button data-v="0">0</button><button data-v="3">3</button><button data-v="5">5</button><button data-v="10">10</button><button data-v="20">20</button></div></div>
+  <div class="f"><div class="lb row2"><span>প্রাইজ দেখাবে</span><button class="tg" id="aShowPrize"></button></div>
+    <div class="three" style="margin-top:10px"><input class="in" id="aP1" placeholder="🥇 1st" maxlength="20"><input class="in" id="aP2" placeholder="🥈 2nd" maxlength="20"><input class="in" id="aP3" placeholder="🥉 3rd" maxlength="20"></div></div>
+  <div class="f"><label>নিচের নোট</label><input class="in" id="aNote" maxlength="120"></div>
+  <div class="f"><label>সবার জন্য রং</label><div class="sw" id="aAccent"></div></div>
+  <div class="f"><label>লিডারবোর্ড থেকে লুকানো ইউজার<small>প্রতি লাইনে একটা Chat ID</small></label><textarea class="in" id="aHidden" placeholder="123456789"></textarea></div>
+
   <div class="acts">
-    <button class="btn pri" id="snapShare">📤 <span data-i="shareImg">ছবি শেয়ার</span></button>
-    <button class="btn" id="snapSave">⬇️ <span data-i="save">সেভ</span></button>
+    <button class="btn pri" id="aSave">💾 সেভ করুন</button>
+    <button class="btn" id="aSync">🔄 এখনই Sync</button>
   </div>
-  <div class="note" data-i="saveHint">সেভ না হলে ছবিতে লম্বা চাপ দিয়ে Save করুন</div>
+  <div class="note" id="aInfo"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* কোনো config এখানে নেই — বট লিংকের সাথে Firebase প্রজেক্ট, sync লিংক ও বটের নাম পাঠায় */
+/* কোনো config এখানে নেই — বট লিংকের সাথে সব পাঠায় */
 const params = new URLSearchParams(location.search);
 function cfg(name, re) {
   let v = params.get(name) || '';
-  try {
-    if (v && re.test(v)) localStorage.setItem('lb_' + name, v);
-    else v = localStorage.getItem('lb_' + name) || '';
-  } catch (e) {}
+  try { if (v && re.test(v)) localStorage.setItem('lb_' + name, v); else v = localStorage.getItem('lb_' + name) || ''; } catch (e) {}
   return re.test(v) ? v : '';
 }
 const FIREBASE_PROJECT_ID = cfg('fp', /^[a-z0-9-]{4,40}$/);
 const SYNC_URL = cfg('su', /^https:\/\/[^\s"'<>]+\.php$/);
 const BOT_USER = cfg('bu', /^[A-Za-z0-9_]{4,40}$/);
 const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
-const tg = window.Telegram && window.Telegram.WebApp;
-const $ = id => document.getElementById(id);
 const ME_ID = (params.get('id') || '').replace(/\D/g, '');
 const ME_KEY = /^[a-f0-9]{20}$/.test(params.get('k') || '') ? params.get('k') : '';
-let data = null, myPhoto = '', loading = false;
+const IS_ADMIN = params.get('adm') === '1' && !!ME_ID && !!ME_KEY;   // শুধু বাটন দেখানো; আসল অনুমতি সার্ভার যাচাই করে
+const tg = window.Telegram && window.Telegram.WebApp;
+const $ = id => document.getElementById(id);
+let data = null, myPhoto = '', loading = false, meState = null;
 
-/* ================= SETTINGS ================= */
-const DEF = { theme:'galaxy', accent:'violet', layout:'podium', btn:'round', ring:'spin', fs:'m', lang:'bn', glass:true, anim:true, photos:true, haptic:true };
-let S = Object.assign({}, DEF);
-try { Object.assign(S, JSON.parse(localStorage.getItem('lb_settings') || '{}')); } catch (e) {}
-const saveS = () => { try { localStorage.setItem('lb_settings', JSON.stringify(S)); } catch (e) {} };
-
-const THEMES = { galaxy:['#7c4dff','#1a0f3d','গ্যালাক্সি','Galaxy'], ocean:['#00b4ff','#062a4a','সমুদ্র','Ocean'], sunset:['#ff6a3d','#3d0f24','সূর্যাস্ত','Sunset'],
-  emerald:['#00e08a','#06331f','পান্না','Emerald'], amoled:['#5b3dff','#000000','কালো','AMOLED'], light:['#b69cff','#ffffff','লাইট','Light'] };
-const ACCENTS = { violet:['#8b5cff','#4f2fe0'], pink:['#ff5fa8','#d81b72'], cyan:['#22d3ee','#0e7fd6'], green:['#2ee88f','#0c9a6a'],
-  orange:['#ff9a3d','#e0461b'], gold:['#ffd25e','#e39b00'] };
-
-/* ================= LANGUAGE ================= */
-const L = {
-  bn:{ title:'আজকের <span>লিডারবোর্ড</span>', users:'ইউজার', reset:'রিসেট', yourPos:'আপনার পজিশন', share:'শেয়ার', snap:'স্ক্রিনশট',
-    prizeNote:'🎁 প্রাইজ প্রতিদিন রাত ১২:০১ এ দেওয়া হয়', settings:'⚙️ সেটিংস', sTheme:'🎨 থিম', sAccent:'🖌️ বাটনের রং', sLayout:'🧩 লেআউট',
-    lPodium:'🏆 পোডিয়াম', lCards:'🃏 কার্ড', lCompact:'📋 লিস্ট', sBtn:'🔘 বাটনের ধরন', bRound:'রাউন্ড', bPill:'পিল', bSquare:'স্কয়ার', bOutline:'আউটলাইন',
-    sRing:'💫 প্রোফাইল রিং', rSpin:'ঘুরবে', rPulse:'জ্বলবে', rSolid:'সাধারণ', sFont:'🔠 লেখার সাইজ', sLang:'🌐 ভাষা', sGlass:'🪟 গ্লাস ইফেক্ট',
-    sAnim:'✨ অ্যানিমেশন', sPhotos:'🖼️ লিস্টে ছবি', sHaptic:'📳 ভাইব্রেশন', sReset:'↺ ডিফল্টে ফেরত', snapTitle:'📸 আপনার র‍্যাঙ্ক কার্ড',
-    shareImg:'ছবি শেয়ার', save:'সেভ', saveHint:'সেভ না হলে ছবিতে লম্বা চাপ দিয়ে Save করুন',
-    live:'লাইভ', updated:'আপডেট {x}', offline:'অফলাইন', now:'এইমাত্র', sAgo:'{n} সে. আগে', mAgo:'{n} মি. আগে', hAgo:'{n} ঘ. আগে',
-    top:'টপ {n}', first:'১ম', second:'২য়', third:'৩য়', waiting:'অপেক্ষায়…', top1:'👑 আপনি এখন সবার উপরে!',
-    toNext:'#{r} হতে আরও {n} OTP', toTop3:'টপ ৩: আরও {n}', climb:'আরও OTP দিয়ে উপরে উঠুন', noOtp:'আজ এখনো কোনো OTP দেননি',
-    getNum:'📱 নাম্বার নিন', emptyT:'আজ এখনো কেউ OTP দেয়নি', emptyD:'প্রথম হয়ে লিডারবোর্ডে নাম তুলুন!', errT:'লিডারবোর্ড লোড হয়নি', retry:'আবার চেষ্টা',
-    openBot:'বটের 🏆 Leaderboard বাটন থেকে খুলুন', nosync:'এখনো কোনো ডাটা sync হয়নি', rules:'Firestore rules পড়তে দিচ্ছে না', nodb:'Firestore Database চালু নেই',
-    updatedT:'✅ আপডেট হয়েছে', saved:'✅ সেভ হয়েছে', shareTxt:'🏆 আমি আজ লিডারবোর্ডে #{r} — {o} OTP! তুমিও যোগ দাও 👇', shareJoin:'🏆 আজকের লিডারবোর্ড দেখো, তুমিও যোগ দাও 👇',
-    noShare:'এই ফোনে সরাসরি শেয়ার হয় না — লম্বা চাপ দিয়ে Save করুন', otpToday:'আজ OTP', today:'আজ' },
-  en:{ title:"Today's <span>Leaderboard</span>", users:'users', reset:'Reset', yourPos:'YOUR POSITION', share:'Share', snap:'Snapshot',
-    prizeNote:'🎁 Prizes are paid every night at 12:01 AM', settings:'⚙️ Settings', sTheme:'🎨 Theme', sAccent:'🖌️ Button color', sLayout:'🧩 Layout',
-    lPodium:'🏆 Podium', lCards:'🃏 Cards', lCompact:'📋 List', sBtn:'🔘 Button style', bRound:'Round', bPill:'Pill', bSquare:'Square', bOutline:'Outline',
-    sRing:'💫 Profile ring', rSpin:'Spin', rPulse:'Glow', rSolid:'Solid', sFont:'🔠 Text size', sLang:'🌐 Language', sGlass:'🪟 Glass effect',
-    sAnim:'✨ Animations', sPhotos:'🖼️ Photos in list', sHaptic:'📳 Vibration', sReset:'↺ Reset to default', snapTitle:'📸 Your rank card',
-    shareImg:'Share image', save:'Save', saveHint:"If saving doesn't work, long-press the image to save",
-    live:'Live', updated:'Updated {x}', offline:'Offline', now:'just now', sAgo:'{n}s ago', mAgo:'{n}m ago', hAgo:'{n}h ago',
-    top:'Top {n}', first:'1st', second:'2nd', third:'3rd', waiting:'Waiting…', top1:"👑 You're on top!",
-    toNext:'{n} OTP to reach #{r}', toTop3:'Top 3: {n} more', climb:'Submit more OTP to climb', noOtp:'No OTP submitted today yet',
-    getNum:'📱 Get number', emptyT:'No OTP submitted yet today', emptyD:'Be the first one on the board!', errT:"Couldn't load leaderboard", retry:'Try again',
-    openBot:'Open it from the 🏆 Leaderboard button in the bot', nosync:'No data synced yet', rules:'Firestore rules are blocking access', nodb:'Firestore Database is not enabled',
-    updatedT:'✅ Updated', saved:'✅ Saved', shareTxt:"🏆 I'm #{r} on today's leaderboard — {o} OTP! Join me 👇", shareJoin:"🏆 Check today's leaderboard and join 👇",
-    noShare:"Direct sharing isn't supported here — long-press the image to save", otpToday:'OTP today', today:'Today' }
-};
-const BN = '০১২৩৪৫৬৭৮৯';
-const t = (k, v) => { let s = (L[S.lang] || L.bn)[k] ?? L.bn[k] ?? k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
-const num = n => { const s = Number(n || 0).toLocaleString('en-US'); return S.lang === 'bn' ? s.replace(/\d/g, d => BN[d]) : s; };
-
-/* ================= TELEGRAM ================= */
-try {
-  if (tg) { tg.ready(); tg.expand(); if (tg.disableVerticalSwipes) tg.disableVerticalSwipes(); }
-} catch (e) {}
-const haptic = (k) => { if (!S.haptic) return; try { tg && tg.HapticFeedback && (k === 'ok' ? tg.HapticFeedback.notificationOccurred('success') : k === 'sel' ? tg.HapticFeedback.selectionChanged() : tg.HapticFeedback.impactOccurred(k || 'light')); } catch (e) {} };
-function tgColors() {
-  try {
-    if (!tg) return;
-    const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim() || '#0b0720';
-    tg.setHeaderColor && tg.setHeaderColor(bg); tg.setBackgroundColor && tg.setBackgroundColor(bg);
-    tg.setBottomBarColor && tg.setBottomBarColor(bg);
-  } catch (e) {}
+/* ============ Telegram + mode ============ */
+function applyMode() {
+  const light = tg && tg.colorScheme === 'light';
+  document.documentElement.dataset.mode = light ? 'light' : 'dark';
+  const bg = light ? '#f3f5fa' : '#0e1117';
+  document.querySelector('meta[name=theme-color]').content = bg;
+  try { tg && tg.setHeaderColor && tg.setHeaderColor(bg); tg && tg.setBackgroundColor && tg.setBackgroundColor(bg); tg && tg.setBottomBarColor && tg.setBottomBarColor(bg); } catch (e) {}
 }
+try { if (tg) { tg.ready(); tg.expand(); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg.onEvent && tg.onEvent('themeChanged', applyMode); } } catch (e) {}
+applyMode();
+const haptic = k => { try { tg && tg.HapticFeedback && (k === 'ok' ? tg.HapticFeedback.notificationOccurred('success') : tg.HapticFeedback.impactOccurred(k || 'light')); } catch (e) {} };
 
-/* ================= APPLY SETTINGS ================= */
-function applySettings(rerender) {
-  const r = document.documentElement;
-  r.dataset.theme = S.theme; r.dataset.accent = S.accent; r.dataset.btn = S.btn; r.dataset.ring = S.ring;
-  r.dataset.glass = S.glass ? 'on' : 'off'; r.dataset.anim = S.anim ? 'on' : 'off'; r.dataset.photos = S.photos ? 'on' : 'off';
-  document.body.dataset.fs = S.fs; r.lang = S.lang;
-  document.querySelector('meta[name=theme-color]').content = getComputedStyle(r).getPropertyValue('--bg2').trim();
-  document.querySelectorAll('[data-i]').forEach(el => { const v = t(el.dataset.i); if (v.includes('<')) el.innerHTML = v; else el.textContent = v; });
-  document.querySelectorAll('.seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(S[sg.dataset.k]) === b.dataset.v)));
-  document.querySelectorAll('.tg').forEach(b => b.classList.toggle('on', !!S[b.dataset.t]));
-  $('themeGrid').innerHTML = Object.entries(THEMES).map(([k, v]) =>
-    `<button data-theme-k="${k}" class="${S.theme === k ? 'on' : ''}"><i style="background:linear-gradient(145deg,${v[0]},${v[1]})"></i>${S.lang === 'bn' ? v[2] : v[3]}</button>`).join('');
-  $('accentGrid').innerHTML = Object.entries(ACCENTS).map(([k, v]) =>
-    `<button data-accent-k="${k}" class="${S.accent === k ? 'on' : ''}"><i style="background:linear-gradient(145deg,${v[0]},${v[1]})"></i></button>`).join('');
-  tgColors(); tick();
-  if (rerender && data) render();
-}
-
-/* ================= HELPERS ================= */
+/* ============ Helpers ============ */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GR = [['#7c4dff','#4a22c0'],['#ff4d9d','#c2185b'],['#2fd3ff','#1565c0'],['#3ddc97','#0f8a5f'],['#ffb84d','#e65100'],['#b388ff','#6a1b9a'],['#4fc3f7','#283593'],['#ff8a65','#bf360c']];
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+const COLORS = ['#6d5dfc','#e8457c','#1fa2d6','#16a36a','#f08a24','#9b51e0','#2f80ed','#d9534f'];
 const initial = n => Array.from(String(n || '?').replace(/^@/, '')).find(c => /\p{L}|\p{N}/u.test(c)) || '#';
-const gradOf = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.codePointAt(0)) >>> 0; const g = GR[h % GR.length]; return `linear-gradient(145deg,${g[0]},${g[1]})`; };
+const colorOf = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.codePointAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
 const okPhoto = p => p && /^data:image\/(jpeg|png|webp);base64,/.test(p);
-function avatar(name, photo, extra = '') {
-  const inner = okPhoto(photo) ? `<img src="${photo}" alt="">` : esc(initial(name));
-  return `<div class="av ${extra}"><div class="ph" style="--avbg:${gradOf(name)}">${inner}</div></div>`;
-}
-function toast(msg) { const e = $('toast'); e.textContent = msg; e.classList.add('on'); clearTimeout(e._h); e._h = setTimeout(() => e.classList.remove('on'), 2200); }
-function ago(ts) {
-  const s = Math.max(0, Math.floor(Date.now() / 1000 - ts));
-  if (s < 10) return t('now'); if (s < 60) return t('sAgo', {n: num(s)});
-  if (s < 3600) return t('mAgo', {n: num(Math.floor(s / 60))}); return t('hAgo', {n: num(Math.floor(s / 3600))});
-}
-function countUp(el, to) {
-  const from = Number(el.dataset.v || 0); el.dataset.v = to;
-  if (from === to || !S.anim) { el.textContent = num(to); return; }
-  const t0 = performance.now();
-  const step = x => { const p = Math.min(1, (x - t0) / 700), e = 1 - Math.pow(1 - p, 3); el.textContent = num(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
+const avInner = (name, photo) => okPhoto(photo) ? `<img src="${photo}" alt="">` : esc(initial(name));
+const avatar = (name, photo) => `<div class="av" style="background:${okPhoto(photo) ? 'var(--card2)' : colorOf(name)}">${avInner(name, photo)}</div>`;
+function toast(m) { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(e._h); e._h = setTimeout(() => e.classList.remove('on'), 2300); }
+function ago(ts) { const s = Math.max(0, Math.floor(Date.now() / 1000 - ts)); return s < 10 ? 'এইমাত্র' : s < 60 ? s + ' সে. আগে' : s < 3600 ? Math.floor(s / 60) + ' মি. আগে' : Math.floor(s / 3600) + ' ঘ. আগে'; }
 
-/* ================= CLOCK (Bangladesh 12:00 AM reset) ================= */
+/* ============ Reset clock (বাংলাদেশ সময় রাত ১২টা) ============ */
 function tick() {
-  const bd = Date.now() + 6 * 3600 * 1000;
-  const left = Math.floor((86400000 - (bd % 86400000)) / 1000);
-  const p = n => String(n).padStart(2, '0');
-  const txt = `${p(Math.floor(left / 3600))}:${p(Math.floor(left % 3600 / 60))}:${p(left % 60)}`;
-  $('cReset').textContent = S.lang === 'bn' ? txt.replace(/\d/g, d => BN[d]) : txt;
-  if (data && data.updated_at) $('liveText').textContent = t('updated', {x: ago(data.updated_at)});
+  const left = Math.floor((86400000 - ((Date.now() + 21600000) % 86400000)) / 1000), p = n => String(n).padStart(2, '0');
+  $('cReset').textContent = `${p(Math.floor(left / 3600))}:${p(Math.floor(left % 3600 / 60))}:${p(left % 60)}`;
+  if (data && data.updated_at) $('liveText').textContent = 'আপডেট ' + ago(data.updated_at);
 }
-setInterval(tick, 1000);
+setInterval(tick, 1000); tick();
 
-/* ================= RENDER ================= */
-const CROWN = `<svg class="crown" viewBox="0 0 64 44"><defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#ffb300"/></linearGradient></defs><path d="M4 40 L2 12 L18 26 L32 4 L46 26 L62 12 L60 40 Z" fill="url(#cg)" stroke="#ffde7a" stroke-width="1.5"/><circle cx="2" cy="12" r="4.5" fill="#ffc928"/><circle cx="32" cy="4" r="4.5" fill="#ffc928"/><circle cx="62" cy="12" r="4.5" fill="#ffc928"/><circle cx="32" cy="30" r="3.6" fill="#fff"/><circle cx="18" cy="33" r="2.4" fill="#ff5d8f"/><circle cx="46" cy="33" r="2.4" fill="#5dc8ff"/></svg>`;
-const placeLbl = r => t(['first', 'second', 'third'][r - 1]);
+/* ============ Render ============ */
+const CROWN = `<svg class="crown" viewBox="0 0 64 44"><path d="M4 40 L2 12 L18 26 L32 4 L46 26 L62 12 L60 40 Z" fill="#f5b70a"/><circle cx="2" cy="12" r="4.5" fill="#f5b70a"/><circle cx="32" cy="4" r="4.5" fill="#f5b70a"/><circle cx="62" cy="12" r="4.5" fill="#f5b70a"/><rect x="4" y="34" width="56" height="6" fill="#d99a00"/><circle cx="32" cy="27" r="3.5" fill="#fff"/></svg>`;
+const PLACE = ['১ম', '২য়', '৩য়'];
 const isMe = u => ME_KEY && u && u.k === ME_KEY;
-const youTag = u => isMe(u) ? `<span class="youtag">${S.lang === 'bn' ? 'আপনি' : 'YOU'}</span>` : '';
+const youTag = u => isMe(u) ? '<span class="you">আপনি</span>' : '';
 
-function podiumHTML(top, prizes) {
-  const card = (u, r) => {
-    if (!u) return `<div class="pod p${r}" style="opacity:.45">${avatar('?', '')}<div class="pname">${t('waiting')}</div><div class="potp">0<small>OTP</small></div><div class="stand"><span class="place">${placeLbl(r)}</span></div></div>`;
-    return `<div class="pod p${r}">
-      <div style="position:relative">${r === 1 ? CROWN : ''}${avatar(u.n, u.p, 'glow')}<div class="medal">${r}</div></div>
+function podium(top, prizes) {
+  const one = (u, r) => {
+    if (!u) return `<div class="pod p${r}" style="opacity:.4"><div class="holder"><div class="av">?</div></div><div class="pname">—</div><div class="potp">0</div><div class="stand"><span class="place">${PLACE[r - 1]}</span></div></div>`;
+    return `<div class="pod p${r} fade" style="animation-delay:${[0, .05, .1][r - 1]}s">
+      <div class="holder">${r === 1 ? CROWN : ''}${avatar(u.n, u.p)}<div class="medal">${r}</div></div>
       <div class="pname">${esc(u.n)}${youTag(u)}</div>
-      <div class="potp">${num(u.o)}<small>OTP</small></div>
-      <div class="stand"><span class="place">${placeLbl(r)}</span>${prizes[r - 1] ? `<span class="prize">🎁 ${esc(prizes[r - 1])}</span>` : ''}</div>
-    </div>`;
+      <div class="potp">${fmt(u.o)}<small>OTP</small></div>
+      <div class="stand"><span class="place">${PLACE[r - 1]}</span>${prizes[r - 1] ? `<span class="prize">🎁 ${esc(prizes[r - 1])}</span>` : ''}</div></div>`;
   };
-  return `<div class="podium">${card(top[1], 2)}${card(top[0], 1)}${card(top[2], 3)}</div>`;
+  return `<div class="podium">${one(top[1], 2)}${one(top[0], 1)}${one(top[2], 3)}</div>`;
 }
-function cardsHTML(top, prizes) {
-  return `<div class="top3" style="margin-top:16px">` + top.slice(0, 3).map((u, i) => `
-    <div class="tcard p${i + 1}" style="animation-delay:${i * .1}s">
-      <div class="big">${i + 1}</div>
-      ${avatar(u.n, u.p, 'glow')}
-      <div class="nm"><b>${esc(u.n)}${youTag(u)}</b><span>${placeLbl(i + 1)}${prizes[i] ? ' • 🎁 ' + esc(prizes[i]) : ''}</span></div>
-      <div class="ot">${num(u.o)}<small>OTP</small></div>
-    </div>`).join('') + `</div>`;
-}
-function rowHTML(u, i) {
-  const med = u.r <= 3 ? ` med p${u.r}` : '';
-  return `<div class="row glass${med}${isMe(u) ? ' me' : ''}" style="animation-delay:${Math.min(i * .035, .6)}s">
-    <div class="rk">${u.r <= 3 ? ['🥇','🥈','🥉'][u.r - 1] : num(u.r)}</div>
-    ${S.photos ? avatar(u.n, u.p) : ''}
-    <div class="nm">${esc(u.n)}${youTag(u)}</div>
-    <div class="ot">${num(u.o)} OTP</div></div>`;
-}
+const row = (u, i) => `<div class="row card fade${isMe(u) ? ' me' : ''}" style="animation-delay:${Math.min(i * .025, .4)}s">
+  <div class="rk">${u.r}</div>${avatar(u.n, u.p)}<div class="nm">${esc(u.n)}${youTag(u)}</div><div class="ot">${fmt(u.o)} OTP</div></div>`;
 
 function render() {
   const d = data || {};
-  const top = Array.isArray(d.top) ? d.top.filter(Boolean) : [];
-  const prizes = Array.isArray(d.prizes) ? d.prizes : ['50 Tk', '30 Tk', '20 Tk'];
-  if (d.title) $('botTitle').textContent = d.title;
-  countUp($('cUsers'), Number(d.total_users || 0));
+  document.documentElement.dataset.accent = d.accent || 'violet';
+  $('botTitle').textContent = d.title || 'Leaderboard';
+  $('cUsers').textContent = fmt(d.total_users || 0);
+  $('foot').textContent = d.note || '';
+  const off = d.enabled === false;
+  $('offBanner').classList.toggle('on', off && IS_ADMIN);
 
-  let html = '';
+  if (off && !IS_ADMIN) {
+    $('meBox').classList.remove('on');
+    $('content').innerHTML = `<div class="state card fade"><div class="emo">🔧</div><h3>${esc(d.off_msg || 'লিডারবোর্ড এখন বন্ধ আছে')}</h3></div>`;
+    return;
+  }
+  const top = Array.isArray(d.top) ? d.top.filter(Boolean) : [];
+  const prizes = Array.isArray(d.prizes) ? d.prizes : [];
+  let html;
   if (!top.length) {
-    html = `<div class="state glass"><div class="emo">🏁</div><h3>${t('emptyT')}</h3><p>${t('emptyD')}</p></div>`;
-  } else if (S.layout === 'compact') {
-    html = `<div class="sec"><span>${t('top', {n: num(top.length)})}</span><span>${esc(d.date || '')}</span></div><div class="list">${top.map(rowHTML).join('')}</div>`;
+    html = `<div class="state card fade"><div class="emo">🏁</div><h3>আজ এখনো কেউ OTP দেয়নি</h3><p>প্রথম হয়ে লিডারবোর্ডে নাম তুলুন!</p></div>`;
   } else {
-    html = S.layout === 'cards' ? cardsHTML(top, prizes) : podiumHTML(top, prizes);
+    html = podium(top, prizes);
     const rest = top.slice(3);
-    if (rest.length) html += `<div class="sec"><span>${t('top', {n: num(top.length)})}</span><span>${esc(d.date || '')}</span></div><div class="list">${rest.map(rowHTML).join('')}</div>`;
+    if (rest.length) html += `<div class="sec"><span>টপ ${top.length}</span><span>${esc(d.date || '')}</span></div><div class="list">${rest.map(row).join('')}</div>`;
   }
   $('content').innerHTML = html;
   renderMe(top);
 }
 
-let meState = null;
 function renderMe(top) {
-  const box = $('meBox');
-  if (!ME_KEY) { box.classList.remove('on'); return; }
-  box.classList.add('on');
+  if (!ME_KEY) { $('meBox').classList.remove('on'); return; }
+  $('meBox').classList.add('on');
   const tu = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
   const inTop = top.find(u => u.k === ME_KEY);
-  const name = (tu ? [tu.first_name, tu.last_name].filter(Boolean).join(' ') : '') || (inTop ? inTop.n : (S.lang === 'bn' ? 'আপনি' : 'You'));
-  $('meName').textContent = name;
+  const name = (tu ? [tu.first_name, tu.last_name].filter(Boolean).join(' ') : '') || (inTop ? inTop.n : 'আপনি');
   const photo = myPhoto || (inTop && inTop.p) || '';
-  $('meAv').innerHTML = `<div class="ph" style="--avbg:${gradOf(name)}">${okPhoto(photo) ? `<img src="${photo}" alt="">` : esc(initial(name))}</div>`;
-
-  const r = data && data.ranks ? data.ranks[ME_KEY] : null;
-  const bar = $('meProg').querySelector('i');
+  $('meName').textContent = name;
+  $('meAv').style.background = okPhoto(photo) ? 'var(--card2)' : colorOf(name);
+  $('meAv').innerHTML = avInner(name, photo);
+  const r = data && data.ranks ? data.ranks[ME_KEY] : null, bar = $('meProg').querySelector('i');
   if (r && r[0]) {
     const [rank, otp] = r;
     meState = {rank, otp, name, photo};
-    const cls = rank <= 3 ? ` style="background:linear-gradient(135deg,${['#fff3b0,#ffb300','#ffffff,#9aa7bd','#ffd3ad,#c8622a'][rank - 1]});-webkit-background-clip:text;background-clip:text"` : '';
-    $('meRank').innerHTML = `<b${cls}>#${num(rank)}</b><span>${num(otp)} OTP</span>`;
-    let hint, pct = 100;
-    if (rank === 1) hint = t('top1');
-    else {
+    $('meRank').innerHTML = `<b>#${fmt(rank)}</b><span>${fmt(otp)} OTP</span>`;
+    let hint = '👑 আপনি এখন সবার উপরে!', pct = 100;
+    if (rank > 1) {
       const parts = [], above = top.find(u => u.r === rank - 1);
-      if (above) { parts.push(t('toNext', {r: num(rank - 1), n: num(above.o - otp + 1)})); pct = Math.max(6, Math.min(100, otp / above.o * 100)); }
-      else if (top.length) pct = Math.max(6, Math.min(100, otp / top[top.length - 1].o * 100));
-      if (rank > 3 && top[2]) parts.push(t('toTop3', {n: num(top[2].o - otp + 1)}));
-      if (!parts.length) parts.push(t('climb'));
-      hint = '🔥 ' + parts.join(' • ');
+      if (above) { parts.push(`#${rank - 1} হতে আরও ${fmt(above.o - otp + 1)} OTP`); pct = Math.max(5, Math.min(100, otp / above.o * 100)); }
+      if (rank > 3 && top[2]) parts.push(`টপ ৩: আরও ${fmt(top[2].o - otp + 1)}`);
+      hint = '🔥 ' + (parts.join(' • ') || 'আরও OTP দিয়ে উপরে উঠুন');
     }
-    $('meHint').textContent = hint;
-    $('meProg').style.display = '';
-    requestAnimationFrame(() => { bar.style.width = pct + '%'; });
+    $('meHint').textContent = hint; $('meProg').style.display = '';
+    requestAnimationFrame(() => bar.style.width = pct + '%');
   } else {
     meState = {rank: 0, otp: 0, name, photo};
-    $('meRank').innerHTML = `<button class="btn pri" id="getBtn" style="height:38px;padding:0 12px;font-size:12.5px">${t('getNum')}</button>`;
-    $('meHint').textContent = t('noOtp');
-    $('meProg').style.display = 'none';
-    $('getBtn').onclick = () => { haptic('medium'); if (tg && tg.close) tg.close(); };
+    $('meRank').innerHTML = `<button class="btn pri" id="getBtn" style="height:36px;padding:0 12px;font-size:12.5px">📱 নাম্বার নিন</button>`;
+    $('meHint').textContent = 'আজ এখনো কোনো OTP দেননি'; $('meProg').style.display = 'none';
+    $('getBtn').onclick = () => { haptic('medium'); tg && tg.close && tg.close(); };
   }
 }
 
 function renderError(msg) {
-  $('liveDot').classList.add('off'); $('liveText').textContent = t('offline');
+  $('liveDot').classList.add('off'); $('liveText').textContent = 'অফলাইন';
   if (data) { toast('⚠️ ' + msg); return; }
-  $('content').innerHTML = `<div class="state glass"><div class="emo">📡</div><h3>${t('errT')}</h3><p>${esc(msg)}</p><button class="btn pri" onclick="refresh()">${t('retry')}</button></div>`;
+  $('content').innerHTML = `<div class="state card"><div class="emo">📡</div><h3>লিডারবোর্ড লোড হয়নি</h3><p>${esc(msg)}</p><button class="btn pri" onclick="refresh()">আবার চেষ্টা</button></div>`;
 }
 
-/* ================= DATA (শুধু ম্যানুয়াল রিফ্রেশ) ================= */
+/* ============ Data (শুধু 🔄 চাপলে আপডেট) ============ */
 async function load(manual) {
   if (loading) return;
-  if (!FIREBASE_PROJECT_ID) { renderError(t('openBot')); return; }
+  if (!FIREBASE_PROJECT_ID) { renderError('বটের 🏆 Leaderboard বাটন থেকে খুলুন'); return; }
   loading = true;
   try {
     const res = await fetch(`${FS_BASE}/lb_live/today`, { cache: 'no-store' });
     if (!res.ok) {
       let detail = ''; try { const j = await res.json(); detail = (j.error && j.error.message) || ''; } catch (e) {}
-      if (res.status === 404 && /database/i.test(detail)) throw new Error(t('nodb'));
-      if (res.status === 404) throw new Error(t('nosync'));
-      if (res.status === 403) throw new Error(t('rules'));
+      if (res.status === 404 && /database/i.test(detail)) throw new Error('Firestore Database চালু নেই');
+      if (res.status === 404) throw new Error('এখনো কোনো ডাটা sync হয়নি');
+      if (res.status === 403) throw new Error('Firestore rules পড়তে দিচ্ছে না');
       throw new Error('HTTP ' + res.status);
     }
-    const doc = await res.json();
-    const raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
-    if (!raw) throw new Error(t('nosync'));
+    const doc = await res.json(), raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
+    if (!raw) throw new Error('এখনো কোনো ডাটা sync হয়নি');
     data = JSON.parse(raw);
     $('liveDot').classList.remove('off');
     render(); tick();
-    if (manual) { toast(t('updatedT')); haptic('ok'); }
-  } catch (e) {
-    renderError(e.message || 'Network error');
-  } finally { loading = false; }
+    if (manual) { toast('✅ আপডেট হয়েছে'); haptic('ok'); }
+  } catch (e) { renderError(e.message || 'Network error'); }
+  finally { loading = false; }
 }
 async function loadMyPhoto() {
   if (!ME_KEY || !FIREBASE_PROJECT_ID) return;
   try {
     const r = await fetch(`${FS_BASE}/lb_live_photos/${ME_KEY}`, { cache: 'no-store' });
-    const doc = r.ok ? await r.json() : null;
-    const p = doc && doc.fields && doc.fields.p && doc.fields.p.stringValue;
-    if (p) { myPhoto = p; if (data) renderMe(data.top || []); }
+    const doc = r.ok ? await r.json() : null, p = doc && doc.fields && doc.fields.p && doc.fields.p.stringValue;
+    if (p) { myPhoto = p; if (data) renderMe((data.top || [])); }
   } catch (e) {}
 }
-async function pingServer() {
-  if (!SYNC_URL) return;
-  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 8000);
-  try { await fetch(SYNC_URL, { method: 'POST', body: new URLSearchParams({ action: 'open', id: ME_ID, k: ME_KEY }), signal: ctrl.signal }); }
-  catch (e) {} finally { clearTimeout(tm); }
+async function post(fields, timeout = 15000) {
+  if (!SYNC_URL) throw new Error('সার্ভারের লিংক পাওয়া যায়নি — বট থেকে আবার খুলুন');
+  const ctrl = new AbortController(), tm = setTimeout(() => ctrl.abort(), timeout);
+  try {
+    const r = await fetch(SYNC_URL, { method: 'POST', body: new URLSearchParams(fields), signal: ctrl.signal });
+    let j = null; try { j = await r.json(); } catch (e) {}
+    if (!r.ok || !j || !j.ok) throw new Error(j && j.error === 'not_admin' ? 'আপনি অ্যাডমিন না' : 'সার্ভার এরর (' + r.status + ')');
+    return j;
+  } finally { clearTimeout(tm); }
 }
+const ping = () => post({ action: 'open', id: ME_ID, k: ME_KEY }, 8000).catch(() => {});
 async function refresh() {
   const b = $('refreshBtn'); if (b.classList.contains('spin')) return;
   b.classList.add('spin'); haptic();
-  await pingServer(); await load(true); loadMyPhoto();
-  setTimeout(() => b.classList.remove('spin'), 300);
+  await ping(); await load(true); loadMyPhoto();
+  b.classList.remove('spin');
 }
+$('refreshBtn').onclick = refresh;
 
-/* ================= SHEETS ================= */
+/* ============ Sheets ============ */
 function openSheet(id) {
   document.querySelectorAll('.sheet').forEach(s => s.classList.toggle('on', s.id === id));
   $('scrim').classList.toggle('on', !!id);
-  try { if (tg && tg.BackButton) id ? tg.BackButton.show() : tg.BackButton.hide(); } catch (e) {}
-  if (id) haptic('light');
+  try { tg && tg.BackButton && (id ? tg.BackButton.show() : tg.BackButton.hide()); } catch (e) {}
 }
 $('scrim').onclick = () => openSheet(null);
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
 try { tg && tg.BackButton && tg.BackButton.onClick(() => openSheet(null)); } catch (e) {}
-$('setBtn').onclick = () => openSheet('setSheet');
-$('refreshBtn').onclick = refresh;
 
-$('setSheet').addEventListener('click', e => {
-  const th = e.target.closest('[data-theme-k]'), ac = e.target.closest('[data-accent-k]');
-  const sb = e.target.closest('.seg button'), tb = e.target.closest('.tg');
-  if (th) S.theme = th.dataset.themeK;
-  else if (ac) S.accent = ac.dataset.accentK;
-  else if (sb) S[sb.parentElement.dataset.k] = sb.dataset.v;
-  else if (tb) S[tb.dataset.t] = !S[tb.dataset.t];
-  else return;
-  saveS(); haptic('sel'); applySettings(true);
-});
-$('resetSet').onclick = () => { S = Object.assign({}, DEF); saveS(); applySettings(true); toast(t('saved')); };
-
-/* ================= SHARE ================= */
+/* ============ Share ============ */
 const botLink = () => BOT_USER ? `https://t.me/${BOT_USER}` : '';
-function shareText() {
-  return meState && meState.rank ? t('shareTxt', {r: meState.rank, o: meState.otp}) : t('shareJoin');
-}
+const shareText = () => meState && meState.rank ? `🏆 আমি আজ লিডারবোর্ডে #${meState.rank} — ${meState.otp} OTP! তুমিও যোগ দাও 👇` : '🏆 আজকের লিডারবোর্ড দেখো, তুমিও যোগ দাও 👇';
 $('shareBtn').onclick = () => {
   haptic('medium');
   const link = botLink(), text = shareText();
-  if (link && tg && tg.openTelegramLink) {
-    tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
-  } else if (navigator.share) {
-    navigator.share({ text: text + (link ? '\n' + link : '') }).catch(() => {});
-  } else openSnap();
+  if (link && tg && tg.openTelegramLink) tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}`);
+  else if (navigator.share) navigator.share({ text: text + (link ? '\n' + link : '') }).catch(() => {});
+  else openSnap();
 };
 
-/* ================= SNAPSHOT (র‍্যাঙ্ক কার্ড ছবি) ================= */
+/* ============ Snapshot (flat card image) ============ */
 function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
-function loadImg(src) { return new Promise(res => { if (!okPhoto(src)) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
-function fit(c, txt, max) { let s = String(txt); while (s.length > 1 && c.measureText(s).width > max) s = s.slice(0, -1); return s === String(txt) ? s : s + '…'; }
-async function drawAvatar(c, cx, cy, d, name, photo, ringA, ringB) {
-  const g = c.createLinearGradient(cx - d / 2, cy - d / 2, cx + d / 2, cy + d / 2); g.addColorStop(0, ringA); g.addColorStop(1, ringB);
-  c.fillStyle = g; c.beginPath(); c.arc(cx, cy, d / 2 + 10, 0, Math.PI * 2); c.fill();
-  c.save(); c.beginPath(); c.arc(cx, cy, d / 2, 0, Math.PI * 2); c.clip();
-  const im = await loadImg(photo);
-  if (im) c.drawImage(im, cx - d / 2, cy - d / 2, d, d);
-  else { const gg = c.createLinearGradient(cx, cy - d / 2, cx, cy + d / 2); gg.addColorStop(0, '#7c4dff'); gg.addColorStop(1, '#ff4d9d');
-    c.fillStyle = gg; c.fillRect(cx - d / 2, cy - d / 2, d, d); c.fillStyle = '#fff'; c.font = `800 ${d * .42}px Poppins,"Hind Siliguri",sans-serif`;
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(initial(name).toUpperCase(), cx, cy + 4); }
-  c.restore();
-}
+const loadImg = s => new Promise(res => { if (!okPhoto(s)) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = s; });
+function fit(c, s, max) { s = String(s); let o = s; while (o.length > 1 && c.measureText(o).width > max) o = o.slice(0, -1); return o === s ? o : o + '…'; }
 async function makeSnap() {
   try { await document.fonts.ready; } catch (e) {}
   const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
-  const light = S.theme === 'light', TX = light ? '#17122e' : '#ffffff', SUB = light ? '#5d5680' : '#c9c2ec';
-  let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, v('--bg1')); g.addColorStop(1, v('--bg2')); c.fillStyle = g; c.fillRect(0, 0, W, H);
-  [[150, 120, 460, v('--b1')], [980, 620, 420, v('--b2')], [400, 1300, 520, v('--b3')]].forEach(([x, y, r, col]) => {
-    const rg = c.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, col + '88'); rg.addColorStop(1, col + '00'); c.fillStyle = rg; c.fillRect(0, 0, W, H); });
-  c.fillStyle = light ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.07)'; rr(c, 60, 60, W - 120, H - 120, 56); c.fill();
-  c.strokeStyle = light ? 'rgba(70,50,150,.15)' : 'rgba(255,255,255,.18)'; c.lineWidth = 2; c.stroke();
+  const BG = v('--bg'), CARD = v('--card'), C2 = v('--card2'), TX = v('--tx'), SUB = v('--sub'), AC = v('--ac');
   const F = (w, s) => `${w} ${s}px Poppins,"Hind Siliguri",sans-serif`;
-  c.textAlign = 'center'; c.textBaseline = 'alphabetic';
-  c.fillStyle = SUB; c.font = F(700, 30); c.fillText(((data && data.title) || 'LEADERBOARD').toUpperCase(), W / 2, 150);
-  c.fillStyle = TX; c.font = F(900, 64); c.fillText(S.lang === 'bn' ? 'আজকের লিডারবোর্ড' : "TODAY'S LEADERBOARD", W / 2, 230);
-  const st = meState || {rank: 0, otp: 0, name: 'You', photo: ''};
-  const rc = st.rank === 1 ? ['#fff3b0', '#ffb300'] : st.rank === 2 ? ['#ffffff', '#9aa7bd'] : st.rank === 3 ? ['#ffd3ad', '#c8622a'] : [v('--ac1'), v('--b2')];
-  await drawAvatar(c, W / 2, 440, 260, st.name, st.photo, rc[0], rc[1]);
-  c.fillStyle = TX; c.font = F(800, 52); c.fillText(fit(c, st.name, W - 220), W / 2, 680);
-  g = c.createLinearGradient(W / 2 - 200, 0, W / 2 + 200, 0); g.addColorStop(0, rc[0]); g.addColorStop(1, rc[1]);
-  c.fillStyle = g; c.font = F(900, 170); c.fillText(st.rank ? '#' + st.rank : '—', W / 2, 860);
-  c.fillStyle = SUB; c.font = F(700, 40); c.fillText(`${st.otp} OTP • ${t('today')}`, W / 2, 925);
-  const top = (data && data.top) || [];
-  const medals = [['#fff3b0', '#ffb300'], ['#ffffff', '#9aa7bd'], ['#ffd3ad', '#c8622a']];
+  c.fillStyle = BG; c.fillRect(0, 0, W, H);
+  c.fillStyle = CARD; rr(c, 60, 60, W - 120, H - 120, 48); c.fill();
+  c.fillStyle = AC; rr(c, 60, 60, W - 120, 16, 8); c.fill();
+  c.textAlign = 'center';
+  c.fillStyle = SUB; c.font = F(700, 30); c.fillText(((data && data.title) || 'LEADERBOARD').toUpperCase(), W / 2, 160);
+  c.fillStyle = TX; c.font = F(800, 62); c.fillText('আজকের লিডারবোর্ড', W / 2, 240);
+  const st = meState || {rank: 0, otp: 0, name: 'আপনি', photo: ''};
+  const ring = st.rank === 1 ? '#f5b70a' : st.rank === 2 ? '#a9b4c8' : st.rank === 3 ? '#e07b39' : AC;
+  const cx = W / 2, cy = 440, d = 240;
+  c.fillStyle = ring; c.beginPath(); c.arc(cx, cy, d / 2 + 10, 0, 7); c.fill();
+  c.save(); c.beginPath(); c.arc(cx, cy, d / 2, 0, 7); c.clip();
+  const im = await loadImg(st.photo);
+  if (im) c.drawImage(im, cx - d / 2, cy - d / 2, d, d);
+  else { c.fillStyle = colorOf(st.name); c.fillRect(cx - d / 2, cy - d / 2, d, d); c.fillStyle = '#fff'; c.font = F(800, 100); c.textBaseline = 'middle'; c.fillText(initial(st.name).toUpperCase(), cx, cy + 6); c.textBaseline = 'alphabetic'; }
+  c.restore();
+  c.fillStyle = TX; c.font = F(700, 50); c.fillText(fit(c, st.name, W - 240), W / 2, 660);
+  c.fillStyle = ring; c.font = F(800, 160); c.fillText(st.rank ? '#' + st.rank : '—', W / 2, 840);
+  c.fillStyle = SUB; c.font = F(600, 38); c.fillText(`${st.otp} OTP • আজ`, W / 2, 905);
+  const top = (data && data.top) || [], med = ['#f5b70a', '#a9b4c8', '#e07b39'];
   for (let i = 0; i < Math.min(3, top.length); i++) {
-    const y = 960 + i * 90, u = top[i];
-    c.fillStyle = light ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.08)'; rr(c, 130, y, W - 260, 76, 26); c.fill();
-    g = c.createLinearGradient(150, y, 210, y + 60); g.addColorStop(0, medals[i][0]); g.addColorStop(1, medals[i][1]);
-    c.fillStyle = g; c.beginPath(); c.arc(185, y + 38, 26, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#2a1a00'; c.font = F(900, 28); c.textAlign = 'center'; c.fillText(String(i + 1), 185, y + 48);
-    c.textAlign = 'left'; c.fillStyle = TX; c.font = F(700, 32); c.fillText(fit(c, u.n, 520), 235, y + 49);
-    c.textAlign = 'right'; c.fillStyle = medals[i][1]; c.font = F(900, 32); c.fillText(u.o + ' OTP', W - 160, y + 49);
+    const y = 955 + i * 92, u = top[i];
+    c.fillStyle = C2; rr(c, 130, y, W - 260, 76, 22); c.fill();
+    c.fillStyle = med[i]; c.beginPath(); c.arc(185, y + 38, 24, 0, 7); c.fill();
+    c.fillStyle = '#fff'; c.font = F(800, 26); c.textAlign = 'center'; c.fillText(String(i + 1), 185, y + 47);
+    c.textAlign = 'left'; c.fillStyle = TX; c.font = F(700, 31); c.fillText(fit(c, u.n, 520), 230, y + 49);
+    c.textAlign = 'right'; c.fillStyle = med[i]; c.font = F(800, 31); c.fillText(u.o + ' OTP', W - 160, y + 49);
     c.textAlign = 'center';
   }
-  c.fillStyle = SUB; c.font = F(600, 28); c.fillText((BOT_USER ? '@' + BOT_USER + '  •  ' : '') + ((data && data.date) || ''), W / 2, H - 80);
+  c.fillStyle = SUB; c.font = F(600, 27); c.fillText((BOT_USER ? '@' + BOT_USER + '  •  ' : '') + ((data && data.date) || ''), W / 2, H - 100);
   return cv;
 }
 let snapBlob = null;
@@ -701,24 +507,73 @@ async function openSnap() {
 $('snapBtn').onclick = openSnap;
 $('snapShare').onclick = async () => {
   try {
-    const file = new File([snapBlob], 'leaderboard.png', { type: 'image/png' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], text: shareText() + (botLink() ? '\n' + botLink() : '') }); return; }
+    const f = new File([snapBlob], 'leaderboard.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], text: shareText() + (botLink() ? '\n' + botLink() : '') }); return; }
   } catch (e) { if (e && e.name === 'AbortError') return; }
-  toast(t('noShare'));
+  toast('এখানে সরাসরি শেয়ার হয় না — লম্বা চাপ দিয়ে Save করুন');
 };
 $('snapSave').onclick = () => {
-  try {
-    const a = document.createElement('a'); a.href = $('snapImg').src; a.download = 'leaderboard.png';
-    document.body.appendChild(a); a.click(); a.remove(); toast(t('saved'));
-  } catch (e) { toast(t('noShare')); }
+  try { const a = document.createElement('a'); a.href = $('snapImg').src; a.download = 'leaderboard.png'; document.body.appendChild(a); a.click(); a.remove(); toast('✅ সেভ হয়েছে'); }
+  catch (e) { toast('লম্বা চাপ দিয়ে Save করুন'); }
 };
 
-/* ================= START ================= */
-applySettings(false);
+/* ============ Admin panel ============ */
+const ACC = { violet:'#7c5cff', blue:'#3b82f6', green:'#16b364', pink:'#ec4899', orange:'#f97316', gold:'#e0a100' };
+let AS = null;
+function fillAdmin() {
+  $('aEnabled').classList.toggle('on', !!AS.enabled);
+  $('aOffMsg').value = AS.off_msg || '';
+  $('aTitle').value = AS.title || '';
+  ['aLimit', 'aPhotos'].forEach(id => { const sg = $(id); sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(AS[sg.dataset.k]) === b.dataset.v)); });
+  $('aShowPrize').classList.toggle('on', !!AS.show_prizes);
+  ['aP1', 'aP2', 'aP3'].forEach((id, i) => $(id).value = (AS.prizes || [])[i] || '');
+  $('aNote').value = AS.note || '';
+  $('aAccent').innerHTML = Object.entries(ACC).map(([k, c]) => `<button data-a="${k}" class="${AS.accent === k ? 'on' : ''}" style="background:${c}"></button>`).join('');
+  $('aHidden').value = (AS.hidden || []).join('\n');
+}
+async function openAdmin() {
+  haptic('medium'); openSheet('admSheet'); $('aInfo').textContent = 'লোড হচ্ছে…';
+  try { const j = await post({ action: 'admin_get', id: ME_ID, k: ME_KEY }); AS = j.settings; fillAdmin(); $('aInfo').textContent = ''; }
+  catch (e) { $('aInfo').textContent = '⚠️ ' + e.message; }
+}
+$('admBtn').onclick = openAdmin;
+$('admSheet').addEventListener('click', e => {
+  if (!AS) return;
+  const sb = e.target.closest('.seg button'), ac = e.target.closest('[data-a]');
+  if (sb) { AS[sb.parentElement.dataset.k] = Number(sb.dataset.v); fillAdmin(); haptic(); }
+  else if (ac) { AS.accent = ac.dataset.a; fillAdmin(); document.documentElement.dataset.accent = AS.accent; haptic(); }
+  else if (e.target.id === 'aEnabled') { AS.enabled = !AS.enabled; fillAdmin(); haptic(); }
+  else if (e.target.id === 'aShowPrize') { AS.show_prizes = !AS.show_prizes; fillAdmin(); haptic(); }
+});
+$('aSave').onclick = async () => {
+  if (!AS) return;
+  const s = Object.assign({}, AS, {
+    off_msg: $('aOffMsg').value, title: $('aTitle').value, note: $('aNote').value,
+    prizes: [$('aP1').value, $('aP2').value, $('aP3').value],
+    hidden: $('aHidden').value.split(/[\s,]+/).filter(Boolean)
+  });
+  const b = $('aSave'); b.disabled = true; b.textContent = '⏳ সেভ হচ্ছে…';
+  try {
+    const j = await post({ action: 'admin_save', id: ME_ID, k: ME_KEY, settings: JSON.stringify(s) }, 30000);
+    AS = j.settings; fillAdmin(); haptic('ok'); toast('✅ সেভ হয়েছে');
+    $('aInfo').textContent = j.sync && j.sync.ok ? `✅ Sync হয়েছে (${j.sync.users} জন)` : '⚠️ সেভ হয়েছে, কিন্তু Sync হয়নি';
+    await load(false);
+  } catch (e) { toast('⚠️ ' + e.message); }
+  finally { b.disabled = false; b.textContent = '💾 সেভ করুন'; }
+};
+$('aSync').onclick = async () => {
+  const b = $('aSync'); b.disabled = true; b.textContent = '⏳ Sync হচ্ছে…';
+  try { const j = await post({ action: 'admin_sync', id: ME_ID, k: ME_KEY }, 30000); toast(j.sync && j.sync.ok ? '✅ Sync হয়েছে' : '⚠️ Sync হয়নি'); await load(false); }
+  catch (e) { toast('⚠️ ' + e.message); }
+  finally { b.disabled = false; b.textContent = '🔄 এখনই Sync'; }
+};
+
+/* ============ Start ============ */
+if (IS_ADMIN) $('admBtn').style.display = '';
 (async function start() {
-  if (!FIREBASE_PROJECT_ID) { renderError(t('openBot')); return; }
-  await pingServer();       // খোলার সময় একবার সার্ভার আপডেট + আপনার ছবি সেভ
-  await load(false);        // এরপর আর অটো রিফ্রেশ নেই — 🔄 বাটনে চাপলে আপডেট
+  if (!FIREBASE_PROJECT_ID) { renderError('বটের 🏆 Leaderboard বাটন থেকে খুলুন'); return; }
+  await ping();          // খোলার সময় একবার: আপনার ছবি সেভ + ডাটা আপডেট
+  await load(false);     // এরপর অটো রিফ্রেশ নেই — 🔄 চাপলে আপডেট
   loadMyPhoto();
 })();
 </script>
