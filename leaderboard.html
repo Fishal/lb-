@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,20 +173,23 @@ body{padding-bottom:calc(130px + var(--safe-b))}
 
 <script>
 /* ================= CONFIG (এখানে বদলান) ================= */
-// Firebase Console → Realtime Database এর URL (শেষে / ছাড়া)
-const FIREBASE_DB_URL = 'https://otp-leaderboard-default-rtdb.firebaseio.com';
+// Firebase প্রজেক্ট ID (firebase-sa.json এর "project_id")
+const FIREBASE_PROJECT_ID = 'otp-leaderboard';
+const FS_COLLECTION = 'lb_live';            // lb_live/today
+const FS_PHOTOS = 'lb_live_photos';         // lb_live_photos/{key}
 // আপনার সার্ভারের sync ফাইলের লিংক (খালি রাখলেও কাজ করবে, cron থেকে আপডেট হবে)
 const SYNC_URL = 'https://YOUR-DOMAIN.com/leaderboard_firebase_sync.php';
 // বটের লিংক (Telegram এর বাইরে খুললে "Get Number" বাটনে যাবে)
 const BOT_LINK = 'https://t.me/otpincomereal2_bot';
 /* ========================================================= */
 
+const FS_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
 const tg = window.Telegram && window.Telegram.WebApp;
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const ME_ID = (params.get('id') || '').replace(/\D/g, '');
 const ME_KEY = /^[a-f0-9]{20}$/.test(params.get('k') || '') ? params.get('k') : '';
-let data = null, myPhoto = '', lastLoad = 0, es = null, loading = false;
+let data = null, myPhoto = '', lastLoad = 0, loading = false;
 
 /* ---------- Telegram setup ---------- */
 try {
@@ -346,10 +350,14 @@ async function load(manual) {
   if (loading) return; loading = true;
   if (manual) { $('refreshBtn').classList.add('spin'); haptic(); }
   try {
-    const res = await fetch(`${FIREBASE_DB_URL}/leaderboard.json`, { cache: 'no-store' });
+    const res = await fetch(`${FS_BASE}/${FS_COLLECTION}/today`, { cache: 'no-store' });
+    if (res.status === 404) throw new Error('এখনো কোনো ডাটা sync হয়নি');
+    if (res.status === 403) throw new Error('Firestore rules এ lb_live পড়ার অনুমতি নেই');
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    if (!d) throw new Error('এখনো কোনো ডাটা sync হয়নি');
+    const doc = await res.json();
+    const raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
+    if (!raw) throw new Error('এখনো কোনো ডাটা sync হয়নি');
+    const d = JSON.parse(raw);
     data = d; lastLoad = Date.now();
     $('liveDot').classList.remove('off');
     render(); tickReset();
@@ -365,9 +373,10 @@ async function load(manual) {
 async function loadMyPhoto() {
   if (!ME_KEY) return;
   try {
-    const r = await fetch(`${FIREBASE_DB_URL}/photos/${ME_KEY}.json`, { cache: 'no-store' });
-    const p = r.ok ? await r.json() : null;
-    if (typeof p === 'string') { myPhoto = p; if (data) renderMe(data.top || []); }
+    const r = await fetch(`${FS_BASE}/${FS_PHOTOS}/${ME_KEY}`, { cache: 'no-store' });
+    const doc = r.ok ? await r.json() : null;
+    const p = doc && doc.fields && doc.fields.p && doc.fields.p.stringValue;
+    if (p) { myPhoto = p; if (data) renderMe(data.top || []); }
   } catch (e) {}
 }
 
@@ -381,18 +390,14 @@ async function pingServer() {
   } catch (e) {} finally { clearTimeout(t); }
 }
 
-// রিয়েলটাইম আপডেট (Firebase streaming)
-function listen() {
-  if (!window.EventSource) return;
-  try {
-    es = new EventSource(`${FIREBASE_DB_URL}/leaderboard/updated_at.json`);
-    let first = true;
-    const onChange = () => { if (first) { first = false; return; } load(false); };
-    es.addEventListener('put', onChange);
-    es.addEventListener('patch', onChange);
-    es.onerror = () => { $('liveDot').classList.add('off'); };
-    es.onopen = () => { $('liveDot').classList.remove('off'); };
-  } catch (e) {}
+// অটো আপডেট: অ্যাপ খোলা থাকলে প্রতি ১৫ সেকেন্ডে নতুন ডাটা
+function autoRefresh() {
+  setInterval(() => {
+    if (document.visibilityState === 'visible' && Date.now() - lastLoad > 14000) load(false);
+  }, 15000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastLoad > 5000) load(false);
+  });
 }
 
 $('refreshBtn').onclick = async () => {
@@ -403,11 +408,10 @@ $('refreshBtn').onclick = async () => {
 
 (async function start() {
   load(false);
-  listen();
+  autoRefresh();
   await pingServer();
   load(false);
   loadMyPhoto();
-  setInterval(() => { if (Date.now() - lastLoad > 25000) load(false); }, 30000);
 })();
 </script>
 </body>
