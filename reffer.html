@@ -8,8 +8,7 @@
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
-<!-- ═══════════ ⚙️ শুধু নিচের লাইনটা বদলান — আপনার Firebase Realtime Database এর URL ═══════════ -->
-<script>const FIREBASE_DB = 'https://YOUR-PROJECT-default-rtdb.firebaseio.com';</script>
+<!-- কোনো সেটিং লাগে না — বট নিজেই লিংকে Firebase প্রজেক্টের নাম দিয়ে দেয় -->
 <style>
 :root{--bg:#0b0d18;--bg2:#10132250;--panel:#141830;--panel2:#1a1f3b;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
 --text:#eef0f7;--muted:#9097b0;--dim:#636b88;--gold:#f5c451;--gold2:#ffe08a;--green:#34d399;--green2:#86efac;--blue:#60a5fa;--violet:#8b7bff;--red:#fb7185;
@@ -255,7 +254,6 @@ try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0b0d18')
 const Q = new URLSearchParams(location.search);
 const KEY = (Q.get('k') || '').replace(/[^a-f0-9]/g, '');
 const LANG = ['bn', 'en', 'hi', 'ar'].includes(Q.get('l')) ? Q.get('l') : 'bn';
-const DB = FIREBASE_DB.replace(/\/+$/, '');
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -349,54 +347,68 @@ function avHtml(aid, name, size = 44, seed = '') {
 function loadAv(aid) {
   if (AVQ[aid]) return; AVQ[aid] = 1;
   try { const c = localStorage.getItem('av_' + aid); if (c) { AV[aid] = c; return paintAv(aid); } } catch (e) {}
-  fetch(`${DB}/av/${aid}.json`).then(r => r.json()).then(v => {
+  FS.get('rd_av/' + aid).then(doc => {
+    const v = doc ? doc.d : '';
     if (typeof v === 'string' && v.startsWith('data:image')) { AV[aid] = v; try { localStorage.setItem('av_' + aid, v); } catch (e) {} paintAv(aid); } else AV[aid] = '';
   }).catch(() => { AV[aid] = ''; });
 }
 function paintAv(aid) { document.querySelectorAll(`[data-av="${aid}"]`).forEach(el => { if (!el.querySelector('img')) el.innerHTML = `<img src="${AV[aid]}" alt="">`; }); }
 
-/* ───── 🔥 Firebase লাইভ (REST streaming — কোনো সার্ভার লাগে না) ───── */
-function setPath(root, path, val, merge) {
-  const parts = path.split('/').filter(Boolean);
-  if (!parts.length) { if (merge && root && typeof root === 'object' && val) { Object.assign(root, val); return root; } return val; }
-  root = (root && typeof root === 'object') ? root : {};
-  let o = root;
-  for (let i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
-  const last = parts[parts.length - 1];
-  if (merge && val && typeof val === 'object') { o[last] = Object.assign((o[last] && typeof o[last] === 'object') ? o[last] : {}, val); }
-  else if (val === null) delete o[last]; else o[last] = val;
-  return root;
+/* ───── 🔥 Firestore (REST — কোনো SDK বা সার্ভার লাগে না, প্রজেক্টের নাম বট লিংকে দেয়) ───── */
+const PROJECT = (Q.get('p') || '').replace(/[^a-z0-9-]/gi, '');
+const BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
+function dec(v) {
+  if (!v || typeof v !== 'object') return null;
+  if ('integerValue' in v) return Number(v.integerValue);
+  if ('doubleValue' in v) return Number(v.doubleValue);
+  if ('stringValue' in v) return v.stringValue;
+  if ('booleanValue' in v) return v.booleanValue;
+  if ('nullValue' in v) return null;
+  if ('timestampValue' in v) return v.timestampValue;
+  if ('mapValue' in v) return decFields((v.mapValue || {}).fields || {});
+  if ('arrayValue' in v) return ((v.arrayValue || {}).values || []).map(dec);
+  return null;
 }
-function stream(url, onData) {
-  let es, retry = 1000;
-  const open = () => {
-    try { es = new EventSource(url); } catch (e) { return poll(); }
-    es.addEventListener('put', e => { retry = 1000; const m = JSON.parse(e.data); onData(m.path, m.data, false); setLive(true); });
-    es.addEventListener('patch', e => { const m = JSON.parse(e.data); onData(m.path, m.data, true); setLive(true); });
-    es.addEventListener('keep-alive', () => setLive(true));
-    es.onerror = () => { setLive(false); if (es.readyState === 2) { setTimeout(open, retry); retry = Math.min(retry * 2, 15000); } };
-  };
-  const poll = () => { const go = () => fetch(url).then(r => r.json()).then(v => { onData('/', v, false); setLive(true); }).catch(() => setLive(false)); go(); setInterval(go, 5000); };
-  if (!window.EventSource) poll(); else open();
-}
+function decFields(f) { const o = {}; for (const k in f) o[k] = dec(f[k]); return o; }
+const FS = {
+  get: path => fetch(`${BASE}/${path}`).then(r => r.status === 404 ? null : (r.ok ? r.json() : Promise.reject(r.status))).then(d => d && d.fields ? decFields(d.fields) : null),
+  feed: (key, after) => fetch(`${BASE}/rd_feed/${key}:runQuery`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: Object.assign(
+      { from: [{ collectionId: 'ev' }], orderBy: [{ field: { fieldPath: 't' }, direction: 'DESCENDING' }], limit: 60 },
+      after ? { where: { fieldFilter: { field: { fieldPath: 't' }, op: 'GREATER_THAN', value: { integerValue: String(after) } } } } : {}) }) })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(rows => (rows || []).filter(x => x.document).map(x => ({ id: x.document.name.split('/').pop(), v: decFields(x.document.fields || {}) }))),
+};
 let liveOk = 0; function setLive(on) { liveOk = on ? Date.now() : 0; $('live').classList.toggle('off', !on); }
 
 /* ───── অবস্থা ───── */
 let D = null, FEED = {}, TOP = null, firstFeed = true;
 const UI = { chart: 'a', filter: 'all', sort: 'top', q: '', show: 40 };
 
-if (!KEY || DB.includes('YOUR-PROJECT')) {
+if (!KEY || !PROJECT) {
   $('app').innerHTML = `<div class="err"><i>🔒</i><b>${esc(t('noKey'))}</b><br>${esc(t('noKeyS'))}</div>`;
 } else {
-  stream(`${DB}/rd/${KEY}.json`, (p, v, m) => { D = setPath(D, p, v, m); renderAll(); });
-  stream(`${DB}/rf/${KEY}.json?orderBy=%22$key%22&limitToLast=60`, (p, v, m) => {
-    const before = new Set(Object.keys(FEED));
-    FEED = setPath(FEED, p, v, m) || {};
-    const fresh = firstFeed ? [] : Object.keys(FEED).filter(k => !before.has(k));
-    firstFeed = false;
+  // ⚡ লাইভ: ড্যাশবোর্ড ২–৪ সেকেন্ড পর পর দেখে; কিছু বদলালেই শুধু নতুন অ্যাক্টিভিটিগুলো আনে (খরচ খুব কম)
+  let lastUpd = -1, lastT = 0, lastFeedAt = 0, busy = false;
+  const pullFeed = () => FS.feed(KEY, lastT).then(rows => {
+    const fresh = [];
+    rows.forEach(({ id, v }) => { if (!FEED[id]) { FEED[id] = v; if (!firstFeed) fresh.push(id); } lastT = Math.max(lastT, +v.t || 0); });
+    const ids = Object.keys(FEED).sort((a, b) => (FEED[b].t || 0) - (FEED[a].t || 0));
+    ids.slice(80).forEach(id => delete FEED[id]);
+    firstFeed = false; lastFeedAt = Date.now();
     renderFeed(fresh);
     if (fresh.length) { haptic('medium'); toast(t('newEv')); }
   });
+  const tick = () => {
+    if (busy || document.hidden) return; busy = true;
+    FS.get('rd_dash/' + KEY).then(doc => {
+      setLive(true);
+      if (doc && doc.upd !== lastUpd) { lastUpd = doc.upd; D = doc; renderAll(); return pullFeed(); }
+      if (Date.now() - lastFeedAt > 20000) return pullFeed();
+    }).catch(() => setLive(false)).finally(() => { busy = false; });
+  };
+  tick();
+  (function loop() { setTimeout(() => { tick(); loop(); }, $('p-lv').classList.contains('on') ? 2000 : 4000); })();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
   setTimeout(() => { if (!D) $('meName').innerHTML = `<span style="font-size:15px">⏳ ${esc(t('syncing'))}</span>`, $('meSub').textContent = t('syncingS'); }, 6000);
 }
 
@@ -520,7 +532,7 @@ setInterval(() => { document.querySelectorAll('[data-ago]').forEach(el => { cons
 setInterval(() => { if (D && $('p-rf').classList.contains('on')) renderRefs(); if (D) renderLiveHead(); }, 30000);
 
 /* 🏆 টপ */
-function loadTop() { fetch(`${DB}/rtop.json`).then(r => r.json()).then(v => { TOP = v || { rows: [] }; renderTop(); }).catch(() => {}); }
+function loadTop() { FS.get('rd_top/board').then(doc => { TOP = doc || { rows: [] }; renderTop(); }).catch(() => {}); }
 function renderTop() {
   const rows = (TOP && TOP.rows) || [], me = KEY.slice(0, 6);
   let h = D && D.rank ? `<div class="myrank"><div style="font-size:30px">🏆</div><div><span>${esc(t('yourRank'))}</span><br><b class="num">#${int(D.rank)}</b> <span>${esc(t('of', { n: int(D.rn) }))}</span></div></div>`
