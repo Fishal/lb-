@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d18">
+<title>Referral Dashboard — GetPaid OTP 2.0</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<!-- ═══════════ ⚙️ শুধু নিচের লাইনটা বদলান — আপনার Firebase Realtime Database এর URL ═══════════ -->
+<script>const FIREBASE_DB = 'https://YOUR-PROJECT-default-rtdb.firebaseio.com';</script>
+<style>
+:root{--bg:#0b0d18;--bg2:#10132250;--panel:#141830;--panel2:#1a1f3b;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+--text:#eef0f7;--muted:#9097b0;--dim:#636b88;--gold:#f5c451;--gold2:#ffe08a;--green:#34d399;--green2:#86efac;--blue:#60a5fa;--violet:#8b7bff;--red:#fb7185;
+--r:20px;--safe:env(safe-area-inset-bottom,0px)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--text)}
+body{font-family:'Plus Jakarta Sans','Hind Siliguri',system-ui,-apple-system,sans-serif;font-size:14px;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body:lang(bn),body:lang(hi){font-family:'Hind Siliguri','Plus Jakarta Sans',system-ui,sans-serif}
+body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(520px 340px at 0% -5%,rgba(245,196,81,.16),transparent 70%),
+ radial-gradient(520px 420px at 105% 20%,rgba(52,211,153,.10),transparent 70%),
+ radial-gradient(600px 420px at 30% 110%,rgba(139,123,255,.14),transparent 70%),var(--bg)}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px calc(30px + var(--safe))}
+/* hero */
+.hero{position:relative;border-radius:26px;padding:18px;background:linear-gradient(135deg,rgba(139,123,255,.20),rgba(20,24,48,.9) 55%,rgba(52,211,153,.10));border:1px solid var(--line2);overflow:hidden}
+.hero::after{content:'';position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(245,196,81,.22),transparent 70%)}
+.brand{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.brand i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;color:#2a1a00;background:linear-gradient(145deg,#fff0b8,#f5c451 50%,#d98f22)}
+.brand b{color:var(--gold)}
+.live{margin-inline-start:auto;display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;background:rgba(251,113,133,.12);color:#fda4af;font-size:10.5px;letter-spacing:.12em}
+.live::before{content:'';width:7px;height:7px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 0 rgba(244,63,94,.7);animation:pulse 1.6s infinite}
+.live.off{background:rgba(255,255,255,.06);color:var(--dim)} .live.off::before{background:var(--dim);animation:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.6)}70%{box-shadow:0 0 0 8px rgba(244,63,94,0)}100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}}
+.me{display:flex;align-items:center;gap:14px;margin-top:16px;position:relative;z-index:1}
+.av{position:relative;flex-shrink:0;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;overflow:hidden;background:linear-gradient(145deg,#8b7bff,#5a49d4)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.ring{padding:3px;border-radius:50%;background:conic-gradient(from 200deg,#ffe08a,#f5c451,#34d399,#8b7bff,#ffe08a);flex-shrink:0}
+.ring .av{border:3px solid #151933}
+.me h1{font-size:20px;font-weight:800;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.07);border:1px solid var(--line2)}
+.chip.g{background:rgba(245,196,81,.13);border-color:rgba(245,196,81,.35);color:var(--gold2)}
+.chip.v{background:rgba(139,123,255,.15);border-color:rgba(139,123,255,.35);color:#c4bbff}
+.big{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:18px;position:relative;z-index:1}
+.big span{display:block;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.big b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px;background:linear-gradient(90deg,#86efac,#34d399);-webkit-background-clip:text;color:transparent}
+.big .today{text-align:end}
+.big .today b{font-size:20px;background:none;color:var(--gold2)}
+/* link */
+.link{margin-top:12px;border-radius:var(--r);padding:12px;background:var(--panel);border:1px solid var(--line)}
+.link .t{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.06em}
+.link code{display:block;margin-top:8px;padding:10px 12px;border-radius:12px;background:#0d1024;border:1px dashed rgba(245,196,81,.35);font:600 12.5px ui-monospace,Menlo,monospace;color:#ffe9b0;word-break:break-all}
+.btns{display:flex;gap:8px;margin-top:10px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px;border-radius:14px;border:0;font:800 13.5px inherit;font-family:inherit;cursor:pointer;color:#fff;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(135deg,#ffe08a,#f5c451 50%,#e3a52f);color:#2a1a00}
+.btn.ghost{background:var(--panel2);border:1px solid var(--line2)}
+/* tabs */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:4px;margin:14px -14px 0;padding:8px 14px;background:rgba(11,13,24,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tab{flex:1;padding:10px 4px;border-radius:12px;border:0;background:none;color:var(--muted);font:800 12.5px inherit;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.tab.on{background:var(--panel2);color:var(--text);box-shadow:inset 0 0 0 1px var(--line2)}
+.tab .dot{width:7px;height:7px;border-radius:50%;background:#f43f5e;animation:pulse 1.6s infinite}
+.page{display:none;animation:fade .25s ease}.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{margin-top:14px}
+.sec h3{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:0 2px 10px}
+.sec h3 .sp{flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{border-radius:16px;padding:12px;background:var(--panel);border:1px solid var(--line);min-width:0}
+.tile i{font-style:normal;font-size:16px}
+.tile span{display:block;color:var(--muted);font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile b{display:block;font-size:19px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card{border-radius:var(--r);padding:14px;background:var(--panel);border:1px solid var(--line)}
+.inc3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.inc3 div{border-radius:14px;padding:10px;background:#0f1227;border:1px solid var(--line)}
+.inc3 span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.inc3 b{display:block;font-size:15.5px;font-weight:800;margin-top:4px;color:var(--green2)}
+.inc3 small{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#10b981,#6ee7b7);transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.lvh{display:flex;align-items:center;gap:10px}
+.lvh .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:rgba(245,196,81,.14)}
+.lvh b{display:block;font-size:16px;font-weight:800}.lvh small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.lvh .r{margin-inline-start:auto;text-align:end;font-weight:800}
+.lvlist{margin-top:12px;display:grid;gap:6px}
+.lvi{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:#0f1227;border:1px solid var(--line);font-size:12.5px}
+.lvi .ck{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.07);color:var(--dim)}
+.lvi.ok .ck{background:#10b981;color:#fff}
+.lvi b{flex:1;font-weight:800}.lvi span{color:var(--muted)}.lvi em{font-style:normal;color:var(--green2);font-weight:800}
+/* chart */
+.seg{display:flex;gap:4px;background:#0f1227;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:var(--muted);font:800 11px inherit;font-family:inherit;padding:5px 9px;border-radius:8px;cursor:pointer}
+.seg button.on{background:var(--panel2);color:var(--text)}
+.chart{height:150px;display:flex;align-items:flex-end;gap:4px;margin-top:12px;padding-top:18px;position:relative}
+.chart .c{flex:1;position:relative;height:100%;display:flex;align-items:flex-end}
+.chart .c i{display:block;width:100%;min-height:3px;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#86efac,#10b981);opacity:.85;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+.chart .c.t i{background:linear-gradient(180deg,#ffe08a,#f5c451);opacity:1}
+.chart .c em{position:absolute;bottom:calc(100% + 2px);left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;color:var(--muted);white-space:nowrap;display:none}
+.chart .c:hover em,.chart .c.t em{display:block}
+.axis{display:flex;justify-content:space-between;margin-top:6px;color:var(--dim);font-size:10px}
+/* referrals */
+.tools{display:flex;gap:8px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;padding:11px 12px 11px 36px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);color:var(--text);font:600 13.5px inherit;font-family:inherit;outline:none}
+.search input:focus{border-color:rgba(139,123,255,.6)}
+.search::before{content:'🔍';position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px;opacity:.7}
+[dir=rtl] .search::before{left:auto;right:12px}[dir=rtl] .search input{padding:11px 36px 11px 12px}
+.fil{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}.fil::-webkit-scrollbar{display:none}
+.fil button{flex-shrink:0;border:1px solid var(--line2);background:var(--panel);color:var(--muted);padding:7px 12px;border-radius:99px;font:800 12px inherit;font-family:inherit;cursor:pointer}
+.fil button.on{background:linear-gradient(135deg,#8b7bff,#6b5bf0);color:#fff;border-color:transparent}
+.fil button em{font-style:normal;opacity:.75;margin-inline-start:4px}
+.list{display:grid;gap:8px;margin-top:10px}
+.ref{display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;background:var(--panel);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,transform .1s}
+.ref:active{transform:scale(.99)}
+.ref .who{flex:1;min-width:0}
+.ref .who b{display:block;font-size:14px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ref .who small{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden}
+.ref .amt{text-align:end;flex-shrink:0}
+.ref .amt b{display:block;font-size:14.5px;font-weight:800;color:var(--green2)}
+.ref .amt small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.st{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);flex-shrink:0}
+.st.act{background:var(--blue)}.st.now{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2);animation:pulseg 1.6s infinite}
+@keyframes pulseg{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}70%{box-shadow:0 0 0 7px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.avw{position:relative;flex-shrink:0}
+.avw .st{position:absolute;right:0;bottom:0;width:12px;height:12px;border:2px solid var(--panel)}
+.more{display:block;width:100%;margin-top:10px}
+/* live */
+.lhead{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.feed{display:grid;gap:8px;margin-top:12px}
+.ev{display:flex;align-items:center;gap:12px;padding:11px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.ev.new{animation:slide .5s cubic-bezier(.2,.8,.2,1);border-color:rgba(52,211,153,.45);background:linear-gradient(90deg,rgba(52,211,153,.10),var(--panel) 60%)}
+@keyframes slide{from{opacity:0;transform:translateY(-14px) scale(.98)}to{opacity:1;transform:none}}
+.ev .tx{flex:1;min-width:0;font-size:13px;line-height:1.45}
+.ev .tx b{font-weight:800}
+.ev .tx small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.ev .pl{flex-shrink:0;font-weight:800;font-size:14px;color:var(--green2)}
+.ev .badge{position:absolute}
+.evic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.empty{text-align:center;padding:34px 16px;color:var(--muted);border-radius:var(--r);background:var(--panel);border:1px dashed var(--line2);line-height:1.6}
+.empty i{display:block;font-style:normal;font-size:34px;margin-bottom:8px}
+.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:2px}
+/* top */
+.podium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:8px;align-items:end}
+.pd{border-radius:18px;padding:14px 8px 12px;text-align:center;background:var(--panel);border:1px solid var(--line);min-width:0}
+.pd.p1{padding-top:18px;background:linear-gradient(180deg,rgba(245,196,81,.20),var(--panel));border-color:rgba(245,196,81,.4)}
+.pd.p2{background:linear-gradient(180deg,rgba(203,213,225,.13),var(--panel))}
+.pd.p3{background:linear-gradient(180deg,rgba(217,119,6,.15),var(--panel))}
+.pd .md{font-size:24px}
+.pd .av{margin:6px auto 0}
+.pd b{display:block;font-size:13px;font-weight:800;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pd small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pd em{display:block;font-style:normal;font-weight:800;color:var(--green2);font-size:12.5px;margin-top:3px}
+.tr{display:flex;align-items:center;gap:12px;padding:10px 11px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.tr .rk{width:26px;text-align:center;font-weight:800;color:var(--muted)}
+.tr.me{border-color:rgba(139,123,255,.55);background:linear-gradient(90deg,rgba(139,123,255,.16),var(--panel) 70%)}
+.myrank{display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:linear-gradient(135deg,rgba(139,123,255,.2),rgba(20,24,48,.95));border:1px solid rgba(139,123,255,.4);margin-bottom:12px}
+.myrank b{font-size:26px;font-weight:800}
+.myrank span{color:var(--muted);font-size:12.5px}
+/* sheet */
+.mask{position:fixed;inset:0;z-index:50;background:rgba(3,5,12,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+.mask.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-width:640px;margin:0 auto;max-height:86vh;overflow:auto;border-radius:26px 26px 0 0;background:#131731;border:1px solid var(--line2);border-bottom:0;padding:10px 16px calc(20px + var(--safe));transform:translateY(calc(100% + 40px));visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.sheet.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.18);margin:0 auto 14px}
+.sh-h{display:flex;align-items:center;gap:14px}
+.sh-h h2{font-size:19px;font-weight:800}.sh-h small{display:block;color:var(--muted);margin-top:2px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.kv div{border-radius:14px;padding:11px;background:#0f1227;border:1px solid var(--line)}
+.kv span{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.kv b{display:block;font-size:16px;font-weight:800;margin-top:4px}
+.toast{position:fixed;left:50%;top:14px;z-index:60;transform:translate(-50%,-150%);padding:10px 16px;border-radius:99px;background:rgba(20,24,48,.96);border:1px solid var(--line2);font-weight:800;font-size:13px;box-shadow:0 14px 34px -10px #000;transition:transform .3s cubic-bezier(.2,.8,.2,1);white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{transform:translate(-50%,0)}
+.skel{border-radius:14px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.09),rgba(255,255,255,.04));background-size:200% 100%;animation:sk 1.3s infinite}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.foot{text-align:center;color:var(--dim);font-size:11px;margin-top:22px;letter-spacing:.06em}
+.err{padding:60px 20px;text-align:center;color:var(--muted);line-height:1.7}
+.err i{font-style:normal;font-size:44px;display:block;margin-bottom:10px}
+@media (max-width:360px){.grid{grid-template-columns:repeat(2,1fr)}.big b{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <div class="hero">
+    <div class="brand"><i>G</i>GetPaid <b>OTP 2.0</b><span class="live off" id="live">LIVE</span></div>
+    <div class="me">
+      <div class="ring"><div class="av" id="meAv" style="width:64px;height:64px;font-size:24px">G</div></div>
+      <div style="min-width:0;flex:1"><h1 id="meName"><span class="skel" style="display:inline-block;width:140px;height:20px"></span></h1><small id="meSub">&nbsp;</small>
+        <div class="chips" id="meChips"></div></div>
+    </div>
+    <div class="big">
+      <div><span data-t="totalEarned"></span><b class="num" id="bigTotal">0.00</b></div>
+      <div class="today"><span data-t="today"></span><b class="num" id="bigToday">0.00</b></div>
+    </div>
+  </div>
+
+  <div class="link">
+    <div class="t">🔗 <span data-t="yourLink"></span></div>
+    <code id="link">…</code>
+    <div class="btns"><button class="btn ghost" id="bCopy">📋 <span data-t="copy"></span></button><button class="btn gold" id="bShare">📤 <span data-t="share"></span></button></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-p="ov">📊 <span data-t="tOverview"></span></button>
+    <button class="tab" data-p="rf">👥 <span data-t="tRefs"></span></button>
+    <button class="tab" data-p="lv"><i class="dot"></i> <span data-t="tLive"></span></button>
+    <button class="tab" data-p="tp">🏆 <span data-t="tTop"></span></button>
+  </div>
+
+  <!-- 📊 Overview -->
+  <div class="page on" id="p-ov">
+    <div class="sec"><div class="grid" id="tiles"></div></div>
+    <div class="sec"><h3>💰 <span data-t="income"></span></h3><div class="inc3" id="inc3"></div></div>
+    <div class="sec" id="lvSec"><h3>🏅 <span data-t="level"></span></h3><div class="card" id="lvCard"></div></div>
+    <div class="sec"><h3>📈 <span data-t="last14"></span><span class="sp"></span>
+      <div class="seg" id="seg"><button class="on" data-m="a" data-t="mIncome"></button><button data-m="o">OTP</button><button data-m="j" data-t="mJoins"></button></div></h3>
+      <div class="card"><div class="chart" id="chart"></div><div class="axis" id="axis"></div></div></div>
+  </div>
+
+  <!-- 👥 Referrals -->
+  <div class="page" id="p-rf">
+    <div class="sec">
+      <div class="tools"><div class="search"><input id="q" type="search" autocomplete="off"></div></div>
+      <div class="fil" id="fil"></div>
+      <div class="list" id="refList"></div>
+      <button class="btn ghost more" id="more" style="display:none"></button>
+    </div>
+  </div>
+
+  <!-- ⚡ Live -->
+  <div class="page" id="p-lv">
+    <div class="sec"><div class="lhead" id="lhead"></div></div>
+    <div class="sec"><h3><span class="live" style="margin:0">LIVE</span> <span data-t="liveFeed"></span></h3><div class="feed" id="feed"></div></div>
+  </div>
+
+  <!-- 🏆 Top -->
+  <div class="page" id="p-tp">
+    <div class="sec" id="topBox"></div>
+  </div>
+
+  <div class="foot">GetPaid OTP 2.0 · <span data-t="footer"></span></div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const tg = window.Telegram && Telegram.WebApp;
+try { tg.ready(); tg.expand(); tg.setHeaderColor && tg.setHeaderColor('#0b0d18'); tg.setBackgroundColor && tg.setBackgroundColor('#0b0d18'); } catch (e) {}
+const Q = new URLSearchParams(location.search);
+const KEY = (Q.get('k') || '').replace(/[^a-f0-9]/g, '');
+const LANG = ['bn', 'en', 'hi', 'ar'].includes(Q.get('l')) ? Q.get('l') : 'bn';
+const DB = FIREBASE_DB.replace(/\/+$/, '');
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+/* ───── 🌐 ৪ ভাষা ───── */
+const T = {
+ bn: { totalEarned: 'মোট রেফারেল আয়', today: 'আজ', yourLink: 'আপনার রেফারেল লিংক', copy: 'কপি', share: 'শেয়ার করুন', tOverview: 'ওভারভিউ', tRefs: 'রেফারেল', tLive: 'লাইভ', tTop: 'টপ',
+   income: 'আয়ের হিসাব', level: 'লেভেল', last14: 'গত ১৪ দিন', mIncome: 'আয়', mJoins: 'জয়েন', joined: 'জয়েন করেছে', active: 'অ্যাক্টিভ', now: 'এখন কাজ করছে', otp: 'মোট OTP', rate: 'প্রতি OTP', bonus: 'লেভেল বোনাস',
+   d7: 'গত ৭ দিন', d30: 'গত ৩০ দিন', tk: 'টাকা', people: 'জন', search: 'নাম বা @username খুঁজুন', fAll: 'সবাই', fNow: '🟢 এখন কাজ করছে', fAct: 'অ্যাক্টিভ', fIdle: 'OTP দেয়নি', sTop: 'বেশি আয়', sNew: 'নতুন', sOtp: 'বেশি OTP',
+   noRefs: 'এখনো কেউ জয়েন করেনি', noRefsS: 'উপরের লিংক শেয়ার করে প্রথম রেফারেল আনুন!', noMatch: 'কাউকে পাওয়া যায়নি', showMore: 'আরো দেখুন', joinedOn: 'জয়েন', lastAct: 'শেষ কাজ', never: 'এখনো না', earnedForYou: 'আপনাকে দিয়েছে', share_: 'আপনার আয়ের অংশ',
+   status: 'অবস্থা', stNow: '🟢 এখন কাজ করছে', stAct: '🔵 অ্যাক্টিভ', stIdle: '⚪️ এখনো OTP দেয়নি', recent: 'সাম্প্রতিক কাজ', noRecent: 'সাম্প্রতিক কোনো কাজ নেই',
+   liveFeed: 'লাইভ অ্যাক্টিভিটি', lToday: 'আজকের OTP', lEarn: 'আজকের আয়', lNow: 'এখন কাজ করছে', noFeed: 'এখনো কোনো অ্যাক্টিভিটি নেই', noFeedS: 'আপনার রেফারেল জয়েন করলে বা OTP দিলে এখানে সাথে সাথে দেখাবে।',
+   evJoin: '<b>{n}</b> আপনার লিংক দিয়ে জয়েন করেছে 🎉', evOtp: '<b>{n}</b> {o}টি OTP দিয়েছে', evLevel: '🏅 লেভেল আপ! আপনি এখন <b>{n}</b>', evBonus: '+{b} টাকা বোনাস',
+   ago_s: '{n} সেকেন্ড আগে', ago_m: '{n} মিনিট আগে', ago_h: '{n} ঘণ্টা আগে', ago_d: '{n} দিন আগে', justNow: 'এইমাত্র',
+   yourRank: 'আপনার র‍্যাংক', of: '{n} জনের মধ্যে', notRanked: 'একজন রেফার করলেই লিস্টে চলে আসবেন!', refs: 'রেফারেল', topEmpty: 'এখনো কোনো টপ রেফারার নেই',
+   nextLv: 'পরের লেভেল', more: 'আরো {n} জন লাগবে', maxLv: '👑 আপনি সবচেয়ে উঁচু লেভেলে!', noLv: 'লেভেল এখনো নেই', starter: 'স্টার্টার', perOtp: 'প্রতি OTP', lvBy: { active: 'শুধু যারা OTP দিয়েছে তারা গণ্য', all: 'যত জন জয়েন করেছে সবাই গণ্য' },
+   copied: '✅ লিংক কপি হয়েছে', newEv: '⚡ নতুন অ্যাক্টিভিটি!', footer: 'রেফার করুন · আয় করুন · বড় হন', noKey: 'বট থেকে খুলুন', noKeyS: 'বটে 🎁 রেফার করে আয় → 📊 রেফার ড্যাশবোর্ড চাপুন।', syncing: 'ড্যাশবোর্ড তৈরি হচ্ছে…', syncingS: 'কয়েক সেকেন্ড অপেক্ষা করুন। না এলে বটে একবার 🎁 রেফার করে আয় খুলে আবার আসুন।', rank: 'র‍্যাংক' },
+ en: { totalEarned: 'Total referral income', today: 'Today', yourLink: 'Your referral link', copy: 'Copy', share: 'Share', tOverview: 'Overview', tRefs: 'Referrals', tLive: 'Live', tTop: 'Top',
+   income: 'Income', level: 'Level', last14: 'Last 14 days', mIncome: 'Income', mJoins: 'Joins', joined: 'Joined', active: 'Active', now: 'Working now', otp: 'Total OTP', rate: 'Per OTP', bonus: 'Level bonus',
+   d7: 'Last 7 days', d30: 'Last 30 days', tk: 'Tk', people: '', search: 'Search name or @username', fAll: 'All', fNow: '🟢 Working now', fAct: 'Active', fIdle: 'No OTP yet', sTop: 'Top income', sNew: 'Newest', sOtp: 'Most OTP',
+   noRefs: 'Nobody has joined yet', noRefsS: 'Share your link above to get your first referral!', noMatch: 'No one found', showMore: 'Show more', joinedOn: 'Joined', lastAct: 'Last active', never: 'Not yet', earnedForYou: 'Earned for you', share_: 'Share of your income',
+   status: 'Status', stNow: '🟢 Working now', stAct: '🔵 Active', stIdle: '⚪️ No OTP yet', recent: 'Recent activity', noRecent: 'No recent activity',
+   liveFeed: 'Live activity', lToday: "Today's OTP", lEarn: "Today's income", lNow: 'Working now', noFeed: 'No activity yet', noFeedS: 'When your referrals join or send OTPs, it shows up here instantly.',
+   evJoin: '<b>{n}</b> joined with your link 🎉', evOtp: '<b>{n}</b> sent {o} OTP', evLevel: '🏅 Level up! You are now <b>{n}</b>', evBonus: '+{b} Tk bonus',
+   ago_s: '{n}s ago', ago_m: '{n}m ago', ago_h: '{n}h ago', ago_d: '{n}d ago', justNow: 'just now',
+   yourRank: 'Your rank', of: 'of {n}', notRanked: 'One referral gets you on the board!', refs: 'referrals', topEmpty: 'No top referrers yet',
+   nextLv: 'Next level', more: '{n} more needed', maxLv: '👑 You are at the highest level!', noLv: 'No levels yet', starter: 'Starter', perOtp: 'per OTP', lvBy: { active: 'Only referrals who sent OTP count', all: 'Everyone who joined counts' },
+   copied: '✅ Link copied', newEv: '⚡ New activity!', footer: 'Share · Earn · Grow', noKey: 'Open it from the bot', noKeyS: 'In the bot tap 🎁 Refer & Earn → 📊 Referral Dashboard.', syncing: 'Preparing your dashboard…', syncingS: 'Give it a few seconds. If nothing shows, open 🎁 Refer & Earn in the bot once and come back.', rank: 'Rank' },
+ hi: { totalEarned: 'कुल रेफरल कमाई', today: 'आज', yourLink: 'आपका रेफरल लिंक', copy: 'कॉपी', share: 'शेयर करें', tOverview: 'ओवरव्यू', tRefs: 'रेफरल', tLive: 'लाइव', tTop: 'टॉप',
+   income: 'कमाई', level: 'लेवल', last14: 'पिछले 14 दिन', mIncome: 'कमाई', mJoins: 'जॉइन', joined: 'जॉइन किए', active: 'एक्टिव', now: 'अभी काम कर रहे', otp: 'कुल OTP', rate: 'हर OTP', bonus: 'लेवल बोनस',
+   d7: 'पिछले 7 दिन', d30: 'पिछले 30 दिन', tk: 'टका', people: '', search: 'नाम या @username खोजें', fAll: 'सभी', fNow: '🟢 अभी काम कर रहे', fAct: 'एक्टिव', fIdle: 'OTP नहीं दिया', sTop: 'ज़्यादा कमाई', sNew: 'नए', sOtp: 'ज़्यादा OTP',
+   noRefs: 'अभी तक कोई नहीं जुड़ा', noRefsS: 'ऊपर का लिंक शेयर करके पहला रेफरल लाएं!', noMatch: 'कोई नहीं मिला', showMore: 'और देखें', joinedOn: 'जॉइन', lastAct: 'आखिरी काम', never: 'अभी नहीं', earnedForYou: 'आपको दिया', share_: 'आपकी कमाई का हिस्सा',
+   status: 'स्थिति', stNow: '🟢 अभी काम कर रहे', stAct: '🔵 एक्टिव', stIdle: '⚪️ अभी OTP नहीं दिया', recent: 'हाल का काम', noRecent: 'हाल में कोई काम नहीं',
+   liveFeed: 'लाइव एक्टिविटी', lToday: 'आज के OTP', lEarn: 'आज की कमाई', lNow: 'अभी काम कर रहे', noFeed: 'अभी कोई एक्टिविटी नहीं', noFeedS: 'आपके रेफरल जॉइन करें या OTP दें तो यहां तुरंत दिखेगा।',
+   evJoin: '<b>{n}</b> ने आपके लिंक से जॉइन किया 🎉', evOtp: '<b>{n}</b> ने {o} OTP भेजे', evLevel: '🏅 लेवल अप! अब आप <b>{n}</b> हैं', evBonus: '+{b} टका बोनस',
+   ago_s: '{n} सेकंड पहले', ago_m: '{n} मिनट पहले', ago_h: '{n} घंटे पहले', ago_d: '{n} दिन पहले', justNow: 'अभी',
+   yourRank: 'आपकी रैंक', of: '{n} में से', notRanked: 'एक रेफरल से आप लिस्ट में आ जाएंगे!', refs: 'रेफरल', topEmpty: 'अभी कोई टॉप रेफरर नहीं',
+   nextLv: 'अगला लेवल', more: '{n} और चाहिए', maxLv: '👑 आप सबसे ऊंचे लेवल पर हैं!', noLv: 'अभी लेवल नहीं', starter: 'स्टार्टर', perOtp: 'हर OTP', lvBy: { active: 'सिर्फ OTP देने वाले गिने जाते हैं', all: 'सभी जुड़े लोग गिने जाते हैं' },
+   copied: '✅ लिंक कॉपी हुआ', newEv: '⚡ नई एक्टिविटी!', footer: 'शेयर करें · कमाएं · बढ़ें', noKey: 'बॉट से खोलें', noKeyS: 'बॉट में 🎁 रेफर करें → 📊 रेफरल डैशबोर्ड दबाएं।', syncing: 'डैशबोर्ड तैयार हो रहा है…', syncingS: 'कुछ सेकंड रुकें। न आए तो बॉट में एक बार 🎁 रेफर पेज खोलें।', rank: 'रैंक' },
+ ar: { totalEarned: 'إجمالي دخل الإحالات', today: 'اليوم', yourLink: 'رابط الإحالة الخاص بك', copy: 'نسخ', share: 'مشاركة', tOverview: 'نظرة عامة', tRefs: 'الإحالات', tLive: 'مباشر', tTop: 'الأفضل',
+   income: 'الدخل', level: 'المستوى', last14: 'آخر 14 يومًا', mIncome: 'الدخل', mJoins: 'انضمام', joined: 'انضموا', active: 'نشطون', now: 'يعملون الآن', otp: 'إجمالي OTP', rate: 'لكل OTP', bonus: 'مكافأة المستوى',
+   d7: 'آخر 7 أيام', d30: 'آخر 30 يومًا', tk: 'تاكا', people: '', search: 'ابحث بالاسم أو @username', fAll: 'الكل', fNow: '🟢 يعملون الآن', fAct: 'نشطون', fIdle: 'بلا OTP', sTop: 'الأعلى دخلًا', sNew: 'الأحدث', sOtp: 'الأكثر OTP',
+   noRefs: 'لم ينضم أحد بعد', noRefsS: 'شارك رابطك أعلاه لتحصل على أول إحالة!', noMatch: 'لا يوجد أحد', showMore: 'عرض المزيد', joinedOn: 'انضم', lastAct: 'آخر نشاط', never: 'ليس بعد', earnedForYou: 'ربحك منه', share_: 'نسبته من دخلك',
+   status: 'الحالة', stNow: '🟢 يعمل الآن', stAct: '🔵 نشط', stIdle: '⚪️ لم يرسل OTP بعد', recent: 'النشاط الأخير', noRecent: 'لا يوجد نشاط حديث',
+   liveFeed: 'النشاط المباشر', lToday: 'OTP اليوم', lEarn: 'دخل اليوم', lNow: 'يعملون الآن', noFeed: 'لا يوجد نشاط بعد', noFeedS: 'عندما ينضم المُحالون أو يرسلون OTP يظهر هنا فورًا.',
+   evJoin: '<b>{n}</b> انضم عبر رابطك 🎉', evOtp: '<b>{n}</b> أرسل {o} OTP', evLevel: '🏅 ترقية! أنت الآن <b>{n}</b>', evBonus: '+{b} تاكا مكافأة',
+   ago_s: 'قبل {n} ث', ago_m: 'قبل {n} د', ago_h: 'قبل {n} س', ago_d: 'قبل {n} يوم', justNow: 'الآن',
+   yourRank: 'ترتيبك', of: 'من {n}', notRanked: 'إحالة واحدة تضعك في القائمة!', refs: 'إحالات', topEmpty: 'لا يوجد أفضل مُحيلين بعد',
+   nextLv: 'المستوى التالي', more: 'تحتاج {n} إضافية', maxLv: '👑 أنت في أعلى مستوى!', noLv: 'لا توجد مستويات بعد', starter: 'مبتدئ', perOtp: 'لكل OTP', lvBy: { active: 'تُحتسب فقط الإحالات التي أرسلت OTP', all: 'يُحتسب كل من انضم' },
+   copied: '✅ تم نسخ الرابط', newEv: '⚡ نشاط جديد!', footer: 'شارك · اربح · تقدّم', noKey: 'افتحها من البوت', noKeyS: 'في البوت اضغط 🎁 ادعُ واربح ← 📊 لوحة الإحالات.', syncing: 'جارٍ تجهيز لوحتك…', syncingS: 'انتظر بضع ثوانٍ. إن لم تظهر افتح 🎁 ادعُ واربح في البوت مرة ثم عد.', rank: 'الترتيب' },
+};
+const L = T[LANG];
+const t = (k, v = {}) => String(L[k] ?? T.en[k] ?? k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? '');
+document.documentElement.lang = LANG; document.body.lang = LANG;
+if (LANG === 'ar') document.documentElement.dir = 'rtl';
+document.querySelectorAll('[data-t]').forEach(el => el.textContent = t(el.dataset.t));
+$('q').placeholder = t('search');
+
+/* ───── 🔢 সংখ্যা ───── */
+function fmt(a) {
+  a = Math.round((+a || 0) * 1e6) / 1e6;
+  if (a === 0) return '0.00';
+  let s = a.toFixed(Math.abs(a) >= 1 ? 4 : 6).replace(/0+$/, '');
+  const dec = (s.split('.')[1] || '').length;
+  return dec < 2 ? a.toFixed(2) : s;
+}
+const int = n => Number(n || 0).toLocaleString('en-US');
+const tk = a => fmt(a) + ' ' + t('tk');
+function ago(ms) {
+  if (!ms) return t('never');
+  const s = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+  if (s < 5) return t('justNow');
+  if (s < 60) return t('ago_s', { n: s });
+  if (s < 3600) return t('ago_m', { n: Math.floor(s / 60) });
+  if (s < 86400) return t('ago_h', { n: Math.floor(s / 3600) });
+  return t('ago_d', { n: Math.floor(s / 86400) });
+}
+const dateOf = sec => sec ? new Date(sec * 1000).toLocaleDateString(LANG === 'bn' ? 'bn-BD' : (LANG === 'hi' ? 'hi-IN' : (LANG === 'ar' ? 'ar' : 'en-GB')), { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
+const haptic = (k = 'light') => { try { tg.HapticFeedback.impactOccurred(k); } catch (e) {} };
+let toastT; function toast(m) { const el = $('toast'); el.textContent = m; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), 2200); }
+
+/* ───── 👤 প্রোফাইল ছবি (Firebase av/<aid>) ───── */
+const AV = {}, AVQ = {};
+const COLORS = ['#7c6cff', '#16a34a', '#0284c7', '#d97706', '#db2777', '#0d9488', '#ea580c', '#7c3aed'];
+const colorFor = s => COLORS[[...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % COLORS.length];
+function avHtml(aid, name, size = 44, seed = '') {
+  const ini = esc(([...String(name || '?').replace(/^@/, '').trim()][0] || '?').toUpperCase());
+  const src = aid && AV[aid];
+  if (aid && AV[aid] === undefined) loadAv(aid);
+  return `<div class="av" data-av="${esc(aid || '')}" style="width:${size}px;height:${size}px;font-size:${Math.round(size * .4)}px;background:${colorFor(seed || name)}">${src ? `<img src="${src}" alt="">` : ini}</div>`;
+}
+function loadAv(aid) {
+  if (AVQ[aid]) return; AVQ[aid] = 1;
+  try { const c = localStorage.getItem('av_' + aid); if (c) { AV[aid] = c; return paintAv(aid); } } catch (e) {}
+  fetch(`${DB}/av/${aid}.json`).then(r => r.json()).then(v => {
+    if (typeof v === 'string' && v.startsWith('data:image')) { AV[aid] = v; try { localStorage.setItem('av_' + aid, v); } catch (e) {} paintAv(aid); } else AV[aid] = '';
+  }).catch(() => { AV[aid] = ''; });
+}
+function paintAv(aid) { document.querySelectorAll(`[data-av="${aid}"]`).forEach(el => { if (!el.querySelector('img')) el.innerHTML = `<img src="${AV[aid]}" alt="">`; }); }
+
+/* ───── 🔥 Firebase লাইভ (REST streaming — কোনো সার্ভার লাগে না) ───── */
+function setPath(root, path, val, merge) {
+  const parts = path.split('/').filter(Boolean);
+  if (!parts.length) { if (merge && root && typeof root === 'object' && val) { Object.assign(root, val); return root; } return val; }
+  root = (root && typeof root === 'object') ? root : {};
+  let o = root;
+  for (let i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
+  const last = parts[parts.length - 1];
+  if (merge && val && typeof val === 'object') { o[last] = Object.assign((o[last] && typeof o[last] === 'object') ? o[last] : {}, val); }
+  else if (val === null) delete o[last]; else o[last] = val;
+  return root;
+}
+function stream(url, onData) {
+  let es, retry = 1000;
+  const open = () => {
+    try { es = new EventSource(url); } catch (e) { return poll(); }
+    es.addEventListener('put', e => { retry = 1000; const m = JSON.parse(e.data); onData(m.path, m.data, false); setLive(true); });
+    es.addEventListener('patch', e => { const m = JSON.parse(e.data); onData(m.path, m.data, true); setLive(true); });
+    es.addEventListener('keep-alive', () => setLive(true));
+    es.onerror = () => { setLive(false); if (es.readyState === 2) { setTimeout(open, retry); retry = Math.min(retry * 2, 15000); } };
+  };
+  const poll = () => { const go = () => fetch(url).then(r => r.json()).then(v => { onData('/', v, false); setLive(true); }).catch(() => setLive(false)); go(); setInterval(go, 5000); };
+  if (!window.EventSource) poll(); else open();
+}
+let liveOk = 0; function setLive(on) { liveOk = on ? Date.now() : 0; $('live').classList.toggle('off', !on); }
+
+/* ───── অবস্থা ───── */
+let D = null, FEED = {}, TOP = null, firstFeed = true;
+const UI = { chart: 'a', filter: 'all', sort: 'top', q: '', show: 40 };
+
+if (!KEY || DB.includes('YOUR-PROJECT')) {
+  $('app').innerHTML = `<div class="err"><i>🔒</i><b>${esc(t('noKey'))}</b><br>${esc(t('noKeyS'))}</div>`;
+} else {
+  stream(`${DB}/rd/${KEY}.json`, (p, v, m) => { D = setPath(D, p, v, m); renderAll(); });
+  stream(`${DB}/rf/${KEY}.json?orderBy=%22$key%22&limitToLast=60`, (p, v, m) => {
+    const before = new Set(Object.keys(FEED));
+    FEED = setPath(FEED, p, v, m) || {};
+    const fresh = firstFeed ? [] : Object.keys(FEED).filter(k => !before.has(k));
+    firstFeed = false;
+    renderFeed(fresh);
+    if (fresh.length) { haptic('medium'); toast(t('newEv')); }
+  });
+  setTimeout(() => { if (!D) $('meName').innerHTML = `<span style="font-size:15px">⏳ ${esc(t('syncing'))}</span>`, $('meSub').textContent = t('syncingS'); }, 6000);
+}
+
+/* ───── 🖌 আঁকা ───── */
+function renderAll() {
+  if (!D) return;
+  const u = D.u || {}, s = D.s || {};
+  $('meAv').outerHTML = avHtml(u.av, u.n, 64, KEY).replace('class="av"', 'class="av" id="meAv"');
+  $('meName').textContent = u.n || 'GetPaid Member';
+  $('meSub').textContent = [u.un ? '@' + u.un : '', u.id ? 'ID ' + u.id : ''].filter(Boolean).join(' · ');
+  const lv = D.lv;
+  $('meChips').innerHTML = `<span class="chip g">🏅 ${esc(lv && lv.cur ? lv.cur : t('starter'))}</span>` + (D.rank ? `<span class="chip v">🏆 ${esc(t('rank'))} #${int(D.rank)}</span>` : '') + `<span class="chip">👥 ${int(s.j)}</span>`;
+  $('bigTotal').textContent = tk(s.e); $('bigToday').textContent = '+' + tk(s.ta);
+  $('link').textContent = D.link || '';
+  const tile = (ic, label, val, color) => `<div class="tile"><i>${ic}</i><span>${esc(label)}</span><b class="num" style="color:${color}">${val}</b></div>`;
+  $('tiles').innerHTML = tile('👥', t('joined'), int(s.j), '#93c5fd') + tile('✅', t('active'), int(s.act), '#86efac') + tile('🟢', t('now'), int(nowCount()), '#4ade80')
+    + tile('📨', t('otp'), int(s.o), '#eef0f7') + tile('💎', t('rate'), tk(s.rate), '#ffe08a') + tile('🎁', t('bonus'), tk(s.bonus), '#c4bbff');
+  const box = (label, a, sub) => `<div><span>${esc(label)}</span><b class="num">${tk(a)}</b><small>${sub}</small></div>`;
+  $('inc3').innerHTML = box(t('today'), s.ta, `👥 ${int(s.tj)} · 📨 ${int(s.to)}`) + box(t('d7'), s.wa, `👥 ${int(s.wj)}`) + box(t('d30'), s.ma, `👥 ${int(s.mj)}`);
+  renderLevel(); renderChart(); renderRefs(); renderLiveHead(); if (TOP) renderTop();
+}
+function nowCount() { const L_ = D && D.list ? Object.values(D.list) : []; const n = Date.now() / 1000; return L_.filter(x => x.l && n - x.l < 600).length; }
+
+function renderLevel() {
+  const lv = D.lv;
+  if (!lv) { $('lvSec').style.display = 'none'; return; }
+  $('lvSec').style.display = '';
+  let h = `<div class="lvh"><div class="ic">${lv.nx ? '🏅' : '👑'}</div><div><b>${esc(lv.cur || t('starter'))}</b><small>${lv.nx ? esc(t('nextLv')) + ': <b>' + esc(lv.nx) + '</b>' : esc(t('maxLv'))}</small></div>
+    <div class="r num">${lv.nx ? int(lv.c) + ' / ' + int(lv.nm) : '✓'}</div></div>`;
+  h += `<div class="bar"><i style="width:${Math.round((lv.pct || 0) * 100)}%"></i></div>`;
+  if (lv.nx) h += `<div style="display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)"><span>${esc(t('more', { n: int(Math.max(0, lv.nm - lv.c)) }))}</span><span>🎁 +${tk(lv.nb)} · ${tk(lv.nr)} ${esc(t('perOtp'))}</span></div>`;
+  h += `<div class="lvlist">` + (lv.all || []).map(x => `<div class="lvi ${x.ok ? 'ok' : ''}"><div class="ck">${x.ok ? '✓' : ''}</div><b>${esc(x.n)}</b><span>${int(x.m)}+</span><em>+${tk(x.b)}</em></div>`).join('') + `</div>`;
+  h += `<div style="font-size:11.5px;color:var(--dim);margin-top:10px">ℹ️ ${esc((L.lvBy || T.en.lvBy)[lv.by] || '')}</div>`;
+  $('lvCard').innerHTML = h;
+}
+function renderChart() {
+  const days = Object.entries(D.days || {}).sort((a, b) => a[0] < b[0] ? -1 : 1).slice(-14);
+  const m = UI.chart, vals = days.map(([, v]) => +(v[m] || 0)), max = Math.max(...vals, m === 'a' ? 0.000001 : 1);
+  $('chart').innerHTML = days.map(([d, v], i) => `<div class="c ${i === days.length - 1 ? 't' : ''}"><i style="height:${Math.max(2, (vals[i] / max) * 100)}%"></i><em>${m === 'a' ? fmt(vals[i]) : int(vals[i])}</em></div>`).join('');
+  const lab = d => d ? d.slice(8) + '/' + d.slice(5, 7) : '';
+  $('axis').innerHTML = `<span>${lab(days[0] && days[0][0])}</span><span>${lab(days[7] && days[7][0])}</span><span>${lab(days[days.length - 1] && days[days.length - 1][0])}</span>`;
+}
+$('seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; UI.chart = b.dataset.m; $('seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderChart(); haptic(); });
+
+/* 👥 রেফারেল লিস্ট */
+function refArr() { return Object.entries((D && D.list) || {}).map(([id, x]) => Object.assign({ id }, x)); }
+function stOf(x) { const n = Date.now() / 1000; return x.l && n - x.l < 600 ? 'now' : (x.o > 0 ? 'act' : 'idle'); }
+function renderRefs() {
+  const all = refArr(), q = UI.q.toLowerCase().replace(/^@/, '');
+  const cnt = { all: all.length, now: 0, act: 0, idle: 0 }; all.forEach(x => { const s = stOf(x); cnt[s]++; if (s === 'now') cnt.act++; });
+  const F = [['all', t('fAll')], ['now', t('fNow')], ['act', t('fAct')], ['idle', t('fIdle')]], S = [['top', '💰 ' + t('sTop')], ['new', '🆕 ' + t('sNew')], ['otp', '📨 ' + t('sOtp')]];
+  $('fil').innerHTML = F.map(([k, l]) => `<button data-f="${k}" class="${UI.filter === k ? 'on' : ''}">${esc(l)}<em>${int(cnt[k])}</em></button>`).join('')
+    + '<span style="width:1px;background:var(--line2);flex-shrink:0;margin:4px 2px"></span>' + S.map(([k, l]) => `<button data-s="${k}" class="${UI.sort === k ? 'on' : ''}">${esc(l)}</button>`).join('');
+  let L_ = all.filter(x => {
+    const s = stOf(x);
+    if (UI.filter === 'now' && s !== 'now') return false;
+    if (UI.filter === 'act' && x.o <= 0) return false;
+    if (UI.filter === 'idle' && x.o > 0) return false;
+    return !q || (String(x.n) + ' ' + String(x.u)).toLowerCase().includes(q);
+  });
+  L_.sort(UI.sort === 'new' ? (a, b) => b.t - a.t : UI.sort === 'otp' ? (a, b) => b.o - a.o || b.a - a.a : (a, b) => b.a - a.a || b.t - a.t);
+  if (!all.length) { $('refList').innerHTML = `<div class="empty"><i>🤝</i><b>${esc(t('noRefs'))}</b>${esc(t('noRefsS'))}</div>`; $('more').style.display = 'none'; return; }
+  if (!L_.length) { $('refList').innerHTML = `<div class="empty"><i>🔍</i><b>${esc(t('noMatch'))}</b></div>`; $('more').style.display = 'none'; return; }
+  const total = +(D.s && D.s.e) || 0;
+  $('refList').innerHTML = L_.slice(0, UI.show).map((x, i) => {
+    const s = stOf(x);
+    return `<div class="ref" data-id="${esc(x.id)}"><div class="avw">${avHtml(x.av, x.n || x.u, 46, x.id)}<i class="st ${s}"></i></div>
+      <div class="who"><b>${esc(x.n || (x.u ? '@' + x.u : 'User'))}</b><small>${x.u ? '@' + esc(x.u) + ' · ' : ''}${esc(s === 'now' ? t('stNow') : (x.l ? ago(x.l * 1000) : t('joinedOn') + ' ' + dateOf(x.t)))}</small></div>
+      <div class="amt"><b class="num">+${tk(x.a)}</b><small class="num">📨 ${int(x.o)}${total > 0 && x.a > 0 ? ' · ' + Math.round(x.a / total * 100) + '%' : ''}</small></div></div>`;
+  }).join('');
+  $('more').style.display = L_.length > UI.show ? '' : 'none';
+  $('more').textContent = t('showMore') + ` (${int(L_.length - UI.show)})`;
+}
+$('fil').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.f) UI.filter = b.dataset.f; if (b.dataset.s) UI.sort = b.dataset.s; UI.show = 40; renderRefs(); haptic(); });
+let qT; $('q').addEventListener('input', e => { clearTimeout(qT); qT = setTimeout(() => { UI.q = e.target.value.trim(); UI.show = 40; renderRefs(); }, 150); });
+$('more').addEventListener('click', () => { UI.show += 40; renderRefs(); });
+$('refList').addEventListener('click', e => { const r = e.target.closest('.ref'); if (r) openRef(r.dataset.id); });
+
+function openRef(id) {
+  const x = (D.list || {})[id]; if (!x) return;
+  const s = stOf(x), total = +(D.s && D.s.e) || 0;
+  const evs = Object.values(FEED).filter(v => v && v.r === id).sort((a, b) => b.t - a.t).slice(0, 12);
+  $('sheetIn').innerHTML = `<div class="sh-h">${avHtml(x.av, x.n || x.u, 68, id)}<div style="min-width:0"><h2>${esc(x.n || 'User')}</h2><small>${x.u ? '@' + esc(x.u) : ''}</small></div></div>
+    <div class="kv">
+      <div><span>${esc(t('status'))}</span><b style="font-size:14px">${esc(s === 'now' ? t('stNow') : s === 'act' ? t('stAct') : t('stIdle'))}</b></div>
+      <div><span>${esc(t('joinedOn'))}</span><b style="font-size:14px">${esc(dateOf(x.t))}</b></div>
+      <div><span>📨 OTP</span><b class="num">${int(x.o)}</b></div>
+      <div><span>${esc(t('earnedForYou'))}</span><b class="num" style="color:var(--green2)">+${tk(x.a)}</b></div>
+      <div><span>${esc(t('lastAct'))}</span><b style="font-size:14px">${esc(x.l ? ago(x.l * 1000) : t('never'))}</b></div>
+      <div><span>${esc(t('share_'))}</span><b class="num">${total > 0 ? (x.a / total * 100).toFixed(1) : '0.0'}%</b></div>
+    </div>
+    <div class="sec"><h3>⚡ ${esc(t('recent'))}</h3><div class="feed">${evs.length ? evs.map(v => evHtml(v, false)).join('') : `<div class="empty" style="padding:18px">${esc(t('noRecent'))}</div>`}</div></div>`;
+  $('mask').classList.add('on'); $('sheet').classList.add('on'); haptic();
+}
+function closeSheet() { $('mask').classList.remove('on'); $('sheet').classList.remove('on'); }
+$('mask').addEventListener('click', closeSheet);
+let sy0 = null; $('sheet').addEventListener('touchstart', e => { sy0 = $('sheet').scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive: true });
+$('sheet').addEventListener('touchmove', e => { if (sy0 !== null && e.touches[0].clientY - sy0 > 70) { closeSheet(); sy0 = null; } }, { passive: true });
+
+/* ⚡ লাইভ */
+function evHtml(v, isNew) {
+  const name = esc(v.n || (v.u ? '@' + v.u : 'User'));
+  let ic, tx, pl = '';
+  if (v.e === 'join') { ic = avHtml(v.av, v.n, 42, v.r); tx = t('evJoin', { n: name }); }
+  else if (v.e === 'level') { ic = '<div class="evic" style="background:rgba(245,196,81,.16)">🏅</div>'; tx = t('evLevel', { n: name }); pl = v.b ? `<span class="pl">${esc(t('evBonus', { b: fmt(v.b) }))}</span>` : ''; }
+  else { ic = avHtml(v.av, v.n, 42, v.r); tx = t('evOtp', { n: name, o: int(v.o) }); pl = `<span class="pl num">+${tk(v.a)}</span>`; }
+  return `<div class="ev ${isNew ? 'new' : ''}">${ic}<div class="tx">${tx}<small data-ago="${+v.t || 0}">${esc(ago(v.t))}</small></div>${pl}</div>`;
+}
+function renderFeed(fresh = []) {
+  const arr = Object.entries(FEED || {}).filter(([, v]) => v && typeof v === 'object').sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
+  const fs = new Set(fresh);
+  $('feed').innerHTML = arr.length ? arr.map(([k, v]) => evHtml(v, fs.has(k))).join('') : `<div class="empty"><i>📡</i><b>${esc(t('noFeed'))}</b>${esc(t('noFeedS'))}</div>`;
+  renderLiveHead();
+}
+function renderLiveHead() {
+  const s = (D && D.s) || {};
+  const box = (ic, l, v, c) => `<div class="tile"><i>${ic}</i><span>${esc(l)}</span><b class="num" style="color:${c}">${v}</b></div>`;
+  $('lhead').innerHTML = box('📨', t('lToday'), int(s.to), '#eef0f7') + box('💰', t('lEarn'), tk(s.ta), '#86efac') + box('🟢', t('lNow'), int(nowCount()), '#4ade80');
+}
+setInterval(() => { document.querySelectorAll('[data-ago]').forEach(el => { const v = +el.dataset.ago; if (v) el.textContent = ago(v); }); }, 1000);
+setInterval(() => { if (D && $('p-rf').classList.contains('on')) renderRefs(); if (D) renderLiveHead(); }, 30000);
+
+/* 🏆 টপ */
+function loadTop() { fetch(`${DB}/rtop.json`).then(r => r.json()).then(v => { TOP = v || { rows: [] }; renderTop(); }).catch(() => {}); }
+function renderTop() {
+  const rows = (TOP && TOP.rows) || [], me = KEY.slice(0, 6);
+  let h = D && D.rank ? `<div class="myrank"><div style="font-size:30px">🏆</div><div><span>${esc(t('yourRank'))}</span><br><b class="num">#${int(D.rank)}</b> <span>${esc(t('of', { n: int(D.rn) }))}</span></div></div>`
+    : `<div class="myrank"><div style="font-size:30px">🚀</div><div><b style="font-size:15px">${esc(t('notRanked'))}</b></div></div>`;
+  if (!rows.length) { $('topBox').innerHTML = h + `<div class="empty"><i>🏆</i><b>${esc(t('topEmpty'))}</b></div>`; return; }
+  const p = (r, i) => r ? `<div class="pd p${i + 1}"><div class="md">${['🥇', '🥈', '🥉'][i]}</div>${avHtml(r.av, r.n, i === 0 ? 62 : 52, r.k)}<b>${esc(r.n)}</b><small>👥 ${int(r.c)}</small><em class="num">${tk(r.a)}</em></div>` : '<div></div>';
+  h += `<div class="podium">${p(rows[1], 1)}${p(rows[0], 0)}${p(rows[2], 2)}</div><div class="list" style="margin-top:10px">`;
+  h += rows.slice(3).map((r, i) => `<div class="tr ${r.k === me ? 'me' : ''}"><div class="rk num">${i + 4}</div>${avHtml(r.av, r.n, 40, r.k)}<div class="who" style="flex:1;min-width:0"><b style="display:block;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.n)}</b><small style="color:var(--muted);font-size:11.5px">👥 ${int(r.c)} ${esc(t('refs'))} · ✅ ${int(r.act)}</small></div><b class="num" style="color:var(--green2)">${tk(r.a)}</b></div>`).join('');
+  $('topBox').innerHTML = h + '</div>';
+}
+
+/* ট্যাব */
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('.tab'); if (!b) return;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.page').forEach(x => x.classList.toggle('on', x.id === 'p-' + b.dataset.p));
+  if (b.dataset.p === 'tp') loadTop();
+  haptic();
+});
+
+/* লিংক কপি / শেয়ার */
+$('bCopy').addEventListener('click', () => {
+  const v = D && D.link; if (!v) return;
+  const ok = () => { toast(t('copied')); haptic('medium'); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok).catch(fb); else fb();
+  function fb() { const ta = document.createElement('textarea'); ta.value = v; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); }
+});
+$('bShare').addEventListener('click', () => {
+  const v = D && D.link; if (!v) return;
+  const url = 'https://t.me/share/url?url=' + encodeURIComponent(v) + '&text=' + encodeURIComponent(D.share || '');
+  haptic('medium');
+  try { tg.openTelegramLink(url); } catch (e) { location.href = url; }
+});
+</script>
+</body>
+</html>
