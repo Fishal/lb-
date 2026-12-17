@@ -3,290 +3,318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#0b0d14">
+<meta name="theme-color" content="#06070b">
 <meta name="robots" content="noindex,nofollow">
 <title>Leaderboard</title>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<!-- ফন্ট আলাদা করে লোড হয় — পেজ আটকে থাকে না -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@600;700&family=Hind+Siliguri:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
-/* ============ Soft modern theme (Telegram ডার্ক/লাইট অনুযায়ী অটো) ============ */
+/* ════════════════ ARENA — চ্যাম্পিয়নশিপ থিম (Telegram ডার্ক / লাইট অনুযায়ী অটো) ════════════════ */
 :root{
-  --bg:#0b0d14; --bg2:#11141f; --card:#141824; --card2:#1a1f2e; --soft:rgba(255,255,255,.045); --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
-  --tx:#f3f5fa; --sub:#9aa3b8; --mute:#5f6780; --shadow:0 18px 40px -22px rgba(0,0,0,.85);
-  --ac:#7c5cff; --ac-hi:#a08bff; --ac-d:#5537e0; --ac-soft:rgba(124,92,255,.14);
-  --gold:#f6b912; --gold-hi:#ffe17a; --gold-d:#c48a00; --gold-soft:rgba(246,185,18,.14);
-  --silver:#b4bfd3; --silver-hi:#eef2f8; --silver-d:#7c879d; --silver-soft:rgba(180,191,211,.14);
-  --bronze:#ec8a4a; --bronze-hi:#ffbb8a; --bronze-d:#b05a22; --bronze-soft:rgba(236,138,74,.14);
-  --ok:#22c55e; --bad:#ef4444;
+  --bg:#06070b; --bg2:#0b0d14; --panel:#0f121b; --panel2:#151927; --glass:rgba(255,255,255,.04); --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.13);
+  --tx:#f5f6fb; --sub:#9097ad; --mute:#565d74; --inv:#06070b;
+  --ac:#8b5cf6; --ac2:#c084fc; --ac3:#5b21b6; --acs:rgba(139,92,246,.16);
+  --g1:#fff2b8; --g2:#f7c64a; --g3:#c98a0a; --gs:rgba(247,198,74,.18);
+  --s1:#ffffff; --s2:#c6cfdf; --s3:#7d889e; --ss:rgba(198,207,223,.14);
+  --b1:#ffd2ae; --b2:#e8894a; --b3:#9c4f1d; --bs:rgba(232,137,74,.16);
+  --ok:#2ee59d; --bad:#ff5470;
   --safe-b:env(safe-area-inset-bottom,0px);
-  --f:'Plus Jakarta Sans','Hind Siliguri',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --fd:'Sora','Hind Siliguri',system-ui,sans-serif; --fb:'Manrope','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif; --fm:'JetBrains Mono',ui-monospace,monospace;
+  --r:20px;
 }
 [data-mode="light"]{
-  --bg:#f4f6fb; --bg2:#ffffff; --card:#ffffff; --card2:#f2f4f9; --soft:rgba(20,30,70,.04); --line:#e8ebf3; --line2:#dde1ec;
-  --tx:#12162a; --sub:#677089; --mute:#a3a9bb; --shadow:0 16px 34px -22px rgba(40,55,110,.35);
-  --silver:#95a1b8; --silver-d:#66718a;
+  --bg:#eef0f6; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#f3f4f9; --glass:rgba(16,20,40,.035); --line:rgba(16,20,40,.08); --line2:rgba(16,20,40,.14);
+  --tx:#0d1020; --sub:#5d6480; --mute:#a2a8bb; --inv:#ffffff;
+  --g3:#a86f00; --s3:#5e6a82; --b3:#8a4214;
 }
-[data-accent="blue"]  {--ac:#3b82f6;--ac-hi:#76a8ff;--ac-d:#1f5fd6;--ac-soft:rgba(59,130,246,.14)}
-[data-accent="green"] {--ac:#16b364;--ac-hi:#47d98f;--ac-d:#0b8a4a;--ac-soft:rgba(22,179,100,.14)}
-[data-accent="pink"]  {--ac:#ec4899;--ac-hi:#ff7fbb;--ac-d:#bf2a74;--ac-soft:rgba(236,72,153,.14)}
-[data-accent="orange"]{--ac:#f97316;--ac-hi:#ffa05c;--ac-d:#c95508;--ac-soft:rgba(249,115,22,.14)}
-[data-accent="gold"]  {--ac:#e0a100;--ac-hi:#ffcd4d;--ac-d:#a87800;--ac-soft:rgba(224,161,0,.16)}
+[data-accent="blue"]  {--ac:#3b82f6;--ac2:#7dd3fc;--ac3:#1e40af;--acs:rgba(59,130,246,.16)}
+[data-accent="green"] {--ac:#10b981;--ac2:#6ee7b7;--ac3:#047857;--acs:rgba(16,185,129,.16)}
+[data-accent="pink"]  {--ac:#ec4899;--ac2:#f9a8d4;--ac3:#9d174d;--acs:rgba(236,72,153,.16)}
+[data-accent="orange"]{--ac:#f97316;--ac2:#fdba74;--ac3:#c2410c;--acs:rgba(249,115,22,.16)}
+[data-accent="gold"]  {--ac:#eab308;--ac2:#fde68a;--ac3:#a16207;--acs:rgba(234,179,8,.18)}
 
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);min-height:100%;overflow-x:hidden}
-body{font-family:var(--f);color:var(--tx);padding:12px 14px calc(26px + var(--safe-b));-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-html[lang="bn"] body{font-family:'Hind Siliguri',var(--f)}
+body{font-family:var(--fb);color:var(--tx);padding:10px 14px calc(124px + var(--safe-b));-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[lang="bn"] body{font-family:'Hind Siliguri',var(--fb)}
 button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input,textarea{font-family:inherit}
 .wrap{max-width:520px;margin:0 auto;position:relative;z-index:1}
 
-/* ---------- হালকা ব্যাকগ্রাউন্ড (স্থির — ফোন গরম হয় না) ---------- */
-.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:radial-gradient(120% 60% at 50% -8%,var(--ac-soft),transparent 62%),radial-gradient(80% 45% at 100% 100%,var(--gold-soft),transparent 70%),linear-gradient(180deg,var(--bg2),var(--bg) 46%)}
-.bgfx::after{content:"";position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px;-webkit-mask:linear-gradient(180deg,#000,transparent 55%);mask:linear-gradient(180deg,#000,transparent 55%)}
-[data-mode="light"] .bgfx::after{background-image:radial-gradient(rgba(20,30,80,.06) 1px,transparent 1px)}
+/* ───── ব্যাকগ্রাউন্ড: স্টেডিয়ামের আলো (স্থির, ফোন গরম হয় না) ───── */
+.stage{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.stage::before{content:"";position:absolute;left:50%;top:-38vh;width:160vw;height:90vh;transform:translateX(-50%);
+  background:conic-gradient(from 180deg at 50% 0%,transparent 0 37%,color-mix(in srgb,var(--ac) 22%,transparent) 44%,transparent 50%,color-mix(in srgb,var(--g2) 16%,transparent) 56%,transparent 63% 100%);
+  filter:blur(18px);opacity:.9}
+.stage::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 44px,radial-gradient(60% 40% at 50% 0%,var(--acs),transparent 70%);
+  -webkit-mask:linear-gradient(180deg,#000 0,transparent 60%);mask:linear-gradient(180deg,#000 0,transparent 60%);opacity:.55}
+[data-mode="light"] .stage::before{opacity:.55}
 
-/* ---------- কার্ড ---------- */
-.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow)}
-[data-mode="dark"] .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)) ,var(--card)}
-.fade{animation:fade .45s cubic-bezier(.2,.8,.2,1) both}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.quiet .fade,.quiet .rise,.quiet .pod,.quiet .me-rank b{animation:none!important}
+.panel{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r)}
+[data-mode="dark"] .panel{background:linear-gradient(180deg,rgba(255,255,255,.028),rgba(255,255,255,0) 60%),var(--panel)}
+.in-up{animation:inUp .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes inUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.calm .in-up,.calm .champ,.calm .duo>*,.calm .rk-row{animation:none!important}
 
-/* ---------- বাটন ---------- */
-.ib,.btn{position:relative;background:var(--soft);border:1px solid var(--line);transition:transform .12s ease,background .2s,border-color .2s}
-.ib:active,.btn:active{transform:scale(.95)}
-.btn.pri,.ib.ac{background:linear-gradient(135deg,var(--ac-hi),var(--ac) 55%,var(--ac-d));border-color:transparent;color:#fff;box-shadow:0 10px 22px -12px var(--ac)}
-.ib.adm{background:linear-gradient(135deg,var(--gold-hi),var(--gold));border-color:transparent;font-size:18px;box-shadow:0 10px 22px -12px var(--gold)}
-.btn:disabled{opacity:.6}
-
-/* ---------- হেডার ---------- */
-.hdr{padding:14px 14px 13px}
-.hrow{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:23px;flex:none;
-  background:linear-gradient(145deg,var(--gold-hi),var(--gold) 55%,var(--gold-d));box-shadow:0 10px 22px -10px var(--gold),inset 0 1px 0 rgba(255,255,255,.5)}
-.brand{flex:1;min-width:0}
-.brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.6px;color:var(--sub);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand h1{font-size:19px;font-weight:800;line-height:1.25;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ib{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;flex:none}
-.ib svg{width:18px;height:18px}
-.ib.spin svg{animation:spin .8s linear infinite}
+/* ───── টপ বার ───── */
+.top{display:flex;align-items:center;gap:10px;padding:4px 2px 0}
+.mark{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;position:relative;
+  background:linear-gradient(150deg,var(--g1),var(--g2) 45%,var(--g3));box-shadow:0 12px 26px -12px var(--g2),inset 0 1px 0 rgba(255,255,255,.6)}
+.mark svg{width:24px;height:24px}
+.ttl{flex:1;min-width:0}
+.ttl small{display:block;font:700 10px/1 var(--fm);letter-spacing:2.2px;text-transform:uppercase;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl h1{font:800 20px/1.15 var(--fd);letter-spacing:-.4px;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="bn"] .ttl h1{font-family:'Hind Siliguri',var(--fd);font-weight:700}
+.ico{width:40px;height:40px;border-radius:13px;flex:none;display:grid;place-items:center;background:var(--glass);border:1px solid var(--line);transition:transform .12s,background .2s}
+.ico:active{transform:scale(.92)}
+.ico svg{width:18px;height:18px}
+.ico.hot{background:linear-gradient(140deg,var(--ac2),var(--ac) 55%,var(--ac3));border-color:transparent;color:#fff;box-shadow:0 10px 24px -12px var(--ac)}
+.ico.gold{background:linear-gradient(140deg,var(--g1),var(--g2));border-color:transparent;color:#3a2600}
+.ico.spin svg{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hrow2{display:flex;align-items:center;gap:7px;margin-top:12px}
-.pills{display:flex;gap:7px;flex:1;min-width:0;overflow:hidden}
-.pill{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:12px;background:var(--soft);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--sub);white-space:nowrap;font-variant-numeric:tabular-nums}
-.pill b{color:var(--tx);font-weight:800}
-.pill.lv{flex:1;min-width:0}.pill.lv span{overflow:hidden;text-overflow:ellipsis}
-.mini{height:32px;min-width:38px;padding:0 10px;border-radius:11px;font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center}
-.dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
-.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--ok);animation:ping 1.8s ease-out infinite}
-@keyframes ping{to{transform:scale(2.6);opacity:0}}
-.dot.off,.dot.off::after{background:var(--bad);animation:none}
 
-/* ---------- প্রোফাইল ছবি (গোল রিং) ---------- */
-.av{--sz:44px;--r1:var(--line2);--r2:var(--line2);width:var(--sz);height:var(--sz);border-radius:50%;flex:none;padding:2.5px;position:relative;
-  background:linear-gradient(140deg,var(--r1),var(--r2))}
-.av>span{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center;position:relative;
-  background:linear-gradient(140deg,hsl(var(--h,250) 78% 66%),hsl(calc(var(--h,250) + 38) 72% 50%));
-  color:#fff;font-weight:800;font-size:calc(var(--sz)*.38);letter-spacing:-.5px;text-shadow:0 1px 2px rgba(0,0,0,.25);
-  box-shadow:inset 0 0 0 2px var(--card)}
-.av>span::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 20%,rgba(255,255,255,.32),transparent 48%);pointer-events:none}
-.av img{width:100%;height:100%;object-fit:cover;display:block;background:var(--card2)}
-.av.ph>span{background:var(--card2)}
-.av .on{position:absolute;right:0;bottom:0;width:30%;height:30%;min-width:10px;min-height:10px;border-radius:50%;background:var(--ok);border:2.5px solid var(--card)}
+/* ───── রিসেট ঘড়ি + লাইভ ───── */
+.clock{margin-top:14px;padding:12px 12px 12px 14px;display:flex;align-items:center;gap:12px}
+.clock .lbl{font:700 10px/1.3 var(--fm);letter-spacing:1.6px;text-transform:uppercase;color:var(--sub)}
+.clock .lbl b{display:block;color:var(--tx);font:800 13px/1.3 var(--fb);letter-spacing:0;text-transform:none;margin-top:2px}
+html[lang="bn"] .clock .lbl b{font-family:'Hind Siliguri',var(--fb)}
+.digits{display:flex;align-items:center;gap:4px;margin-left:auto}
+.digits span{min-width:38px;height:40px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font:700 19px var(--fm);font-variant-numeric:tabular-nums;
+  background:var(--panel2);border:1px solid var(--line);box-shadow:inset 0 -10px 16px -14px rgba(0,0,0,.6)}
+.digits i{font-style:normal;color:var(--mute);font:700 16px var(--fm)}
+.live{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:0 4px}
+.live-l{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--sub);min-width:0}
+.live-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none;position:relative;box-shadow:0 0 10px var(--ok)}
+.pulse::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--ok);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+.pulse.off{background:var(--bad);box-shadow:0 0 10px var(--bad)}.pulse.off::after{display:none}
+.chips{display:flex;gap:6px}
+.chip{height:30px;min-width:38px;padding:0 11px;border-radius:10px;font:800 11.5px var(--fb);display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid var(--line)}
+.chip:active{transform:scale(.94)}
 
-/* ---------- আপনার পজিশন ---------- */
-.me{margin-top:12px;padding:15px;display:none;overflow:hidden;
-  background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card) 70%)!important;border-color:color-mix(in srgb,var(--ac) 30%,var(--line))}
-.me.on{display:block}
-.me::before{content:"";position:absolute;right:-50px;top:-60px;width:170px;height:170px;border-radius:50%;background:var(--ac);opacity:.12;filter:blur(30px)}
-.mrow{display:flex;align-items:center;gap:13px;position:relative}
-.me .av{--sz:60px;--r1:var(--ac-hi);--r2:var(--ac-d);box-shadow:0 10px 22px -10px var(--ac)}
-.me-info{flex:1;min-width:0}
-.me-info small{font-size:10.5px;font-weight:800;letter-spacing:1.4px;color:var(--ac-hi);text-transform:uppercase}
-[data-mode="light"] .me-info small{color:var(--ac)}
-.me-info b{display:block;font-size:16.5px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me-info em{display:block;font-style:normal;font-size:12px;color:var(--sub);margin-top:2px;line-height:1.45}
-.me-rank{text-align:right;flex:none}
-.me-rank b{display:block;font-size:30px;font-weight:800;line-height:1;letter-spacing:-1px;color:var(--tx);font-variant-numeric:tabular-nums;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both .15s}
-.me-rank b.none{color:var(--mute)}
-@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:none;opacity:1}}
-.me-rank>span{display:inline-block;margin-top:5px;font-size:11.5px;color:var(--ac-hi);font-weight:800;padding:3px 8px;border-radius:8px;background:var(--ac-soft)}
-[data-mode="light"] .me-rank>span{color:var(--ac)}
-.prog{height:7px;border-radius:7px;background:var(--soft);margin-top:13px;overflow:hidden;position:relative}
-.prog i{display:block;height:100%;width:0;border-radius:7px;transition:width 1s cubic-bezier(.2,.8,.2,1);background:linear-gradient(90deg,var(--ac-d),var(--ac),var(--ac-hi));position:relative;overflow:hidden}
-.prog i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-100%);animation:sh 2.4s ease-in-out infinite}
-@keyframes sh{60%,100%{transform:translateX(100%)}}
-.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-.btn{height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:700}
+.notice{margin-top:12px;padding:11px 14px;border-radius:14px;font-size:12.5px;font-weight:700;display:none;color:var(--g2);background:var(--gs);border:1px solid color-mix(in srgb,var(--g2) 35%,transparent)}
+[data-mode="light"] .notice{color:var(--g3)}
+.notice.on{display:block}
 
-/* ---------- পোডিয়াম ---------- */
-.podium{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:8px;align-items:end;margin-top:44px}
-.pod{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;animation:rise .6s cubic-bezier(.2,.9,.3,1.1) both}
-.pod.p1{animation-delay:.05s}.pod.p2{animation-delay:.15s}.pod.p3{animation-delay:.22s}
-@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
-.p1{--c:var(--gold);--ch:var(--gold-hi);--cd:var(--gold-d);--cs:var(--gold-soft)}
-.p2{--c:var(--silver);--ch:var(--silver-hi);--cd:var(--silver-d);--cs:var(--silver-soft)}
-.p3{--c:var(--bronze);--ch:var(--bronze-hi);--cd:var(--bronze-d);--cs:var(--bronze-soft)}
-.holder{position:relative}
-.pod .av{--sz:70px;--r1:var(--ch);--r2:var(--cd);padding:3px;box-shadow:0 0 0 5px var(--cs),0 14px 26px -12px var(--c)}
-.pod.p1 .av{--sz:92px;padding:3.5px}
-/* ১ নম্বরের চারপাশে ধীরে ঘোরা আলো */
-.pod.p1 .holder::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 55%,var(--gold-hi) 75%,transparent 90%);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 4s linear infinite;opacity:.9}
-.crown{position:absolute;left:50%;transform:translateX(-50%);z-index:2;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:crown 3s ease-in-out infinite}
-.p1 .crown{width:46px;top:-36px}
-.p2 .crown,.p3 .crown{width:34px;top:-27px}
-.p2 .crown{animation-delay:-1s}.p3 .crown{animation-delay:-2s}
-@keyframes crown{50%{transform:translate(-50%,-4px) rotate(-3deg)}}
-.medal{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);min-width:26px;height:26px;padding:0 6px;border-radius:13px;z-index:2;
-  background:linear-gradient(180deg,var(--ch),var(--c) 55%,var(--cd));color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:800;
-  border:2.5px solid var(--bg);text-shadow:0 1px 1px rgba(0,0,0,.3)}
-.pname{margin-top:18px;font-size:13px;font-weight:700;max-width:100%;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.potp{font-size:17px;font-weight:800;color:var(--c);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
-[data-mode="light"] .potp{color:var(--cd)}
-.p1 .potp{font-size:21px}
-.potp small{font-size:10px;font-weight:700;margin-left:3px;opacity:.85}
-.stand{position:relative;width:100%;margin-top:10px;border-radius:16px 16px 10px 10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding-top:12px;overflow:hidden;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,var(--card)),color-mix(in srgb,var(--c) 6%,var(--card)));
-  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);border-bottom:0}
-.stand::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,var(--ch),transparent);opacity:.8}
-.p1 .stand{height:98px}.p2 .stand{height:78px}.p3 .stand{height:66px}
-.place{font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ch)}
-[data-mode="light"] .place{color:var(--cd)}
-.prize{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:9px;color:#fff;background:linear-gradient(180deg,var(--ch),var(--cd));white-space:nowrap;max-width:94%;overflow:hidden;text-overflow:ellipsis}
-.you{display:inline-block;font-size:9px;font-weight:800;letter-spacing:.4px;color:#fff;background:var(--ac);padding:2px 6px;border-radius:6px;margin-left:5px;vertical-align:2px;text-transform:uppercase}
+/* ───── অ্যাভাটার ───── */
+.av{--sz:44px;width:var(--sz);height:var(--sz);border-radius:50%;flex:none;position:relative;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(145deg,hsl(var(--h,260) 80% 64%),hsl(calc(var(--h,260) + 45) 74% 46%));
+  color:#fff;font:800 calc(var(--sz)*.4) var(--fd);text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.av::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.ph{background:var(--panel2)}
+.ring{border-radius:50%;padding:3px;background:conic-gradient(from 210deg,var(--c1),var(--c2),var(--c3),var(--c1));flex:none;position:relative}
+.ring>.av{box-shadow:0 0 0 3px var(--panel)}
 
-/* ---------- লিস্ট ---------- */
-.sec{display:flex;justify-content:space-between;align-items:center;margin:22px 4px 10px;font-size:11px;font-weight:800;color:var(--sub);letter-spacing:1px;text-transform:uppercase}
-.sec span:last-child{font-weight:600;letter-spacing:.3px;text-transform:none}
-.list{display:flex;flex-direction:column;gap:7px}
-.row{display:flex;align-items:center;gap:11px;padding:9px 12px 9px 9px;border-radius:17px;box-shadow:none;transition:transform .12s ease;animation:fade .4s cubic-bezier(.2,.8,.2,1) both}
-.row:active{transform:scale(.985)}
-.row .rk{width:30px;text-align:center;color:var(--sub);font-size:13px;font-weight:800;flex:none;font-variant-numeric:tabular-nums}
-.row .av{--sz:42px}
-.row .nm{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .ot{font-size:12.5px;font-weight:800;color:var(--ac-hi);background:var(--ac-soft);padding:6px 10px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
-[data-mode="light"] .row .ot{color:var(--ac)}
-.row .ot small{font-size:9.5px;font-weight:700;opacity:.8;margin-left:2px}
-.row.me{display:flex;margin:0;padding:9px 12px 9px 9px;border-color:color-mix(in srgb,var(--ac) 45%,transparent);background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 18%,var(--card)),var(--card))!important}
-.row.me::before{display:none}
-.row.me .rk{color:var(--ac-hi)}
-.row.me .av{--r1:var(--ac-hi);--r2:var(--ac-d)}
+/* ───── 🏆 চ্যাম্পিয়ন (১ নম্বর) ───── */
+.champ{margin-top:16px;padding:22px 18px 18px;overflow:hidden;text-align:center;--c1:var(--g1);--c2:var(--g2);--c3:var(--g3);
+  border-color:color-mix(in srgb,var(--g2) 35%,var(--line));animation:inUp .6s cubic-bezier(.2,.9,.3,1.1) both;
+  background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--g2) 22%,transparent),transparent 62%),var(--panel)!important}
+.champ::before{content:"";position:absolute;left:50%;top:-140px;width:420px;height:420px;margin-left:-210px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--g2) 18%,transparent) 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent 72%);mask:radial-gradient(closest-side,#000 30%,transparent 72%);animation:spin 40s linear infinite;opacity:.8}
+.champ>*{position:relative}
+.ch-tag{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:99px;font:700 10px var(--fm);letter-spacing:2px;text-transform:uppercase;
+  color:#3a2600;background:linear-gradient(90deg,var(--g1),var(--g2))}
+.ch-av{margin:34px auto 0;width:max-content;position:relative}
+.ch-av .ring{padding:4px;box-shadow:0 0 0 7px var(--gs),0 22px 44px -18px var(--g2)}
+.ch-av .av{--sz:104px}
+.ch-av .crown{position:absolute;left:50%;top:-30px;width:54px;transform:translateX(-50%) rotate(-8deg);filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,-5px) rotate(-4deg)}}
+.ch-av .num{position:absolute;right:-6px;bottom:2px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--fd);color:#3a2600;
+  background:linear-gradient(150deg,var(--g1),var(--g2));border:3px solid var(--panel)}
+.ch-name{margin-top:14px;font:800 21px/1.2 var(--fd);letter-spacing:-.3px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="bn"] .ch-name{font-family:'Hind Siliguri',var(--fd);font-weight:700}
+.ch-score{margin-top:10px;display:flex;align-items:baseline;justify-content:center;gap:7px}
+.ch-score b{font:800 46px/1 var(--fd);letter-spacing:-2px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-mode="light"] .ch-score b{background:linear-gradient(180deg,var(--g2),var(--g3));-webkit-background-clip:text;background-clip:text}
+.ch-score span{font:700 12px var(--fm);letter-spacing:2px;color:var(--sub)}
+.prize{display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:30px;padding:0 13px;border-radius:10px;font-size:12px;font-weight:800;
+  background:var(--glass);border:1px dashed color-mix(in srgb,var(--c2) 60%,transparent);color:var(--c2);max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-mode="light"] .prize{color:var(--c3)}
+.me-tag{display:inline-block;margin-left:7px;padding:2px 7px;border-radius:6px;font:800 9.5px var(--fm);letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--ac);vertical-align:3px}
 
-/* ---------- অবস্থা ---------- */
-.skel{border-radius:18px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
-.skel::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--soft),transparent);transform:translateX(-100%);animation:sh 1.3s ease-in-out infinite}
-.state{text-align:center;padding:34px 18px;margin-top:16px;color:var(--sub)}
-.state .emo{font-size:44px;margin-bottom:8px;display:inline-block;animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px)}}
-.state h3{color:var(--tx);font-size:16.5px;margin-bottom:6px}
-.state p{font-size:13px;line-height:1.6}
-.banner{margin-top:12px;padding:11px 14px;border-radius:14px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);color:var(--gold);font-size:12.5px;font-weight:700;display:none}
-[data-mode="light"] .banner{color:var(--gold-d)}
-.banner.on{display:block}
+/* ───── 🥈🥉 রানার আপ ───── */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.duo>*{animation:inUp .55s cubic-bezier(.2,.9,.3,1.1) both}
+.duo>*:nth-child(2){animation-delay:.08s}
+.ru{padding:16px 12px 14px;text-align:center;overflow:hidden}
+.ru.s{--c1:var(--s1);--c2:var(--s2);--c3:var(--s3);--cs:var(--ss)}
+.ru.b{--c1:var(--b1);--c2:var(--b2);--c3:var(--b3);--cs:var(--bs)}
+.ru{background:radial-gradient(120% 70% at 50% 0%,var(--cs),transparent 70%),var(--panel)!important}
+.ru .big{position:absolute;right:8px;top:2px;font:800 64px/1 var(--fd);letter-spacing:-4px;color:var(--c2);opacity:.12;pointer-events:none}
+.ru .ring{width:max-content;margin:4px auto 0;box-shadow:0 0 0 5px var(--cs)}
+.ru .av{--sz:66px}
+.ru .medal{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font:700 10px var(--fm);letter-spacing:1.6px;text-transform:uppercase;color:var(--c2)}
+[data-mode="light"] .ru .medal{color:var(--c3)}
+.ru .nm{margin-top:4px;font:800 14px/1.25 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="bn"] .ru .nm{font-family:'Hind Siliguri',var(--fd);font-weight:700}
+.ru .sc{margin-top:6px;font:800 24px/1 var(--fd);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.ru .sc small{font:700 10px var(--fm);letter-spacing:1.5px;color:var(--sub);margin-left:4px}
+.ru .prize{height:26px;font-size:11px;padding:0 9px;margin-top:10px}
+.ghost{opacity:.4}
+
+/* ───── র‍্যাংকিং লিস্ট ───── */
+.head{display:flex;align-items:center;justify-content:space-between;margin:24px 4px 10px}
+.head b{font:700 11px var(--fm);letter-spacing:2px;text-transform:uppercase;color:var(--sub)}
+.head span{font-size:11.5px;font-weight:700;color:var(--mute)}
+.board{padding:6px}
+.rk-row{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:15px;position:relative;animation:inUp .4s cubic-bezier(.2,.8,.2,1) both}
+.rk-row+.rk-row::before{content:"";position:absolute;left:58px;right:12px;top:0;height:1px;background:var(--line)}
+.rk-row .pos{width:30px;flex:none;text-align:center;font:700 13px var(--fm);color:var(--sub);font-variant-numeric:tabular-nums}
+.rk-row .av{--sz:40px}
+.rk-row .mid{flex:1;min-width:0}
+.rk-row .nm{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-row .bar{height:4px;border-radius:4px;background:var(--glass);margin-top:7px;overflow:hidden}
+.rk-row .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--ac3),var(--ac),var(--ac2))}
+.rk-row .pts{font:800 15px var(--fd);font-variant-numeric:tabular-nums;text-align:right;min-width:48px}
+.rk-row .pts small{display:block;font:700 9px var(--fm);letter-spacing:1.3px;color:var(--mute);margin-top:2px}
+.rk-row.mine{background:linear-gradient(90deg,var(--acs),transparent 85%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 40%,transparent)}
+.rk-row.mine::before,.rk-row.mine+.rk-row::before{display:none}
+.rk-row.mine .pos{color:var(--ac2)}
+[data-mode="light"] .rk-row.mine .pos{color:var(--ac)}
+
+/* ───── 📍 নিচে ভাসমান "আপনার পজিশন" ───── */
+.dock{position:fixed;left:50%;bottom:calc(12px + var(--safe-b));width:calc(100% - 24px);max-width:496px;z-index:30;padding:12px 14px 12px 12px;border-radius:22px;
+  transform:translate(-50%,140%);transition:transform .5s cubic-bezier(.2,.9,.3,1.1);
+  background:color-mix(in srgb,var(--panel) 82%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid color-mix(in srgb,var(--ac) 38%,var(--line2));box-shadow:0 24px 50px -18px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.03) inset}
+.dock.on{transform:translate(-50%,0)}
+.dk{display:flex;align-items:center;gap:12px}
+.dock .ring{--c1:var(--ac2);--c2:var(--ac);--c3:var(--ac3);padding:2.5px}
+.dock .av{--sz:46px}
+.dock .ring .on{position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--ok);border:2.5px solid var(--panel)}
+.dk-info{flex:1;min-width:0}
+.dk-info small{display:block;font:700 9.5px var(--fm);letter-spacing:1.8px;text-transform:uppercase;color:var(--ac2)}
+[data-mode="light"] .dk-info small{color:var(--ac)}
+.dk-info b{display:block;font-size:15px;font-weight:800;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-info em{display:block;font-style:normal;font-size:11.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dk-rank{text-align:right;flex:none}
+.dk-rank b{display:block;font:800 28px/1 var(--fd);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.dk-rank b.none{color:var(--mute)}
+.dk-rank>span{display:inline-block;margin-top:5px;font:700 10.5px var(--fm);color:var(--ac2);background:var(--acs);padding:3px 7px;border-radius:7px}
+[data-mode="light"] .dk-rank>span{color:var(--ac)}
+.meter{height:5px;border-radius:5px;background:var(--glass);margin-top:10px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,var(--ac3),var(--ac),var(--ac2));transition:width 1s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden}
+.meter i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-100%);animation:sheen 2.6s ease-in-out infinite}
+@keyframes sheen{60%,100%{transform:translateX(100%)}}
+
+/* ───── অবস্থা / লোডিং ───── */
+.sk{border-radius:var(--r);background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,var(--glass),transparent 70%);transform:translateX(-100%);animation:sheen 1.4s ease-in-out infinite}
+.empty{text-align:center;padding:38px 20px;margin-top:16px;color:var(--sub)}
+.empty .em{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;font-size:30px;background:var(--glass);border:1px solid var(--line)}
+.empty h3{color:var(--tx);font:800 17px/1.35 var(--fd);margin-bottom:6px}
+html[lang="bn"] .empty h3{font-family:'Hind Siliguri',var(--fd);font-weight:700}
+.empty p{font-size:13px;line-height:1.6}
+.cta{display:flex;align-items:center;justify-content:center;gap:7px;height:44px;border-radius:14px;font-size:13.5px;font-weight:800;color:#fff;
+  background:linear-gradient(140deg,var(--ac2),var(--ac) 55%,var(--ac3));box-shadow:0 12px 26px -14px var(--ac)}
+.cta:active{transform:scale(.97)}.cta:disabled{opacity:.6}
 .foot{text-align:center;color:var(--mute);font-size:11.5px;margin:22px 0 4px;line-height:1.7}
 
-/* ---------- শিট (অ্যাডমিন) ---------- */
-.scrim{position:fixed;inset:0;background:rgba(5,7,12,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+/* ───── 🛡️ অ্যাডমিন শিট ───── */
+.scrim{position:fixed;inset:0;background:rgba(3,4,8,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
 .scrim.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;border-top:1px solid var(--line2);
-  padding:8px 18px calc(20px + var(--safe-b));transform:translateY(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.9,.3,1.05),visibility .38s;box-shadow:0 -20px 40px -12px rgba(0,0,0,.5);font-family:'Hind Siliguri',var(--f)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;max-height:88vh;overflow-y:auto;background:var(--panel);border-radius:26px 26px 0 0;border-top:1px solid var(--line2);
+  padding:8px 18px calc(20px + var(--safe-b));transform:translateY(105%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.9,.3,1.05),visibility .4s;box-shadow:0 -24px 50px -12px rgba(0,0,0,.6);font-family:'Hind Siliguri',var(--fb)}
 .sheet.on{transform:none;visibility:visible}
-.grab{width:40px;height:5px;border-radius:5px;background:var(--line2);margin:6px auto 12px}
-.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.sh-h b{font-size:17px;font-weight:800}
-.x{width:34px;height:34px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-weight:800}
-.f{padding:13px 0;border-bottom:1px solid var(--line)}
+.grab{width:42px;height:5px;border-radius:5px;background:var(--line2);margin:6px auto 14px}
+.sh-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sh-h b{font:800 18px var(--fd)}
+.x{width:34px;height:34px;border-radius:11px;background:var(--glass);border:1px solid var(--line);font-weight:800}
+.f{padding:14px 0;border-bottom:1px solid var(--line)}
 .f:last-of-type{border-bottom:0}
 .f label,.f .lb{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
 .f .lb.row2{display:flex;justify-content:space-between;align-items:center;margin:0}
 .f small{display:block;font-size:11.5px;color:var(--sub);font-weight:500;margin-top:2px}
-.in{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);color:var(--tx);font-size:14px;outline:none;-webkit-user-select:text;user-select:text}
-.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac-soft)}
-textarea.in{min-height:70px;resize:vertical}
+.in{width:100%;padding:12px 13px;border-radius:13px;border:1px solid var(--line2);background:var(--panel2);color:var(--tx);font-size:14px;outline:none;-webkit-user-select:text;user-select:text}
+.in:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acs)}
+textarea.in{min-height:74px;resize:vertical}
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:13px;background:var(--card2);border:1px solid var(--line)}
-.seg button{padding:8px 2px;border-radius:9px;font-size:13px;font-weight:700;color:var(--sub)}
-.seg button.on{background:linear-gradient(135deg,var(--ac-hi),var(--ac));color:#fff;box-shadow:0 6px 14px -8px var(--ac)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
+.seg button{padding:9px 2px;border-radius:10px;font:700 13px var(--fm);color:var(--sub)}
+.seg button.on{background:linear-gradient(140deg,var(--ac2),var(--ac));color:#fff;box-shadow:0 8px 16px -10px var(--ac)}
 .sw{display:flex;gap:12px;flex-wrap:wrap}
-.sw button{width:36px;height:36px;border-radius:50%;border:3px solid transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.3);transition:transform .15s}
+.sw button{width:36px;height:36px;border-radius:12px;border:3px solid transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.3);transition:transform .15s}
 .sw button.on{border-color:var(--tx);transform:scale(1.1)}
-.tg{position:relative;width:48px;height:28px;border-radius:999px;background:var(--card2);border:1px solid var(--line2);flex:none;transition:background .2s}
-.tg::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+.tg{position:relative;width:50px;height:30px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
 .tg.on{background:var(--ac);border-color:var(--ac)}
 .tg.on::after{transform:translateX(20px)}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.btn2{height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13.5px;font-weight:800;background:var(--glass);border:1px solid var(--line)}
+.btn2:disabled{opacity:.6}
 .note{font-size:12px;color:var(--sub);text-align:center;margin-top:10px}
-.toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-90px);padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line2);color:var(--tx);
-  font-size:13px;font-weight:700;z-index:60;transition:transform .35s cubic-bezier(.3,1.5,.5,1);white-space:nowrap;max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-90px);padding:11px 17px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);color:var(--tx);
+  font-size:13px;font-weight:800;z-index:60;transition:transform .35s cubic-bezier(.3,1.5,.5,1);white-space:nowrap;max-width:calc(100% - 28px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 16px 34px -12px rgba(0,0,0,.6)}
 .toast.on{transform:translate(-50%,0)}
 
 /* Telegram এর বাইরে */
 .block{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--bg)}
-.block .card{padding:30px 22px;max-width:340px;width:100%}
-.block .emo{font-size:52px;display:inline-block;animation:bob 2.6s ease-in-out infinite}
-.block h2{font-size:20px;font-weight:800;margin-top:8px}
+.block .panel{padding:32px 22px;max-width:340px;width:100%}
+.block .em{width:72px;height:72px;margin:0 auto;border-radius:22px;display:grid;place-items:center;font-size:34px;background:var(--glass);border:1px solid var(--line)}
+.block h2{font:800 20px var(--fd);margin-top:14px}
 .block p{color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px}
 
-@media (max-width:440px){.pill .rl{display:none}.pill{padding:7px 10px}}
-@media (max-width:360px){.pod .av{--sz:60px}.pod.p1 .av{--sz:78px}.pname{font-size:12px}.brand h1{font-size:17px}}
+@media (max-width:380px){.digits span{min-width:32px;height:36px;font-size:16px}.ch-av .av{--sz:88px}.ch-score b{font-size:38px}.ru .av{--sz:56px}.ttl h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
 </style>
 </head>
 <body>
-<div class="bgfx"></div>
+<div class="stage"></div>
 
-<!-- Telegram এর বাইরে খুললে এটা দেখাবে -->
+<!-- Telegram এর বাইরে খুললে -->
 <div class="block" id="block" style="display:none">
-  <div class="card">
-    <div class="emo">🔒</div>
+  <div class="panel">
+    <div class="em">🔒</div>
     <h2>Access Restricted</h2>
     <p>Open from the Mini App on Telegram.<br>শুধু Telegram বটের মিনি অ্যাপ থেকে খোলা যাবে।</p>
   </div>
 </div>
 
 <div class="wrap" id="app" style="display:none">
-  <div class="hdr card fade">
-    <div class="hrow">
-      <div class="logo">🏆</div>
-      <div class="brand"><small id="botTitle">Leaderboard</small><h1 data-i="title">Today's Leaderboard</h1></div>
-      <button class="ib adm" id="admBtn" style="display:none" aria-label="Admin">🛡️</button>
-      <button class="ib ac" id="refreshBtn" aria-label="Refresh">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg>
-      </button>
-    </div>
-    <div class="hrow2">
-      <div class="pills">
-        <span class="pill">⏳ <span class="rl" data-i="reset">Reset</span> <b id="cReset">--:--:--</b></span>
-        <span class="pill lv"><i class="dot" id="liveDot"></i><span id="liveText">…</span></span>
-      </div>
-      <button class="btn mini" id="soundBtn" aria-label="Sound">🔊</button>
-      <button class="btn mini" id="langBtn">বাং</button>
-    </div>
+  <div class="top in-up">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v3a5 5 0 0 1-10 0V4Z" fill="#3a2600"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10" stroke="#3a2600" stroke-width="1.8" stroke-linecap="round"/><path d="M12 12v4M8.5 20h7l-.8-4h-5.4l-.8 4Z" fill="#3a2600" stroke="#3a2600" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    <div class="ttl"><small id="botTitle">Leaderboard</small><h1 data-i="title">Today's Leaderboard</h1></div>
+    <button class="ico gold" id="admBtn" style="display:none" aria-label="Admin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4" stroke-linecap="round"/></svg></button>
+    <button class="ico hot" id="refreshBtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
   </div>
 
-  <div class="banner" id="offBanner" data-i="offBanner"></div>
-
-  <div class="me card" id="meBox">
-    <div class="mrow">
-      <div class="av" id="meAv"><span>?</span></div>
-      <div class="me-info"><small data-i="yourPos">Your position</small><b id="meName">—</b><em id="meHint">…</em></div>
-      <div class="me-rank" id="meRank"><b>#<span class="cu">0</span></b><span id="meOtp">0 OTP</span></div>
-    </div>
-    <div class="prog" id="meProg"><i></i></div>
+  <div class="clock panel in-up" style="animation-delay:.05s">
+    <div class="lbl"><span data-i="reset">Resets in</span><b data-i="season">Daily championship</b></div>
+    <div class="digits" id="cReset"><span id="tH">--</span><i>:</i><span id="tM">--</span><i>:</i><span id="tS">--</span></div>
   </div>
+  <div class="live">
+    <div class="live-l"><i class="pulse" id="liveDot"></i><span id="liveText">…</span></div>
+    <div class="chips"><button class="chip" id="soundBtn" aria-label="Sound">🔊</button><button class="chip" id="langBtn">বাং</button></div>
+  </div>
+
+  <div class="notice" id="offBanner" data-i="offBanner"></div>
 
   <div id="content">
-    <div class="podium"><div class="skel" style="height:190px"></div><div class="skel" style="height:232px"></div><div class="skel" style="height:172px"></div></div>
-    <div class="list" style="margin-top:22px"><div class="skel" style="height:60px"></div><div class="skel" style="height:60px"></div><div class="skel" style="height:60px"></div></div>
+    <div class="sk" style="height:300px;margin-top:16px"></div>
+    <div class="duo"><div class="sk" style="height:200px"></div><div class="sk" style="height:200px"></div></div>
+    <div class="sk" style="height:220px;margin-top:24px"></div>
   </div>
 
   <div class="foot" id="foot"></div>
+</div>
+
+<!-- 📍 আপনার পজিশন (নিচে ভাসমান) -->
+<div class="dock" id="meBox">
+  <div class="dk">
+    <div class="ring" id="meAvWrap"><div class="av" id="meAv">?</div><i class="on"></i></div>
+    <div class="dk-info"><small data-i="yourPos">Your position</small><b id="meName">—</b><em id="meHint">…</em></div>
+    <div class="dk-rank" id="meRank"><b>#<span class="cu">0</span></b><span id="meOtp">0 OTP</span></div>
+  </div>
+  <div class="meter" id="meProg"><i></i></div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -312,8 +340,8 @@ textarea.in{min-height:70px;resize:vertical}
   <div class="f"><label>লিডারবোর্ড থেকে লুকানো ইউজার<small>প্রতি লাইনে একটা Chat ID</small></label><textarea class="in" id="aHidden" placeholder="123456789"></textarea></div>
 
   <div class="acts">
-    <button class="btn pri" id="aSave">💾 সেভ করুন</button>
-    <button class="btn" id="aSync">🔄 এখনই Sync</button>
+    <button class="cta" id="aSave">💾 সেভ করুন</button>
+    <button class="btn2" id="aSync">🔄 এখনই Sync</button>
   </div>
   <div class="note" id="aInfo"></div>
 </div>
@@ -328,7 +356,7 @@ textarea.in{min-height:70px;resize:vertical}
 const tg = window.Telegram && window.Telegram.WebApp;
 const IN_TG = !!(tg && tg.platform && tg.platform !== 'unknown');
 const $ = id => document.getElementById(id);
-if (!IN_TG) { $('block').style.display = 'flex'; $('app').remove(); return; }
+if (!IN_TG) { $('block').style.display = 'flex'; $('app').remove(); $('meBox').remove(); return; }
 
 /* ================= সোর্স কোড দেখা/কপি করা কঠিন করা ================= */
 const isField = el => el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA');
@@ -358,18 +386,18 @@ $('app').style.display = '';
 const store = { get(k, d) { try { const v = localStorage.getItem('lb_' + k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('lb_' + k, v); } catch (e) {} } };
 let LANG = store.get('lang2', 'en') === 'bn' ? 'bn' : 'en';
 const L = {
-  bn: { title:'আজকের লিডারবোর্ড', reset:'রিসেট', yourPos:'আপনার পজিশন', offBanner:'🔧 লিডারবোর্ড এখন বন্ধ — শুধু অ্যাডমিন হিসেবে আপনি দেখছেন',
-    updated:'আপডেট {x}', offline:'অফলাইন', loading:'লোড হচ্ছে…', now:'এইমাত্র', s:'{n} সে. আগে', m:'{n} মি. আগে', h:'{n} ঘ. আগে',
-    place:['১ম','২য়','৩য়'], top:'টপ {n}', you:'আপনি', top1:'👑 আপনি এখন সবার উপরে!', toNext:'#{r} হতে আরও {n} OTP', toTop3:'টপ ৩: আরও {n}',
+  bn: { title:'আজকের লিডারবোর্ড', reset:'রিসেট হবে', season:'আজকের চ্যাম্পিয়নশিপ', yourPos:'আপনার পজিশন', offBanner:'🔧 লিডারবোর্ড এখন বন্ধ — শুধু অ্যাডমিন হিসেবে আপনি দেখছেন',
+    updated:'লাইভ · আপডেট {x}', offline:'অফলাইন', loading:'লোড হচ্ছে…', now:'এইমাত্র', s:'{n} সে. আগে', m:'{n} মি. আগে', h:'{n} ঘ. আগে',
+    place:['চ্যাম্পিয়ন','২য় স্থান','৩য় স্থান'], top:'র‍্যাংকিং · টপ {n}', you:'আপনি', top1:'👑 আপনি এখন সবার উপরে!', toNext:'#{r} হতে আরও {n} OTP', toTop3:'টপ ৩: আরও {n}',
     climb:'আরও OTP দিয়ে উপরে উঠুন', noOtp:'আজ এখনো কোনো OTP দেননি', emptyT:'আজ এখনো কেউ OTP দেয়নি', emptyD:'প্রথম হয়ে লিডারবোর্ডে নাম তুলুন!',
     errT:'লিডারবোর্ড লোড হয়নি', retry:'আবার চেষ্টা', offT:'লিডারবোর্ড এখন বন্ধ আছে', openBot:'বটের 🏆 Leaderboard বাটন থেকে খুলুন',
-    nosync:'এখনো কোনো ডাটা sync হয়নি', rules:'Firestore rules পড়তে দিচ্ছে না', nodb:'Firestore Database চালু নেই', updatedT:'✅ আপডেট হয়েছে' },
-  en: { title:"Today's Leaderboard", reset:'Reset', yourPos:'Your position', offBanner:'🔧 Leaderboard is off — you see it only as admin',
-    updated:'Updated {x}', offline:'Offline', loading:'Loading…', now:'just now', s:'{n}s ago', m:'{n}m ago', h:'{n}h ago',
-    place:['1st','2nd','3rd'], top:'Top {n}', you:'You', top1:"👑 You're on top!", toNext:'{n} OTP to reach #{r}', toTop3:'Top 3: {n} more',
+    nosync:'এখনো কোনো ডাটা sync হয়নি', rules:'Firestore rules পড়তে দিচ্ছে না', nodb:'Firestore Database চালু নেই', updatedT:'✅ আপডেট হয়েছে', champ:'আজকের চ্যাম্পিয়ন' },
+  en: { title:"Today's Leaderboard", reset:'Resets in', season:'Daily championship', yourPos:'Your position', offBanner:'🔧 Leaderboard is off — you see it only as admin',
+    updated:'Live · updated {x}', offline:'Offline', loading:'Loading…', now:'just now', s:'{n}s ago', m:'{n}m ago', h:'{n}h ago',
+    place:['Champion','2nd place','3rd place'], top:'Rankings · Top {n}', you:'You', top1:"👑 You're on top!", toNext:'{n} OTP to reach #{r}', toTop3:'Top 3: {n} more',
     climb:'Submit more OTP to climb', noOtp:'No OTP submitted today yet', emptyT:'No OTP submitted yet today', emptyD:'Be the first one on the board!',
     errT:"Couldn't load leaderboard", retry:'Try again', offT:'Leaderboard is currently off', openBot:'Open it from the 🏆 Leaderboard button in the bot',
-    nosync:'No data synced yet', rules:'Firestore rules are blocking access', nodb:'Firestore Database is not enabled', updatedT:'✅ Updated' }
+    nosync:'No data synced yet', rules:'Firestore rules are blocking access', nodb:'Firestore Database is not enabled', updatedT:'✅ Updated', champ:"Today's champion" }
 };
 const t = (k, v) => { let s = L[LANG][k]; if (s === undefined) s = L.bn[k]; if (v && typeof s === 'string') for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
 function applyLang() {
@@ -403,7 +431,7 @@ function updSoundBtn() { $('soundBtn').textContent = SOUND ? '🔊' : '🔇'; }
 function applyMode() {
   const light = tg.colorScheme === 'light';
   document.documentElement.dataset.mode = light ? 'light' : 'dark';
-  const bg = light ? '#f4f6fb' : '#0b0d14';
+  const bg = light ? '#eef0f6' : '#06070b';
   try { tg.setHeaderColor && tg.setHeaderColor(bg); tg.setBackgroundColor && tg.setBackgroundColor(bg); tg.setBottomBarColor && tg.setBottomBarColor(bg); } catch (e) {}
 }
 try { tg.ready(); tg.expand(); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg.onEvent && tg.onEvent('themeChanged', applyMode); } catch (e) {}
@@ -418,7 +446,7 @@ const initial = n => Array.from(String(n || '?').replace(/^@/, '')).find(c => /\
 const hueOf = n => { let h = 0; for (const c of String(n)) h = (h * 31 + c.codePointAt(0)) >>> 0; return h % 360; };
 const okPhoto = p => p && /^data:image\/(jpeg|png|webp);base64,/.test(p);
 const avInner = (name, photo) => okPhoto(photo) ? `<img src="${photo}" alt="" decoding="async">` : esc(initial(name).toUpperCase());
-const avatar = (name, photo, extra = '') => `<div class="av${okPhoto(photo) ? ' ph' : ''}" style="--h:${hueOf(name)}"><span>${avInner(name, photo)}</span>${extra}</div>`;
+const avatar = (name, photo) => `<div class="av${okPhoto(photo) ? ' ph' : ''}" style="--h:${hueOf(name)}">${avInner(name, photo)}</div>`;
 function toast(m) { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(e._h); e._h = setTimeout(() => e.classList.remove('on'), 2200); }
 function ago(ts) { const s = Math.max(0, Math.floor(Date.now() / 1000 - ts)); return s < 10 ? t('now') : s < 60 ? t('s', {n: s}) : s < 3600 ? t('m', {n: Math.floor(s / 60)}) : t('h', {n: Math.floor(s / 3600)}); }
 function countUp(el, from, to) {
@@ -432,68 +460,68 @@ function countUp(el, from, to) {
 /* ================= Reset clock (বাংলাদেশ সময় রাত ১২টা) ================= */
 function tick() {
   const left = Math.floor((86400000 - ((Date.now() + 21600000) % 86400000)) / 1000), p = n => String(n).padStart(2, '0');
-  $('cReset').textContent = `${p(Math.floor(left / 3600))}:${p(Math.floor(left % 3600 / 60))}:${p(left % 60)}`;
+  $('tH').textContent = p(Math.floor(left / 3600)); $('tM').textContent = p(Math.floor(left % 3600 / 60)); $('tS').textContent = p(left % 60);
   $('liveText').textContent = data && data.updated_at ? t('updated', {x: ago(data.updated_at)}) : t('loading');
 }
 setInterval(tick, 1000);
 
-/* ================= ৩টা আলাদা মুকুট ================= */
-const CROWNS = {
-  1: `<svg class="crown" viewBox="0 0 64 48"><defs><linearGradient id="cg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#f0a800"/></linearGradient></defs>
-      <path d="M6 41 L3 13 L17 25 L24 6 L32 21 L40 6 L47 25 L61 13 L58 41 Z" fill="url(#cg1)" stroke="#a87600" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="5" y="37" width="54" height="8" rx="3" fill="#d99a00" stroke="#a87600" stroke-width="1.5"/>
-      <circle cx="3" cy="13" r="3.6" fill="#fff4c2"/><circle cx="24" cy="6" r="3.6" fill="#fff4c2"/><circle cx="40" cy="6" r="3.6" fill="#fff4c2"/><circle cx="61" cy="13" r="3.6" fill="#fff4c2"/>
-      <path d="M32 26 l5 5 -5 5 -5 -5z" fill="#ff3d6e" stroke="#fff" stroke-width="1.2"/><circle cx="18" cy="41" r="2.4" fill="#4da3ff"/><circle cx="46" cy="41" r="2.4" fill="#3ddc97"/>
-      <path d="M12 30 Q32 22 52 30" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none"/></svg>`,
-  2: `<svg class="crown" viewBox="0 0 64 48"><defs><linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9aa7bd"/></linearGradient></defs>
-      <path d="M8 41 L6 15 L20 27 L32 8 L44 27 L58 15 L56 41 Z" fill="url(#cg2)" stroke="#6e7a91" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="7" y="37" width="50" height="7" rx="3" fill="#b9c3d4" stroke="#6e7a91" stroke-width="1.5"/>
-      <circle cx="6" cy="15" r="3.4" fill="#e9eef6"/><circle cx="32" cy="8" r="3.8" fill="#e9eef6"/><circle cx="58" cy="15" r="3.4" fill="#e9eef6"/>
-      <circle cx="32" cy="30" r="4.2" fill="#4da3ff" stroke="#fff" stroke-width="1.2"/></svg>`,
-  3: `<svg class="crown" viewBox="0 0 64 48"><defs><linearGradient id="cg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc493"/><stop offset="1" stop-color="#c8622a"/></linearGradient></defs>
-      <path d="M8 41 Q7 23 19 21 L25 30 L32 12 L39 30 L45 21 Q57 23 56 41 Z" fill="url(#cg3)" stroke="#8f4313" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="7" y="37" width="50" height="7" rx="3" fill="#d17a40" stroke="#8f4313" stroke-width="1.5"/>
-      <circle cx="32" cy="12" r="3.6" fill="#ffe0c4"/><circle cx="32" cy="31" r="3.8" fill="#3ddc97" stroke="#fff" stroke-width="1.2"/></svg>`
-};
+/* ================= মুকুট ================= */
+const CROWN = `<svg class="crown" viewBox="0 0 64 48"><defs><linearGradient id="cgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="1" stop-color="#e9a400"/></linearGradient></defs>
+  <path d="M6 41 L3 13 L17 25 L24 6 L32 21 L40 6 L47 25 L61 13 L58 41 Z" fill="url(#cgA)" stroke="#9a6a00" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="5" y="37" width="54" height="8" rx="3" fill="#d99a00" stroke="#9a6a00" stroke-width="1.5"/>
+  <circle cx="3" cy="13" r="3.6" fill="#fff6cf"/><circle cx="24" cy="6" r="3.6" fill="#fff6cf"/><circle cx="40" cy="6" r="3.6" fill="#fff6cf"/><circle cx="61" cy="13" r="3.6" fill="#fff6cf"/>
+  <path d="M32 26 l5 5 -5 5 -5 -5z" fill="#ff3d6e" stroke="#fff" stroke-width="1.2"/></svg>`;
 
 /* ================= Render ================= */
 const isMe = u => ME_KEY && u && u.k === ME_KEY;
-const youTag = u => isMe(u) ? `<span class="you">${t('you')}</span>` : '';
-function podium(top, prizes) {
-  const one = (u, r) => {
-    if (!u) return `<div class="pod p${r}" style="opacity:.45"><div class="holder">${CROWNS[r]}<div class="av"><span>?</span></div></div><div class="pname">—</div><div class="potp">0</div><div class="stand"><span class="place">${t('place')[r - 1]}</span></div></div>`;
-    return `<div class="pod p${r}">
-      <div class="holder">${CROWNS[r]}${avatar(u.n, u.p)}<div class="medal">${r}</div></div>
-      <div class="pname">${esc(u.n)}${youTag(u)}</div>
-      <div class="potp">${fmt(u.o)}<small>OTP</small></div>
-      <div class="stand"><span class="place">${t('place')[r - 1]}</span>${prizes[r - 1] ? `<span class="prize">🎁 ${esc(prizes[r - 1])}</span>` : ''}</div></div>`;
-  };
-  return `<div class="podium">${one(top[1], 2)}${one(top[0], 1)}${one(top[2], 3)}</div>`;
+const youTag = u => isMe(u) ? `<span class="me-tag">${t('you')}</span>` : '';
+function champion(u, prize) {
+  if (!u) return '';
+  return `<div class="champ panel">
+    <span class="ch-tag">★ ${esc(t('champ'))}</span>
+    <div class="ch-av">${CROWN}<div class="ring">${avatar(u.n, u.p)}</div><span class="num">1</span></div>
+    <div class="ch-name">${esc(u.n)}${youTag(u)}</div>
+    <div class="ch-score"><b>${fmt(u.o)}</b><span>OTP</span></div>
+    ${prize ? `<div class="prize" style="--c2:var(--g2);--c3:var(--g3)">🎁 ${esc(prize)}</div>` : ''}
+  </div>`;
 }
-const row = (u, i) => `<div class="row card${isMe(u) ? ' me' : ''}" style="animation-delay:${Math.min(.2 + i * .03, .6)}s">
-  <div class="rk">${u.r}</div>${avatar(u.n, u.p)}<div class="nm">${esc(u.n)}${youTag(u)}</div><div class="ot">${fmt(u.o)}<small>OTP</small></div></div>`;
+function runner(u, r, prize) {
+  const cls = r === 2 ? 's' : 'b';
+  if (!u) return `<div class="ru ${cls} panel ghost"><span class="big">${r}</span><div class="ring"><div class="av">?</div></div><div class="medal">${esc(t('place')[r - 1])}</div><div class="nm">—</div><div class="sc">0</div></div>`;
+  return `<div class="ru ${cls} panel"><span class="big">${r}</span>
+    <div class="ring">${avatar(u.n, u.p)}</div>
+    <div class="medal">${r === 2 ? '🥈' : '🥉'} ${esc(t('place')[r - 1])}</div>
+    <div class="nm">${esc(u.n)}${youTag(u)}</div>
+    <div class="sc">${fmt(u.o)}<small>OTP</small></div>
+    ${prize ? `<div class="prize">🎁 ${esc(prize)}</div>` : ''}
+  </div>`;
+}
+const rowHtml = (u, i, max) => `<div class="rk-row${isMe(u) ? ' mine' : ''}" style="animation-delay:${Math.min(.15 + i * .03, .55)}s">
+  <div class="pos">${String(u.r).padStart(2, '0')}</div>${avatar(u.n, u.p)}
+  <div class="mid"><div class="nm">${esc(u.n)}${youTag(u)}</div><div class="bar"><i style="width:${Math.max(4, Math.min(100, (u.o || 0) / (max || 1) * 100)).toFixed(1)}%"></i></div></div>
+  <div class="pts">${fmt(u.o)}<small>OTP</small></div></div>`;
 
 function render() {
   const d = data || {};
   document.documentElement.dataset.accent = d.accent || 'violet';
   $('botTitle').textContent = d.title || 'Leaderboard';
   $('foot').textContent = d.note || '';
-  if (!firstPaint) document.body.classList.add('quiet');   // চুপচাপ আপডেট: অ্যানিমেশন আবার চলবে না
+  if (!firstPaint) document.body.classList.add('calm');   // চুপচাপ আপডেট: অ্যানিমেশন আবার চলবে না
   const off = d.enabled === false;
   $('offBanner').classList.toggle('on', off && IS_ADMIN);
   if (off && !IS_ADMIN) {
     $('meBox').classList.remove('on');
-    $('content').innerHTML = `<div class="state card fade"><div class="emo">🔧</div><h3>${esc(d.off_msg || t('offT'))}</h3></div>`;
+    $('content').innerHTML = `<div class="empty panel in-up"><div class="em">🔧</div><h3>${esc(d.off_msg || t('offT'))}</h3></div>`;
     firstPaint = false; return;
   }
   const top = Array.isArray(d.top) ? d.top.filter(Boolean) : [];
   const prizes = Array.isArray(d.prizes) ? d.prizes : [];
   let html;
-  if (!top.length) html = `<div class="state card fade"><div class="emo">🏁</div><h3>${t('emptyT')}</h3><p>${t('emptyD')}</p></div>`;
+  if (!top.length) html = `<div class="empty panel in-up"><div class="em">🏁</div><h3>${t('emptyT')}</h3><p>${t('emptyD')}</p></div>`;
   else {
-    html = podium(top, prizes);
+    html = champion(top[0], prizes[0]) + `<div class="duo">${runner(top[1], 2, prizes[1])}${runner(top[2], 3, prizes[2])}</div>`;
     const rest = top.slice(3);
-    if (rest.length) html += `<div class="sec"><span>${t('top', {n: top.length})}</span><span>${esc(d.date || '')}</span></div><div class="list">${rest.map(row).join('')}</div>`;
+    if (rest.length) html += `<div class="head"><b>${t('top', {n: top.length})}</b><span>${esc(d.date || '')}</span></div><div class="board panel">${rest.map((u, i) => rowHtml(u, i, top[0].o)).join('')}</div>`;
   }
   $('content').innerHTML = html;
   renderMe(top);
@@ -509,8 +537,8 @@ function renderMe(top) {
   const photo = myPhoto || (inTop && inTop.p) || '';
   $('meName').textContent = name;
   const av = $('meAv');
-  av.classList.toggle('ph', !!okPhoto(photo)); av.style.setProperty('--h', hueOf(name));
-  av.innerHTML = `<span>${avInner(name, photo)}</span><i class="on"></i>`;
+  av.className = 'av' + (okPhoto(photo) ? ' ph' : ''); av.style.setProperty('--h', hueOf(name));
+  av.innerHTML = avInner(name, photo);
   const r = data && data.ranks ? data.ranks[ME_KEY] : null, bar = $('meProg').querySelector('i'), b = $('meRank').querySelector('b');
   if (r && r[0]) {
     const [rank, otp] = r;
@@ -536,7 +564,7 @@ function renderMe(top) {
 function renderError(msg, silent) {
   $('liveDot').classList.add('off'); $('liveText').textContent = t('offline');
   if (data) { if (!silent) toast('⚠️ ' + msg); return; }
-  $('content').innerHTML = `<div class="state card"><div class="emo">📡</div><h3>${t('errT')}</h3><p>${esc(msg)}</p><button class="btn pri" id="retryBtn" style="width:150px;margin:16px auto 0">${t('retry')}</button></div>`;
+  $('content').innerHTML = `<div class="empty panel"><div class="em">📡</div><h3>${t('errT')}</h3><p>${esc(msg)}</p><button class="cta" id="retryBtn" style="width:160px;margin:18px auto 0">${t('retry')}</button></div>`;
   $('retryBtn').onclick = () => refresh();
 }
 
@@ -618,7 +646,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openShe
 try { tg.BackButton && tg.BackButton.onClick(() => openSheet(null)); } catch (e) {}
 
 /* ================= Admin panel ================= */
-const ACC = { violet:'#7c5cff', blue:'#3b82f6', green:'#16b364', pink:'#ec4899', orange:'#f97316', gold:'#e0a100' };
+const ACC = { violet:'#8b5cf6', blue:'#3b82f6', green:'#10b981', pink:'#ec4899', orange:'#f97316', gold:'#eab308' };
 let AS = null;
 function fillAdmin() {
   $('aEnabled').classList.toggle('on', !!AS.enabled);
