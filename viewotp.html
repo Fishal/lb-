@@ -31,6 +31,35 @@ window.addEventListener('error',function(e){
   --ring:0 0 0 3px color-mix(in srgb,var(--a1) 28%,transparent);
   --top:0px;
 }
+/* ---- 🎨 থিম: পুরো পেজ বদলায় ---- */
+:root{--blob1:rgba(232,196,104,.16);--blob2:rgba(201,150,47,.10);--blob3:rgba(251,231,166,.08);--dbg:linear-gradient(180deg,var(--card-hi),var(--card));--dsh:inset 0 -2.5px 0 var(--a1),0 4px 12px -8px rgba(0,0,0,.5);--dbd:var(--line2)}
+:root[data-theme="neon"]{
+  --bg:#03060a; --bg2:#050c10;
+  --glass:rgba(5,18,20,.78); --card:rgba(6,20,22,.9); --card-hi:rgba(8,28,30,.96);
+  --line:rgba(0,255,198,.13); --line2:rgba(0,255,198,.24);
+  --tx:#dffcf4; --sub:#6fa59a; --mute:#4b6f68;
+  --a1:#00ffc6; --a2:#00b3ff; --a3:#7dfff0;
+  --grad:linear-gradient(135deg,#00ffc6,#00b3ff); --ontx:#001a14; --dtx:#00ffc6;
+  --ok:#00ffc6; --okbg:rgba(0,255,198,.10);
+  --blob1:rgba(0,179,255,.16); --blob2:rgba(0,255,198,.10); --blob3:rgba(0,120,255,.08);
+  --dbg:#020d0d; --dbd:rgba(0,255,198,.35); --dsh:0 0 14px -4px #00ffc6,inset 0 0 10px rgba(0,255,198,.08);
+  --shadow:0 0 0 1px rgba(0,255,198,.04),0 18px 40px -24px #00ffc6;
+}
+:root[data-theme="neon"] .stars{opacity:1;animation:none;background-image:linear-gradient(rgba(0,255,198,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,198,.04) 1px,transparent 1px);background-size:100% 26px,26px 100%}
+:root[data-theme="neon"] .big b{background:none;color:#00ffc6;text-shadow:0 0 18px rgba(0,255,198,.45)}
+:root[data-theme="emerald"]{
+  --bg:#041410; --bg2:#06191a;
+  --glass:rgba(10,40,32,.72); --card:rgba(12,44,35,.88); --card-hi:rgba(16,56,45,.96);
+  --line:rgba(110,231,183,.13); --line2:rgba(110,231,183,.24);
+  --tx:#ecfdf5; --sub:#8fbfae; --mute:#5d8a7a;
+  --a1:#34d399; --a2:#059669; --a3:#a7f3d0;
+  --grad:linear-gradient(135deg,#a7f3d0,#34d399 45%,#047857); --ontx:#022c22; --dtx:#d1fae5;
+  --ok:#6ee7b7; --okbg:rgba(110,231,183,.12);
+  --blob1:rgba(52,211,153,.22); --blob2:rgba(252,211,77,.07); --blob3:rgba(16,185,129,.10);
+}
+:root[data-theme="emerald"] .stars{opacity:.18}
+:root[data-theme="gold"] .stars{opacity:.22}
+:root[data-mode="light"]{--blob1:rgba(37,99,235,.08);--blob2:rgba(15,23,42,.04);--blob3:rgba(37,99,235,.04);--dbg:#fff;--dsh:0 2px 0 #cbd5e1;--dbd:#e2e8f0}
 :root[data-mode="light"]{
   --bg:#f2f4f8; --bg2:#ffffff;
   --glass:rgba(255,255,255,.92); --card:#ffffff; --card-hi:#f8fafc;
@@ -67,7 +96,7 @@ button{font-family:inherit;color:inherit}
   animation:twinkle 6s ease-in-out infinite alternate}
 :root[data-mode="light"] .stars{display:none}
 :root[data-mode="light"] .glass{backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 10px 30px -18px rgba(15,23,42,.35)}
-:root[data-mode="light"] .digits b{box-shadow:0 2px 0 #cbd5e1}
+
 @keyframes twinkle{from{opacity:.25}to{opacity:.6}}
 
 /* ---- block ---- */
@@ -234,9 +263,9 @@ button{font-family:inherit;color:inherit}
 .otp .ol{font-size:10.5px;font-weight:900;color:var(--sub);letter-spacing:1.2px;display:flex;align-items:center;gap:6px}
 .otp .ol::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad)}
 .digits{display:flex;gap:6px;margin-top:9px}
-.digits b{flex:1;min-width:0;height:48px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(180deg,var(--card-hi),var(--card));border:1px solid var(--line2);
-  border-bottom:2.5px solid var(--a1);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:900;color:var(--dtx);
-  box-shadow:0 4px 12px -8px rgba(0,0,0,.4)}
+.digits b{flex:1;min-width:0;height:48px;display:grid;place-items:center;border-radius:12px;background:var(--dbg);border:1px solid var(--dbd);
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:24px;font-weight:900;color:var(--dtx);
+  box-shadow:var(--dsh)}
 .digits b.sep{flex:0 0 auto;width:10px;background:transparent;border:0;box-shadow:none;color:var(--mute);font-size:20px}
 .code{display:block;margin-top:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;font-weight:900;letter-spacing:4px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -297,10 +326,14 @@ button{font-family:inherit;color:inherit}
 .seg button{border:0;background:transparent;border-radius:10px;padding:10px 6px;font-size:13px;font-weight:800;color:var(--sub);cursor:pointer;
   display:flex;align-items:center;justify-content:center;gap:6px;transition:all .2s}
 .seg button.on{background:var(--grad);color:var(--ontx);box-shadow:0 6px 16px -8px var(--a1)}
-.pals{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.pals{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.pal .pv{width:100%;height:74px;border-radius:12px;position:relative;overflow:hidden;border:1px solid rgba(127,127,127,.25);display:flex;flex-direction:column;justify-content:flex-end;gap:5px;padding:8px}
+.pal .pv u{display:block;height:9px;width:62%;border-radius:6px}
+.pal .pv s{display:flex;gap:4px}
+.pal .pv s em{flex:1;height:18px;border-radius:5px}
 .pal{border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;
   font-size:12px;font-weight:800;color:var(--sub);transition:all .2s}
-.pal i{width:34px;height:34px;border-radius:50%;box-shadow:0 4px 14px -4px rgba(0,0,0,.4)}
+
 .pal.on{border-color:var(--a1);color:var(--tx);box-shadow:var(--ring)}
 .vol{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px}
 .vbtn{width:38px;height:38px;flex:none;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-size:20px;font-weight:900;cursor:pointer;display:grid;place-items:center}
@@ -329,7 +362,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .rg .rt i{font-style:normal;font-size:12.5px;line-height:1}
 .rg .rc{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;padding:3px 7px;border-radius:999px;background:var(--line);color:var(--sub)}
 .rg .rc:empty,.rg .rc.no{display:none}
-.rg.cal,.rg[data-r=live]{padding-right:12px}
+.rg.rg-date,.rg[data-r=live]{padding-right:12px}
 .rg.on{background:var(--grad);border-color:transparent;color:var(--ontx);box-shadow:0 8px 20px -10px var(--a2)}
 .rg.on .rc{background:rgba(255,255,255,.28);color:var(--ontx)}
 .rg.on::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);background-size:250% 100%;animation:sheen 2.8s ease-in-out infinite}
@@ -413,7 +446,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <button class="rg" data-r="3d"><span class="rt"><i>📆</i><span data-i="r3d">৩ দিন</span></span><span class="rc" id="rc_3d"></span></button>
     <button class="rg" data-r="7d"><span class="rt"><i>🗓️</i><span data-i="r7d">৭ দিন</span></span><span class="rc" id="rc_7d"></span></button>
     <button class="rg" data-r="all"><span class="rt"><i>👑</i><span data-i="rAll">লাইফটাইম</span></span><span class="rc" id="rc_all"></span></button>
-    <button class="rg cal" data-r="date"><span class="rt"><i>📅</i><span data-i="rDate">তারিখ</span></span><span class="rc no" id="rc_date"></span></button>
+    <button class="rg rg-date" data-r="date"><span class="rt"><i>📅</i><span data-i="rDate">তারিখ</span></span><span class="rc no" id="rc_date"></span></button>
   </div>
 
   <div class="hint" id="hint"><span>🔔</span><div data-i="hint">নতুন OTP-এর শব্দ পেতে এখানে একবার ট্যাপ করুন</div></div>
@@ -586,7 +619,7 @@ const L = {
     soundTitle:'সাউন্ড সেটিংস', soundSub:'নতুন OTP আসলে শব্দ ও ভাইব্রেশন', otpSound:'OTP সাউন্ড',
     otpSoundD:'নতুন OTP আসলে শব্দ বাজবে', volume:'ভলিউম', tone:'সাউন্ড টোন', vib:'ভাইব্রেশন',
     vibD:'নতুন OTP আসলে ফোন কাঁপবে', test:'▶ সাউন্ড টেস্ট করুন',
-    pal:{gold:'সোনালি',aurora:'অরোরা',ocean:'সমুদ্র',sunset:'সূর্যাস্ত',emerald:'পান্না',rose:'গোলাপ'},
+    pal:{gold:'মিডনাইট গোল্ড',neon:'নিয়ন সাইবার',emerald:'রয়্যাল এমারেল্ড',white:'ক্লিন হোয়াইট'},
     rLive:'লাইভ ২৪ঘ.', rToday:'আজ', rYday:'গতকাল', r3d:'৩ দিন', r7d:'৭ দিন', rAll:'লাইফটাইম', rDate:'তারিখ', hist:'HISTORY',
     tl:{today:'আজকের OTP', yday:'গতকালের OTP', '3d':'শেষ ৩ দিনের OTP', '7d':'শেষ ৭ দিনের OTP', all:'সারাজীবনের OTP', date:'বাছাই করা দিনের OTP'},
     sEarn:'আয়', sDays:'দিন', more:'আরও দেখুন', loadingMore:'লোড হচ্ছে…', emptyR:'এই সময়ে কোনো OTP নেই।',
@@ -622,7 +655,7 @@ const L = {
     soundTitle:'Sound settings', soundSub:'Sound and vibration for new OTPs', otpSound:'OTP sound',
     otpSoundD:'Play a sound when a new OTP arrives', volume:'Volume', tone:'Sound tone', vib:'Vibration',
     vibD:'Vibrate when a new OTP arrives', test:'▶ Test sound',
-    pal:{gold:'Gold',aurora:'Aurora',ocean:'Ocean',sunset:'Sunset',emerald:'Emerald',rose:'Rose'},
+    pal:{gold:'Midnight Gold',neon:'Neon Cyber',emerald:'Royal Emerald',white:'Clean White'},
     rLive:'Live 24h', rToday:'Today', rYday:'Yesterday', r3d:'3 Days', r7d:'7 Days', rAll:'Lifetime', rDate:'Date', hist:'HISTORY',
     tl:{today:"Today's OTPs", yday:"Yesterday's OTPs", '3d':'OTPs · last 3 days', '7d':'OTPs · last 7 days', all:'Lifetime OTPs', date:'OTPs · selected dates'},
     sEarn:'Earned', sDays:'Days', more:'Load more', loadingMore:'Loading…', emptyR:'No OTP in this period.',
@@ -673,16 +706,14 @@ function haptic(kind){
 }
 
 /* ======================= APPEARANCE ======================= */
-const PALETTES = {
-  gold:   ['#e8c468','#c9962f','#fbe7a6'],
-  aurora: ['#7c5cff','#22d3ee','#f472b6'],
-  ocean:  ['#3b82f6','#06b6d4','#818cf8'],
-  sunset: ['#f97316','#f43f5e','#facc15'],
-  emerald:['#10b981','#22d3ee','#a3e635'],
-  rose:   ['#ec4899','#a855f7','#fb7185']
+const THEMES = {   // [ব্যাকগ্রাউন্ড, কার্ড, রং ১, রং ২, OTP এর ঘর, লেখা]
+  gold:   ['#07070a','#17150f','#fbe7a6','#c9962f','#1c1a13','#f9e29c'],
+  neon:   ['#03060a','#06181a','#00ffc6','#00b3ff','#020d0d','#00ffc6'],
+  emerald:['#041410','#0e3328','#a7f3d0','#047857','#082a21','#d1fae5'],
+  white:  ['#f2f4f8','#ffffff','#0f172a','#334155','#ffffff','#0f172a']
 };
 let MODE = store.get('mode','auto');            // auto | dark | light
-let PAL  = store.get('pal2','gold'); if(!PALETTES[PAL]) PAL='gold';
+let PAL  = store.get('dark3','gold'); if(!THEMES[PAL] || PAL==='white') PAL='gold';   // যে ডার্ক থিম বাছাই করা
 
 function rgba(hex,a){ const n=parseInt(hex.slice(1),16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; }
 function isLight(){
@@ -691,31 +722,25 @@ function isLight(){
   return inTg ? tg.colorScheme==='light' : !!(window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
 }
 function applyLook(){
-  const light=isLight(), p=PALETTES[PAL], r=document.documentElement;
-  r.setAttribute('data-mode', light?'light':'dark');
-  r.style.setProperty('--a1',p[0]); r.style.setProperty('--a2',p[1]); r.style.setProperty('--a3',p[2]);
-  const gold=PAL==='gold';
-  r.style.setProperty('--blob1',rgba(p[0], light?.10:(gold?.16:.30)));
-  r.style.setProperty('--blob2',rgba(p[1], light?.06:(gold?.10:.20)));
-  r.style.setProperty('--blob3',rgba(p[2], light?.05:(gold?.08:.14)));
-  if(!light){ r.style.setProperty('--grad', gold ? 'linear-gradient(135deg,'+p[2]+','+p[0]+' 45%,'+p[1]+')' : 'linear-gradient(135deg,'+p[0]+','+p[1]+')');
-    r.style.setProperty('--ontx', gold ? '#241800' : '#fff'); r.style.setProperty('--dtx', gold ? '#f9e29c' : '#f6f1e4'); }
-  else { r.style.removeProperty('--grad'); r.style.removeProperty('--ontx'); r.style.removeProperty('--dtx'); }
-  const bg = light ? '#f2f4f8' : '#07070a';
+  const light=isLight(), th=light?'white':PAL, r=document.documentElement;
+  r.setAttribute('data-mode', light?'light':'dark'); r.setAttribute('data-theme', th);
+  const bg = THEMES[th][0];
   document.querySelector('meta[name=theme-color]').setAttribute('content',bg);
   try{ if(inTg){ tg.setHeaderColor && tg.setHeaderColor(bg); tg.setBackgroundColor && tg.setBackgroundColor(bg); tg.setBottomBarColor && tg.setBottomBarColor(bg); } }catch(e){}
   const ic={auto:'✨',dark:'🌙',light:'☀️'};
   $('tModeIc').textContent=ic[MODE]; $('tModeTxt').textContent=t(MODE);
   document.querySelectorAll('#segMode button').forEach(b=>b.classList.toggle('on',b.dataset.v===MODE));
-  document.querySelectorAll('.pal').forEach(b=>b.classList.toggle('on',b.dataset.p===PAL));
+  document.querySelectorAll('.pal').forEach(b=>b.classList.toggle('on',b.dataset.p===th));
 }
 inTg && tg.onEvent && tg.onEvent('themeChanged',()=>{ if(MODE==='auto') applyLook(); });
 window.matchMedia && matchMedia('(prefers-color-scheme: light)').addEventListener && matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{ if(MODE==='auto') applyLook(); });
 
 function buildPalettes(){
-  $('pals').innerHTML = Object.keys(PALETTES).map(k=>{
-    const p=PALETTES[k];
-    return `<button class="pal" data-p="${k}"><i style="background:conic-gradient(${p[0]},${p[1]},${p[2]},${p[0]})"></i>${t('pal')[k]}</button>`;
+  $('pals').innerHTML = Object.keys(THEMES).map(k=>{
+    const p=THEMES[k];
+    return `<button class="pal" data-p="${k}"><span class="pv" style="background:radial-gradient(80% 70% at 90% 0%,${p[2]}33,transparent 70%),${p[0]}">
+      <u style="background:linear-gradient(90deg,${p[2]},${p[3]})"></u>
+      <s>${'<em style="background:'+p[4]+';border:1px solid '+p[2]+'55;box-shadow:inset 0 -2px 0 '+p[2]+'"></em>'.repeat(4)}</s></span>${t('pal')[k]}</button>`;
   }).join('');
 }
 
@@ -886,7 +911,9 @@ function setMode(m, announce){
 }
 $('tMode').addEventListener('click',()=>{ const o=['auto','dark','light']; setMode(o[(o.indexOf(MODE)+1)%3],true); });
 $('segMode').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b) setMode(b.dataset.v,false); });
-$('pals').addEventListener('click',e=>{ const b=e.target.closest('.pal'); if(!b) return; PAL=b.dataset.p; store.set('pal2',PAL); applyLook(); haptic('select'); });
+$('pals').addEventListener('click',e=>{ const b=e.target.closest('.pal'); if(!b) return; const k=b.dataset.p;
+  if(k==='white'){ MODE='light'; } else { PAL=k; store.set('dark3',PAL); MODE='dark'; }
+  store.set('mode',MODE); applyLook(); haptic('select'); });
 $('tTheme').addEventListener('click',()=>openSheet('secTheme'));
 $('tSound').addEventListener('click',()=>{ Sound.unlock(); updateSoundUI(); openSheet('secSound'); });
 
