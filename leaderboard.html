@@ -281,6 +281,8 @@ textarea.in{min-height:74px;resize:vertical}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}
 .seg button{padding:9px 2px;border-radius:10px;font:700 13px var(--fm);color:var(--sub)}
 .seg button.on{background:linear-gradient(140deg,var(--ac2),var(--ac));color:#fff;box-shadow:0 8px 16px -10px var(--ac)}
+.f .seg[data-k="mask"] button{font-family:'Hind Siliguri',var(--fb);font-size:12.5px}
+.mask-demo{margin-top:9px;padding:9px 12px;border-radius:11px;background:var(--panel2);border:1px dashed var(--line2);font-size:12.5px;font-weight:700;color:var(--sub)}
 .sw{display:flex;gap:12px;flex-wrap:wrap}
 .sw button{width:36px;height:36px;border-radius:12px;border:3px solid transparent;box-shadow:inset 0 2px 0 rgba(255,255,255,.3);transition:transform .15s}
 .sw button.on{border-color:var(--tx);transform:scale(1.1)}
@@ -394,6 +396,9 @@ html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.
   <div class="f"><div class="lb row2"><span>লিডারবোর্ড চালু<small>বন্ধ করলে মেম্বাররা নিচের মেসেজ দেখবে</small></span><button class="tg" id="aEnabled"></button></div></div>
   <div class="f"><label>বন্ধ থাকলে মেসেজ</label><input class="in" id="aOffMsg" maxlength="200"></div>
   <div class="f"><label>টাইটেল (উপরে ছোট লেখা)</label><input class="in" id="aTitle" maxlength="40"></div>
+  <div class="f"><label>🙈 মেম্বারের নাম লুকানো<small>কেউ যেন পুরো নাম দেখে মেম্বার চুরি করতে না পারে</small></label><div class="seg" data-k="mask">
+    <button data-v="off">পুরো নাম</button><button data-v="light">হালকা · Ra*im</button><button data-v="strong">বেশি · R***m</button></div>
+    <div class="mask-demo" id="aMaskDemo"></div></div>
   <div class="f"><label>অটো রিফ্রেশ (সেকেন্ড)<small>যত কম, তত দ্রুত আপডেট — কিন্তু Firestore read বেশি খরচ হয়</small></label><div class="seg" data-k="refresh_sec">
     <button data-v="4">4</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="30">30</button><button data-v="60">60</button></div></div>
   <div class="f"><label>কতজন দেখাবে</label><div class="seg" data-k="list_limit">
@@ -782,6 +787,8 @@ function fillAdmin() {
   $('aNote').value = AS.note || '';
   $('aAccent').innerHTML = Object.entries(ACC).map(([k, c]) => `<button data-a="${k}" class="${AS.accent === k ? 'on' : ''}" style="background:${c}"></button>`).join('');
   $('aHidden').value = (AS.hidden || []).join('\n');
+  const demo = { off: 'Rahim Ahmed', light: 'Ra*im Ah*ed', strong: 'R***m A***d' };
+  $('aMaskDemo').textContent = 'লিডারবোর্ডে দেখাবে: ' + (demo[AS.mask || 'light'] || demo.light);
 }
 function readForm() {
   AS.off_msg = $('aOffMsg').value; AS.title = $('aTitle').value; AS.note = $('aNote').value;
@@ -797,7 +804,7 @@ $('admBtn').onclick = openAdmin;
 $('admSheet').addEventListener('click', e => {
   if (!AS) return;
   const sb = e.target.closest('.seg button'), ac = e.target.closest('[data-a]');
-  if (sb) { readForm(); AS[sb.parentElement.dataset.k] = Number(sb.dataset.v); fillAdmin(); haptic(); }
+  if (sb) { readForm(); const v = sb.dataset.v; AS[sb.parentElement.dataset.k] = /^\d+$/.test(v) ? Number(v) : v; fillAdmin(); haptic(); }
   else if (ac) { readForm(); AS.accent = ac.dataset.a; fillAdmin(); document.documentElement.dataset.accent = AS.accent; haptic(); }
   else if (e.target.id === 'aEnabled') { readForm(); AS.enabled = !AS.enabled; fillAdmin(); haptic(); }
   else if (e.target.id === 'aShowPrize') { readForm(); AS.show_prizes = !AS.show_prizes; fillAdmin(); haptic(); }
