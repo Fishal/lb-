@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#070a14">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://telegram.org; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src https://firestore.googleapis.com https:; base-uri 'none'; form-action 'none'">
 <title>View OTP</title>
 <script>
 window.addEventListener('error',function(e){
@@ -315,6 +315,56 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   box-shadow:0 10px 26px -10px var(--a1)}
 .big-btn:active{transform:scale(.98)}
 
+/* ======================= 📅 RANGE BAR ======================= */
+.rbar{padding:8px;margin-bottom:12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.rbar::-webkit-scrollbar{display:none}
+.rg{flex:none;scroll-snap-align:start;min-width:76px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 11px 7px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;transition:transform .15s,background .25s,border-color .25s;position:relative;overflow:hidden}
+.rg:active{transform:scale(.95)}
+.rg .rt{display:flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;white-space:nowrap}
+.rg .rt i{font-style:normal;font-size:14px}
+.rg .rc{font-size:11px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rg.on{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 10px 24px -12px var(--a1)}
+.rg.on .rc{color:rgba(255,255,255,.85)}
+.rg.on::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:250% 100%;animation:sheen 2.6s ease-in-out infinite}
+.rg.cal{min-width:auto}
+.earn{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:5px 10px;border-radius:10px;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums;
+  color:#f5c542;background:rgba(245,197,66,.12);border:1px solid rgba(245,197,66,.28)}
+:root[data-mode="light"] .earn{color:#a16207;background:rgba(234,179,8,.12)}
+.hist{display:none;font-size:10.5px;font-weight:900;letter-spacing:.7px;color:#fff;background:var(--grad);padding:5px 9px;border-radius:999px}
+.amt{margin-top:4px;font-size:11px;font-weight:900;color:#f5c542;font-variant-numeric:tabular-nums}
+:root[data-mode="light"] .amt{color:#a16207}
+.more{display:none;width:100%;margin-top:12px;border:1px solid var(--line2);background:var(--card);border-radius:16px;padding:13px;font-size:14px;font-weight:900;color:var(--tx);cursor:pointer}
+.more.on{display:block}
+.more:active{transform:scale(.98)}
+/* ======================= 📅 CALENDAR ======================= */
+.cal{margin-top:14px;padding:12px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-h b{font-size:16px;font-weight:900}
+.cnav{width:38px;height:38px;border-radius:12px;border:1px solid var(--line2);background:var(--card-hi);font-size:20px;font-weight:900;cursor:pointer;display:grid;place-items:center}
+.cnav:active{transform:scale(.92)}
+.cnav:disabled{opacity:.3}
+.cal-w,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal-w span{text-align:center;font-size:10.5px;font-weight:900;color:var(--mute);padding:2px 0 6px;text-transform:uppercase}
+.cd{position:relative;aspect-ratio:1/1.05;border-radius:12px;border:1px solid transparent;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:14px;font-weight:900;color:var(--tx);transition:transform .12s,background .2s}
+.cd:active{transform:scale(.9)}
+.cd small{font-size:9.5px;font-weight:900;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1}
+.cd.has{background:color-mix(in srgb,var(--a1) calc(var(--h,0)*1%),var(--card-hi));border-color:var(--line)}
+.cd.empty{cursor:default;opacity:0}
+.cd.fut{opacity:.25;cursor:default}
+.cd.today{box-shadow:inset 0 0 0 2px var(--a2)}
+.cd.inr{background:color-mix(in srgb,var(--a1) 22%,var(--card-hi));border-radius:8px}
+.cd.sel{background:var(--grad)!important;color:#fff;box-shadow:0 8px 18px -8px var(--a1)}
+.cd.sel small{color:rgba(255,255,255,.85)}
+.cal-sel{margin-top:12px;padding:11px 13px;border-radius:14px;background:var(--card);border:1px dashed var(--line2);font-size:13px;font-weight:800;color:var(--sub);text-align:center}
+.cal-sel b{color:var(--tx)}
+.cal-act{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:4px}
+.cal-act .tool{height:auto;margin-top:16px;border-radius:16px;font-size:14px}
+.cal-q{display:flex;gap:6px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+.cal-q::-webkit-scrollbar{display:none}
+.cal-q button{flex:none;border:1px solid var(--line2);background:var(--card);color:var(--sub);font-size:12px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer}
+.cal-q button:active{transform:scale(.94)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
 </style>
@@ -351,6 +401,16 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     </div>
   </div>
 
+  <div class="rbar glass" id="rbar">
+    <button class="rg on" data-r="live"><span class="rt"><i>⚡</i><span data-i="rLive">Live 24h</span></span><span class="rc" id="rc_live">LIVE</span></button>
+    <button class="rg" data-r="today"><span class="rt"><i>☀️</i><span data-i="rToday">আজ</span></span><span class="rc" id="rc_today">—</span></button>
+    <button class="rg" data-r="yday"><span class="rt"><i>🌙</i><span data-i="rYday">গতকাল</span></span><span class="rc" id="rc_yday">—</span></button>
+    <button class="rg" data-r="3d"><span class="rt"><i>📆</i><span data-i="r3d">৩ দিন</span></span><span class="rc" id="rc_3d">—</span></button>
+    <button class="rg" data-r="7d"><span class="rt"><i>🗓️</i><span data-i="r7d">৭ দিন</span></span><span class="rc" id="rc_7d">—</span></button>
+    <button class="rg" data-r="all"><span class="rt"><i>👑</i><span data-i="rAll">লাইফটাইম</span></span><span class="rc" id="rc_all">—</span></button>
+    <button class="rg cal" data-r="date"><span class="rt"><i>📅</i><span data-i="rDate">তারিখ</span></span><span class="rc" id="rc_date">—</span></button>
+  </div>
+
   <div class="hint" id="hint"><span>🔔</span><div data-i="hint">নতুন OTP-এর শব্দ পেতে এখানে একবার ট্যাপ করুন</div></div>
 
   <!-- ===== Stats ===== -->
@@ -358,7 +418,8 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
     <div class="srow">
       <div>
         <div class="lbl" data-i="total">শেষ ২৪ ঘণ্টার OTP</div>
-        <div class="big"><b id="tot">0</b><span class="live" id="live"><i></i><em id="liveTxt" style="font-style:normal">LIVE</em></span></div>
+        <div class="big"><b id="tot">0</b><span class="live" id="live"><i></i><em id="liveTxt" style="font-style:normal">LIVE</em></span><span class="hist" id="hist" data-i="hist">HISTORY</span></div>
+        <div class="earn" id="earn">💰 ৳0.00</div>
         <div class="upd" id="upd"></div>
       </div>
       <button class="rf" id="rf">
@@ -382,6 +443,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   <div class="sect"><span data-i="recent">সাম্প্রতিক OTP</span><b id="secCount">0</b></div>
   <div id="list"></div>
   <div id="state"></div>
+  <button class="more" id="more" data-i="more">আরও দেখুন</button>
 </div>
 
 <!-- ===== Settings sheet ===== -->
@@ -414,6 +476,20 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
       <div class="pals" id="pals"></div>
     </div>
     <button class="big-btn" id="doneTheme" data-i="done">ঠিক আছে</button>
+  </div>
+
+  <!-- 📅 Calendar -->
+  <div class="sec" id="secCal">
+    <div class="sh-title">📅 <span data-i="calTitle">তারিখ বাছাই</span></div>
+    <div class="sh-sub" data-i="calSub">একটা দিন ট্যাপ করুন — অথবা শুরু আর শেষের দিন</div>
+    <div class="cal-q" id="calQ"></div>
+    <div class="cal">
+      <div class="cal-h"><button class="cnav" id="calPrev" aria-label="Previous">‹</button><b id="calMonth"></b><button class="cnav" id="calNext" aria-label="Next">›</button></div>
+      <div class="cal-w" id="calW"></div>
+      <div class="cal-g" id="calG"></div>
+    </div>
+    <div class="cal-sel" id="calSel"></div>
+    <div class="cal-act"><button class="tool" id="calClear" data-i="calClear">মুছুন</button><button class="big-btn" id="calGo" data-i="calGo">OTP দেখুন</button></div>
   </div>
 
   <!-- Sound -->
@@ -505,7 +581,17 @@ const L = {
     soundTitle:'সাউন্ড সেটিংস', soundSub:'নতুন OTP আসলে শব্দ ও ভাইব্রেশন', otpSound:'OTP সাউন্ড',
     otpSoundD:'নতুন OTP আসলে শব্দ বাজবে', volume:'ভলিউম', tone:'সাউন্ড টোন', vib:'ভাইব্রেশন',
     vibD:'নতুন OTP আসলে ফোন কাঁপবে', test:'▶ সাউন্ড টেস্ট করুন',
-    pal:{aurora:'অরোরা',ocean:'সমুদ্র',sunset:'সূর্যাস্ত',emerald:'পান্না',rose:'গোলাপ',gold:'সোনালি'}
+    pal:{aurora:'অরোরা',ocean:'সমুদ্র',sunset:'সূর্যাস্ত',emerald:'পান্না',rose:'গোলাপ',gold:'সোনালি'},
+    rLive:'লাইভ ২৪ঘ.', rToday:'আজ', rYday:'গতকাল', r3d:'৩ দিন', r7d:'৭ দিন', rAll:'লাইফটাইম', rDate:'তারিখ', hist:'HISTORY',
+    tl:{today:'আজকের OTP', yday:'গতকালের OTP', '3d':'শেষ ৩ দিনের OTP', '7d':'শেষ ৭ দিনের OTP', all:'সারাজীবনের OTP', date:'বাছাই করা দিনের OTP'},
+    sEarn:'আয়', sDays:'দিন', more:'আরও দেখুন', loadingMore:'লোড হচ্ছে…', emptyR:'এই সময়ে কোনো OTP নেই।',
+    noApi:'পুরোনো OTP দেখতে বট থেকে আবার খুলুন।', apiErr:'সার্ভার থেকে আনা যায়নি, আবার চেষ্টা করুন।',
+    calTitle:'তারিখ বাছাই', calSub:'একটা দিন ট্যাপ করুন — অথবা শুরু আর শেষের দিন', calClear:'মুছুন', calGo:'OTP দেখুন',
+    calPick:'একটা দিন বাছাই করুন', calOne:'{d}', calRange:'{a} → {b}', calInfo:'{n} OTP · {m}',
+    wd:['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র'],
+    mo:['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'],
+    moS:['জানু','ফেব্রু','মার্চ','এপ্রি','মে','জুন','জুলা','আগ','সেপ্টে','অক্টো','নভে','ডিসে'],
+    qThisM:'এই মাস', qLastM:'গত মাস', q30:'শেষ ৩০ দিন'
   },
   en:{
     blockTitle:'Access denied', blockMsg:'This page can only be opened from inside the Telegram bot.',
@@ -531,7 +617,17 @@ const L = {
     soundTitle:'Sound settings', soundSub:'Sound and vibration for new OTPs', otpSound:'OTP sound',
     otpSoundD:'Play a sound when a new OTP arrives', volume:'Volume', tone:'Sound tone', vib:'Vibration',
     vibD:'Vibrate when a new OTP arrives', test:'▶ Test sound',
-    pal:{aurora:'Aurora',ocean:'Ocean',sunset:'Sunset',emerald:'Emerald',rose:'Rose',gold:'Gold'}
+    pal:{aurora:'Aurora',ocean:'Ocean',sunset:'Sunset',emerald:'Emerald',rose:'Rose',gold:'Gold'},
+    rLive:'Live 24h', rToday:'Today', rYday:'Yesterday', r3d:'3 Days', r7d:'7 Days', rAll:'Lifetime', rDate:'Date', hist:'HISTORY',
+    tl:{today:"Today's OTPs", yday:"Yesterday's OTPs", '3d':'OTPs · last 3 days', '7d':'OTPs · last 7 days', all:'Lifetime OTPs', date:'OTPs · selected dates'},
+    sEarn:'Earned', sDays:'Days', more:'Load more', loadingMore:'Loading…', emptyR:'No OTP in this period.',
+    noApi:'Open again from the bot to see older OTPs.', apiErr:"Couldn't load from server, try again.",
+    calTitle:'Pick a date', calSub:'Tap a day — or a start and an end day', calClear:'Clear', calGo:'Show OTPs',
+    calPick:'Pick a day', calOne:'{d}', calRange:'{a} → {b}', calInfo:'{n} OTP · {m}',
+    wd:['Sat','Sun','Mon','Tue','Wed','Thu','Fri'],
+    mo:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    moS:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+    qThisM:'This month', qLastM:'Last month', q30:'Last 30 days'
   }
 };
 let LANG = store.get('lang','bn'); if(!L[LANG]) LANG='bn';
@@ -625,6 +721,7 @@ function applyLang(){
   // কার্ডের লেখা
   document.querySelectorAll('.cp-t').forEach(el=>{ el.textContent=t('copy'); });
   document.querySelectorAll('.ol').forEach(el=>{ el.textContent=t('otp'); });
+  if(typeof setRangeUI==='function' && typeof RANGE!=='undefined'){ setRangeUI(); updRangeCounts(); }
   if(items.length || first===false){ renderChips(); render(); }
   tick(); setLive(liveState);
 }
@@ -817,10 +914,18 @@ function agoShort(ts){
   if(s<3600) return t('sMin',{n:dig(Math.floor(s/60))});
   return t('sHr',{n:dig(Math.floor(s/3600))});
 }
+/* বাংলাদেশ সময় (UTC+6) */
+const BD=21600;
+const ymdOf=ts=>new Date((ts+BD)*1000).toISOString().slice(0,10).replace(/-/g,'');
+const todayYmd=()=>ymdOf(nowSec());
+function ymdAdd(y,n){ const d=new Date(Date.UTC(+y.slice(0,4),+y.slice(4,6)-1,+y.slice(6,8))+n*864e5); return d.toISOString().slice(0,10).replace(/-/g,''); }
+function ymdNice(y){ return dig(+y.slice(6,8))+' '+t('moS')[+y.slice(4,6)-1]+(y.slice(0,4)!==todayYmd().slice(0,4)?' '+dig(y.slice(0,4)):''); }
 function clock(ts){
-  const d=new Date(ts*1000); let h=d.getHours(); const m=String(d.getMinutes()).padStart(2,'0'); const ap=h>=12?'PM':'AM'; h=h%12||12;
-  return dig(h+':'+m)+' '+ap;
+  const d=new Date((ts+BD)*1000); let h=d.getUTCHours(); const m=String(d.getUTCMinutes()).padStart(2,'0'); const ap=h>=12?'PM':'AM'; h=h%12||12;
+  const y=ymdOf(ts);
+  return (y!==todayYmd()?ymdNice(y)+' · ':'')+dig(h+':'+m)+' '+ap;
 }
+const tk=a=>'৳'+dig(Number(a||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}));
 function prettyNum(n){
   const s=String(n).replace(/\D/g,'');
   return esc(s);
@@ -861,6 +966,7 @@ function makeCard(i){
       <div class="when">
         <div class="ago">${IC_CLOCK}<span class="ago-t" data-ts="${Number(i.ts)||0}"></span></div>
         <div class="ts" data-ts="${Number(i.ts)||0}"></div>
+        ${Number(i.amount)>0?`<div class="amt">+${tk(i.amount)}</div>`:''}
       </div>
     </div>
     <button type="button" class="num" data-c="${esc(i.number)}">
@@ -877,19 +983,24 @@ function makeCard(i){
 }
 
 function filtered(){
-  const since=nowSec()-86400, q=$('q').value.toLowerCase().trim();
+  const since=RANGE==='live'?nowSec()-86400:0, q=$('q').value.toLowerCase().trim();
   return items.filter(i=>i.ts>=since && (svcFilter==='all'||i.service===svcFilter)
     && (!q || (i.number+' '+i.service+' '+i.country+' '+i.otp).toLowerCase().includes(q)));
 }
 function renderChips(){
-  const since=nowSec()-86400, cnt={}; let all=0;
+  const since=RANGE==='live'?nowSec()-86400:0, cnt={}; let all=0;
   items.forEach(i=>{ if(i.ts>=since){ all++; cnt[i.service]=(cnt[i.service]||0)+1; } });
   const svcs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
   if(svcFilter!=='all' && !cnt[svcFilter]) svcFilter='all';
   // mini stats
-  $('sHour').textContent=dig(items.filter(i=>i.ts>=nowSec()-3600).length);
+  if(RANGE==='live'){
+    $('sHour').textContent=dig(items.filter(i=>i.ts>=nowSec()-3600).length);
+    $('sLast').textContent=items.length ? agoShort(items[0].ts) : '—';
+  } else {
+    $('sHour').textContent=tk(rInfo.amount);
+    $('sLast').textContent=dig(rInfo.days);
+  }
   $('sSvc').textContent=dig(svcs.length);
-  $('sLast').textContent=items.length ? agoShort(items[0].ts) : '—';
   const box=$('chips');
   if(svcs.length<2){ box.innerHTML=''; box.style.display='none'; return; }
   box.style.display='flex';
@@ -909,7 +1020,7 @@ function animateTotal(n){
 let stateKind='';
 function showState(kind){
   stateKind=kind;
-  const ic={empty:'📭',nomatch:'🔍',nosync:'📭',rules:'⛔',net:'📡'};
+  const ic={empty:'📭',emptyR:'🗓️',nomatch:'🔍',nosync:'📭',rules:'⛔',net:'📡',noApi:'🔗',apiErr:'📡'};
   $('state').innerHTML = kind ? `<div class="state"><b>${ic[kind]}</b>${t(kind)}</div>` : '';
 }
 
@@ -917,9 +1028,13 @@ let firstPaint=true;
 function render(){
   if(locked) return;
   if(stateKind==='nosync'||stateKind==='rules'||stateKind==='net'){ if(!items.length){ showState(stateKind); return; } }
-  const f=filtered(); animateTotal(f.length); $('secCount').textContent=dig(f.length);
+  const f=filtered(), plain=!$('q').value.trim() && svcFilter==='all';
+  const totN = (RANGE!=='live' && plain) ? rInfo.total : f.length;
+  animateTotal(totN); $('secCount').textContent=dig(totN);
+  $('earn').textContent='💰 '+tk((RANGE!=='live' && plain) ? rInfo.amount : f.reduce((s,i)=>s+(Number(i.amount)||0),0));
+  $('more').classList.toggle('on', RANGE!=='live' && rInfo.more);
   const list=$('list');
-  if(!f.length){ els.forEach(el=>el.remove()); showState(items.length?'nomatch':'empty'); return; }
+  if(!f.length){ els.forEach(el=>el.remove()); showState(items.length?'nomatch':(RANGE==='live'?'empty':'emptyR')); return; }
   showState('');
   const keep=new Set(); let prev=null;
   f.forEach((i,n)=>{
@@ -940,7 +1055,7 @@ function tick(){
   document.querySelectorAll('.ago-t').forEach(el=>{ const ts=+el.dataset.ts; if(ts) el.textContent=ago(ts); });
   document.querySelectorAll('.ts[data-ts]').forEach(el=>{ const ts=+el.dataset.ts; if(ts) el.textContent=clock(ts); });
   $('upd').textContent = updated ? t('updated',{x:ago(updated)}) : (first ? t('loading') : '');
-  if(items.length) $('sLast').textContent=agoShort(items[0].ts);
+  if(items.length && RANGE==='live') $('sLast').textContent=agoShort(items[0].ts);
   fresh.forEach((v,k)=>{ if(Date.now()-v>=FRESH_MS){ fresh.delete(k); const el=els.get(k); el && el.classList.remove('fresh'); } });
 }
 function setLive(s){
@@ -951,14 +1066,17 @@ function setLive(s){
 }
 
 function applyData(arr, upd, photo){
-  arr=(Array.isArray(arr)?arr:[]).filter(i=>i && i.otp!=null && i.ts).map(i=>({
-    number:String(i.number||''), service:String(i.service||'Unknown'), otp:String(i.otp), ts:Number(i.ts)||0,
-    flag:i.flag||'🌐', cc:i.cc||null, country:String(i.country||'Unknown')
-  })).sort((a,b)=>b.ts-a.ts);
+  arr=normItems(arr);
   const newOnes = first ? [] : arr.filter(i=>!seen.has(keyOf(i)) && i.ts>=nowSec()-900);
   arr.forEach(i=>seen.add(keyOf(i)));
   updated=upd||updated;
   if(photo!==undefined) setPfp(photo);
+  liveItems=arr;
+  if(RANGE!=='live'){   // পুরোনো দিন দেখছে — লিস্ট বদলাবে না, শুধু নতুন OTP এর শব্দ / টোস্ট
+    if(newOnes.length){ Sound.play(); if(Sound.vib) haptic('new'); const n=newOnes[0];
+      toast(newOnes.length>1 ? t('tNewMany',{n:dig(newOnes.length)}) : t('tNew',{s:n.service,o:n.otp}),'ok'); sumAt=0; }
+    first=false; tick(); return;
+  }
   const sig=arr.map(keyOf).join(','), changed=sig!==lastSig;
   items=arr; lastSig=sig; stateKind='';
   if(changed){ const live=new Set(arr.map(keyOf)); els.forEach((el,k)=>{ if(!live.has(k)){ el.remove(); els.delete(k); } }); }
@@ -972,6 +1090,118 @@ function applyData(arr, upd, photo){
   }
   first=false;
 }
+
+function normItems(arr){
+  return (Array.isArray(arr)?arr:[]).filter(i=>i && i.otp!=null && i.ts).map(i=>({
+    number:String(i.number||''), service:String(i.service||'Unknown'), otp:String(i.otp), ts:Number(i.ts)||0, amount:Number(i.amount)||0,
+    flag:i.flag||'🌐', cc:i.cc||null, country:String(i.country||'Unknown')
+  })).sort((a,b)=>b.ts-a.ts);
+}
+
+/* ======================= 📅 RANGES (সার্ভারের LIFETIME থেকে) ======================= */
+const API = LOGO_DIR ? LOGO_DIR+'view_api.php' : '';
+let RANGE='live', liveItems=[], UID = me ? String(me.id) : '', SUM=null, sumAt=0, rInfo={total:0,amount:0,days:0,more:false,next:0}, rFrom='', rTo='', rSeq=0;
+function rangeDates(r){
+  const T=todayYmd();
+  return {today:[T,T], yday:[ymdAdd(T,-1),ymdAdd(T,-1)], '3d':[ymdAdd(T,-2),T], '7d':[ymdAdd(T,-6),T], all:['00000000',T], date:[rFrom||T,rTo||rFrom||T]}[r];
+}
+function sumRange(a,b){ let n=0,m=0,d=0; if(SUM&&SUM.d) for(const k in SUM.d){ if(k>=a&&k<=b){ n+=+SUM.d[k][0]||0; m+=+SUM.d[k][1]||0; if(+SUM.d[k][0]>0) d++; } } return {n,m,d}; }
+async function api(params){
+  if(!API || !UID) throw new Error('noApi');
+  const u=API+'?'+new URLSearchParams(Object.assign({id:UID,k:KEY},params)).toString()+'&_='+Date.now();
+  const r=await fetch(u,{cache:'no-store'}); const j=await r.json().catch(()=>null);
+  if(!r.ok || !j || !j.ok) throw new Error('apiErr');
+  return j;
+}
+async function loadSum(force){
+  if(!force && SUM && Date.now()-sumAt<60000) return SUM;
+  try{ SUM=await api({a:'sum'}); sumAt=Date.now(); updRangeCounts(); }catch(e){}
+  return SUM;
+}
+function updRangeCounts(){
+  if(!SUM) return;
+  ['today','yday','3d','7d','all'].forEach(r=>{ const [a,b]=rangeDates(r); $('rc_'+r).textContent=dig(sumRange(a,b).n)+' OTP'; });
+  $('rc_date').textContent = rFrom ? (rFrom===rTo||!rTo ? ymdNice(rFrom) : ymdNice(rFrom)+'…') : '—';
+}
+function setRangeUI(){
+  document.querySelectorAll('#rbar .rg').forEach(b=>b.classList.toggle('on',b.dataset.r===RANGE));
+  const lbl=document.querySelector('.stats .lbl');
+  lbl.textContent = RANGE==='live' ? t('total') : t('tl')[RANGE];
+  $('live').style.display = RANGE==='live' ? '' : 'none'; $('hist').style.display = RANGE==='live' ? 'none' : 'inline-block';
+  const m=document.querySelectorAll('.mini span');
+  m[0].textContent = RANGE==='live' ? t('sHour') : t('sEarn'); m[2].textContent = RANGE==='live' ? t('sLast') : t('sDays');
+  const on=document.querySelector('#rbar .rg.on'); on && on.scrollIntoView && on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+}
+function clearCards(){ els.forEach(el=>el.remove()); els.clear(); firstPaint=true; }
+async function setRange(r){
+  if(r==='date' && !rFrom){ openCal(); return; }
+  RANGE=r; svcFilter='all'; haptic('select'); setRangeUI(); clearCards();
+  if(r==='live'){ items=liveItems; lastSig=''; stateKind=''; renderChips(); render(); tick(); return; }
+  const seq=++rSeq; items=[]; showState(''); $('list').innerHTML='<div class="sk"></div><div class="sk"></div>'; $('more').classList.remove('on');
+  const [a,b]=rangeDates(r);
+  try{
+    loadSum();
+    const j=await api({a:'list',from:a,to:b,off:0});
+    if(seq!==rSeq) return;
+    $('list').innerHTML='';
+    rInfo={total:j.total,amount:j.amount,days:j.days,more:j.more,next:j.next,from:a,to:b};
+    items=normItems(j.items); renderChips(); render(); tick();
+  }catch(e){
+    if(seq!==rSeq) return;
+    $('list').innerHTML=''; items=[]; rInfo={total:0,amount:0,days:0,more:false,next:0};
+    renderChips(); render(); showState(e.message==='noApi'?'noApi':'apiErr');
+  }
+}
+async function loadMore(){
+  const b=$('more'); if(b.disabled) return; b.disabled=true; b.textContent=t('loadingMore');
+  try{
+    const j=await api({a:'list',from:rInfo.from,to:rInfo.to,off:rInfo.next});
+    rInfo.more=j.more; rInfo.next=j.next;
+    const have=new Set(items.map(keyOf));
+    items=items.concat(normItems(j.items).filter(i=>!have.has(keyOf(i)))); renderChips(); render(); tick();
+  }catch(e){ toast(t('apiErr')); }
+  finally{ b.disabled=false; b.textContent=t('more'); }
+}
+$('rbar').addEventListener('click',e=>{ const b=e.target.closest('.rg'); if(!b) return; if(b.dataset.r==='date'){ openCal(); return; } if(b.dataset.r!==RANGE) setRange(b.dataset.r); });
+$('more').addEventListener('click',loadMore);
+
+/* ---- 📅 ক্যালেন্ডার ---- */
+let calY=0, calM=0, pickA='', pickB='';
+function openCal(){
+  const T=todayYmd(), base=rFrom||T; calY=+base.slice(0,4); calM=+base.slice(4,6)-1; pickA=rFrom; pickB=rTo!==rFrom?rTo:'';
+  openSheet('secCal'); loadSum().then(drawCal); drawCal();
+}
+function drawCal(){
+  const T=todayYmd(), first=new Date(Date.UTC(calY,calM,1)), days=new Date(Date.UTC(calY,calM+1,0)).getUTCDate();
+  $('calMonth').textContent=t('mo')[calM]+' '+dig(calY);
+  $('calW').innerHTML=t('wd').map(w=>`<span>${w}</span>`).join('');
+  const lead=(first.getUTCDay()+1)%7;   // শনিবার থেকে সপ্তাহ
+  let mx=1; const ym=String(calY)+String(calM+1).padStart(2,'0');
+  for(let d=1; d<=days; d++){ const k=ym+String(d).padStart(2,'0'); const v=SUM&&SUM.d&&SUM.d[k]; if(v&&+v[0]>mx) mx=+v[0]; }
+  const lo=pickA&&pickB?(pickA<pickB?pickA:pickB):pickA, hi=pickA&&pickB?(pickA<pickB?pickB:pickA):pickA;
+  let h=''; for(let i=0;i<lead;i++) h+='<span class="cd empty"></span>';
+  for(let d=1; d<=days; d++){
+    const k=ym+String(d).padStart(2,'0'), v=SUM&&SUM.d&&SUM.d[k], n=v?+v[0]:0, fut=k>T;
+    let c='cd'; if(n>0) c+=' has'; if(fut) c+=' fut'; if(k===T) c+=' today';
+    if(lo && (k===lo || k===hi)) c+=' sel'; else if(lo && hi && k>lo && k<hi) c+=' inr';
+    h+=`<button class="${c}" data-d="${k}" style="--h:${n?Math.round(12+60*n/mx):0}" ${fut?'disabled':''}>${dig(d)}${n?`<small>${dig(n)}</small>`:''}</button>`;
+  }
+  $('calG').innerHTML=h;
+  const nowYm=T.slice(0,6); $('calNext').disabled = ym>=nowYm;
+  if(!lo){ $('calSel').innerHTML=t('calPick'); }
+  else { const s=sumRange(lo,hi); $('calSel').innerHTML=`<b>${lo===hi?ymdNice(lo):ymdNice(lo)+' → '+ymdNice(hi)}</b><br>${t('calInfo',{n:dig(s.n),m:tk(s.m)})}`; }
+  $('calGo').disabled=!lo;
+  $('calQ').innerHTML=[['qThisM',T.slice(0,6)+'01',T],['qLastM',(()=>{const d=new Date(Date.UTC(+T.slice(0,4),+T.slice(4,6)-2,1));return d.toISOString().slice(0,10).replace(/-/g,'');})(),ymdAdd(T.slice(0,6)+'01',-1)],['q30',ymdAdd(T,-29),T]]
+    .map(([k,a,b])=>`<button data-a="${a}" data-b="${b}">${t(k)}</button>`).join('');
+}
+$('calG').addEventListener('click',e=>{ const b=e.target.closest('.cd'); if(!b||b.disabled||!b.dataset.d) return; const k=b.dataset.d; haptic('select');
+  if(!pickA || (pickA && pickB)){ pickA=k; pickB=''; } else if(k===pickA){ pickB=''; } else pickB=k; drawCal(); });
+$('calPrev').addEventListener('click',()=>{ calM--; if(calM<0){calM=11;calY--;} haptic('light'); drawCal(); });
+$('calNext').addEventListener('click',()=>{ calM++; if(calM>11){calM=0;calY++;} haptic('light'); drawCal(); });
+$('calQ').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; pickA=b.dataset.a; pickB=b.dataset.b; calY=+pickB.slice(0,4); calM=+pickB.slice(4,6)-1; haptic('select'); drawCal(); });
+$('calClear').addEventListener('click',()=>{ pickA=''; pickB=''; drawCal(); haptic('light'); });
+$('calGo').addEventListener('click',()=>{ if(!pickA) return; const lo=pickB&&pickB<pickA?pickB:pickA, hi=pickB&&pickB>pickA?pickB:pickA;
+  rFrom=lo; rTo=hi; updRangeCounts(); openSheet(null); RANGE=''; setRange('date'); });
 
 /* ---- demo ---- */
 let demoItems=null;
@@ -1001,12 +1231,13 @@ async function load(manual){
     }
     const r=await fetch(DOC_URL+'?_='+Date.now(),{cache:'no-store'});
     if(first) $('list').innerHTML='';
-    if(r.status===404){ items=[]; animateTotal(0); showState('nosync'); first=false; tick(); return; }
+    if(r.status===404){ if(RANGE==='live'){ items=[]; animateTotal(0); showState('nosync'); } first=false; tick(); return; }
     if(r.status===403){ showState('rules'); first=false; tick(); return; }
     if(!r.ok) throw new Error('HTTP '+r.status);
     const j=await r.json(), fl=j.fields||{};
     const uid=fl.uid&&fl.uid.stringValue;
     if(me && uid && String(me.id)!==String(uid)){ locked=true; blockAll(t('notYours')); return; }
+    if(uid){ const was=UID; UID=String(uid); if(!was) loadSum(); }
     let arr=[]; try{ arr=JSON.parse((fl.data&&fl.data.stringValue)||'[]'); }catch(e){}
     applyData(arr, parseInt((fl.updated&&fl.updated.integerValue)||'0',10)||0, (fl.photo&&fl.photo.stringValue)||'');
     setLive('sync');
@@ -1034,7 +1265,7 @@ function fb(x,d){ const a=document.createElement('textarea'); a.value=x; a.style
   try{ document.execCommand('copy'); }catch(e){} a.remove(); d(); }
 
 $('list').addEventListener('click',e=>{ const el=e.target.closest('[data-c]'); if(el) cp(el.getAttribute('data-c'),el); });
-$('rf').addEventListener('click',()=>load(true));
+$('rf').addEventListener('click',()=>{ if(RANGE==='live') load(true); else { const r=$('rf'); r.classList.add('spin'); haptic('light'); loadSum(true); setRange(RANGE).finally(()=>setTimeout(()=>r.classList.remove('spin'),400)); } });
 $('q').addEventListener('input',()=>{ $('qx').classList.toggle('on',!!$('q').value); render(); });
 $('qx').addEventListener('click',()=>{ $('q').value=''; $('qx').classList.remove('on'); render(); });
 document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(false); });
@@ -1046,6 +1277,7 @@ updateSoundUI();
 $('app').style.display='block';
 skeleton();
 load(false);
+setRangeUI(); if(UID) loadSum();
 setInterval(tick,1000);
 setInterval(()=>{ if(!document.hidden) load(false); },(DEMO?8:AUTO_REFRESH)*1000);
 })();
