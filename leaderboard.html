@@ -303,6 +303,34 @@ textarea.in{min-height:74px;resize:vertical}
 .block h2{font:800 20px var(--fd);margin-top:14px}
 .block p{color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px}
 
+/* ───── 📅 ট্যাব: Today / Weekly / Monthly / Lifetime ───── */
+.tabs{position:relative;margin-top:14px;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:18px;background:var(--panel);border:1px solid var(--line);
+  box-shadow:0 14px 30px -20px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.04)}
+.tabs .ind{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:13px;z-index:0;
+  background:linear-gradient(140deg,var(--ac2),var(--ac) 55%,var(--ac3));box-shadow:0 10px 22px -10px var(--ac),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.tabs button{position:relative;z-index:1;height:40px;border-radius:13px;font:800 12px/1 var(--fb);color:var(--sub);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;transition:color .25s}
+.tabs button i{font-style:normal;font-size:14px;line-height:1}
+.tabs button.on{color:#fff}
+html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.5px}
+/* ───── 💰 স্ট্যাটস ───── */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.st{padding:11px 10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
+.st::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--c,var(--ac)),transparent);opacity:.9}
+.st b{display:block;font:800 17px/1.1 var(--fd);font-variant-numeric:tabular-nums;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st small{display:block;margin-top:5px;font:700 9.5px var(--fm);letter-spacing:1.4px;text-transform:uppercase;color:var(--sub)}
+html[lang="bn"] .st small{font-family:'Hind Siliguri',var(--fb);letter-spacing:0;font-size:11px;text-transform:none}
+.st.money b{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-mode="light"] .st.money b{background:none;color:var(--g3)}
+/* টাকা */
+.tk{display:inline-flex;align-items:center;gap:3px;margin-top:5px;padding:3px 8px;border-radius:8px;font:800 11.5px var(--fm);font-variant-numeric:tabular-nums;
+  color:var(--g2);background:var(--gs);border:1px solid color-mix(in srgb,var(--g2) 30%,transparent);white-space:nowrap}
+[data-mode="light"] .tk{color:var(--g3)}
+.rk-row .pts .tk{margin-top:4px;padding:2px 6px;font-size:10.5px}
+.all-time{margin-left:auto;display:flex;align-items:center;gap:6px;font:800 13px var(--fd);color:var(--g2)}
+[data-mode="light"] .all-time{color:var(--g3)}
+.digits.hide{display:none}
+#content.swap{animation:swapIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes swapIn{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (max-width:380px){.digits span{min-width:32px;height:36px;font-size:16px}.ch-av .av{--sz:88px}.ch-score b{font-size:38px}.ru .av{--sz:56px}.ttl h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
@@ -328,13 +356,26 @@ textarea.in{min-height:74px;resize:vertical}
     <button class="ico hot" id="refreshBtn" aria-label="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></button>
   </div>
 
+  <nav class="tabs in-up" id="tabs" style="animation-delay:.03s"><span class="ind" id="tabInd"></span>
+    <button data-p="today"><i>⚡</i><span data-i="tToday">Today</span></button>
+    <button data-p="week"><i>📅</i><span data-i="tWeek">Weekly</span></button>
+    <button data-p="month"><i>🗓️</i><span data-i="tMonth">Monthly</span></button>
+    <button data-p="life"><i>👑</i><span data-i="tLife">Lifetime</span></button>
+  </nav>
+
   <div class="clock panel in-up" style="animation-delay:.05s">
-    <div class="lbl"><span data-i="reset">Resets in</span><b data-i="season">Daily championship</b></div>
+    <div class="lbl"><span id="clkLbl">Resets in</span><b id="clkSeason">Daily championship</b></div>
     <div class="digits" id="cReset"><span id="tH">--</span><i>:</i><span id="tM">--</span><i>:</i><span id="tS">--</span></div>
+    <div class="all-time" id="allTime" style="display:none">♾️ <span data-i="allTime">All time</span></div>
+  </div>
+  <div class="stats in-up" style="animation-delay:.08s">
+    <div class="st" style="--c:var(--ac2)"><b id="sUsers">0</b><small data-i="sUsers">Players</small></div>
+    <div class="st" style="--c:var(--ok)"><b id="sOtp">0</b><small data-i="sOtp">Total OTP</small></div>
+    <div class="st money" style="--c:var(--g2)"><b id="sTk">৳0</b><small data-i="sTk">Total Earn</small></div>
   </div>
   <div class="live">
     <div class="live-l"><i class="pulse" id="liveDot"></i><span id="liveText">…</span></div>
-    <div class="chips"><button class="chip" id="soundBtn" aria-label="Sound">🔊</button><button class="chip" id="langBtn">বাং</button></div>
+    <div class="chips"><button class="chip" id="themeBtn" aria-label="Theme">🌙</button><button class="chip" id="soundBtn" aria-label="Sound">🔊</button><button class="chip" id="langBtn">বাং</button></div>
   </div>
 
   <div class="notice" id="offBanner" data-i="offBanner"></div>
@@ -352,7 +393,7 @@ textarea.in{min-height:74px;resize:vertical}
   <div class="dk">
     <div class="ring" id="meAvWrap"><div class="av" id="meAv">?</div><i class="on"></i></div>
     <div class="dk-info"><small data-i="yourPos">Your position</small><b id="meName">—</b><em id="meHint">…</em></div>
-    <div class="dk-rank" id="meRank"><b>#<span class="cu">0</span></b><span id="meOtp">0 OTP</span></div>
+    <div class="dk-rank" id="meRank"><b>#<span class="cu">0</span></b><span id="meOtp">0 OTP</span><div class="tk" id="meTk" style="display:none">৳0</div></div>
   </div>
   <div class="meter" id="meProg"><i></i></div>
 </div>
@@ -431,18 +472,35 @@ const L = {
     place:['চ্যাম্পিয়ন','২য় স্থান','৩য় স্থান'], top:'র‍্যাংকিং · টপ {n}', you:'আপনি', top1:'👑 আপনি এখন সবার উপরে!', toNext:'#{r} হতে আরও {n} OTP', toTop3:'টপ ৩: আরও {n}',
     climb:'আরও OTP দিয়ে উপরে উঠুন', noOtp:'আজ এখনো কোনো OTP দেননি', emptyT:'আজ এখনো কেউ OTP দেয়নি', emptyD:'প্রথম হয়ে লিডারবোর্ডে নাম তুলুন!',
     errT:'লিডারবোর্ড লোড হয়নি', retry:'আবার চেষ্টা', offT:'লিডারবোর্ড এখন বন্ধ আছে', openBot:'বটের 🏆 Leaderboard বাটন থেকে খুলুন',
-    nosync:'এখনো কোনো ডাটা sync হয়নি', rules:'Firestore rules পড়তে দিচ্ছে না', nodb:'Firestore Database চালু নেই', updatedT:'✅ আপডেট হয়েছে', champ:'আজকের চ্যাম্পিয়ন' },
+    nosync:'এখনো কোনো ডাটা sync হয়নি', rules:'Firestore rules পড়তে দিচ্ছে না', nodb:'Firestore Database চালু নেই', updatedT:'✅ আপডেট হয়েছে', champ:'আজকের চ্যাম্পিয়ন',
+    tToday:'আজ', tWeek:'সাপ্তাহিক', tMonth:'মাসিক', tLife:'লাইফটাইম', allTime:'সর্বকালের',
+    titles:{today:'আজকের লিডারবোর্ড', week:'সাপ্তাহিক লিডারবোর্ড', month:'মাসিক লিডারবোর্ড', life:'লাইফটাইম লিডারবোর্ড'},
+    seasons:{today:'আজকের চ্যাম্পিয়নশিপ', week:'এই সপ্তাহ (শনিবার থেকে)', month:'এই মাস', life:'হল অফ ফেম'},
+    champs:{today:'আজকের চ্যাম্পিয়ন', week:'সপ্তাহের চ্যাম্পিয়ন', month:'মাসের চ্যাম্পিয়ন', life:'সর্বকালের চ্যাম্পিয়ন'},
+    resetW:'রিসেট হবে', since:'শুরু থেকে আজ পর্যন্ত', sUsers:'খেলোয়াড়', sOtp:'মোট OTP', sTk:'মোট আয়',
+    emptyP:{today:'আজ এখনো কেউ OTP দেয়নি', week:'এই সপ্তাহে এখনো কেউ OTP দেয়নি', month:'এই মাসে এখনো কেউ OTP দেয়নি', life:'এখনো কোনো OTP নেই'},
+    noOtpP:{today:'আজ এখনো কোনো OTP দেননি', week:'এই সপ্তাহে এখনো কোনো OTP দেননি', month:'এই মাসে এখনো কোনো OTP দেননি', life:'এখনো কোনো OTP দেননি'},
+    dd:'দি' },
   en: { title:"Today's Leaderboard", reset:'Resets in', season:'Daily championship', yourPos:'Your position', offBanner:'🔧 Leaderboard is off — you see it only as admin',
     updated:'Live · updated {x}', offline:'Offline', loading:'Loading…', now:'just now', s:'{n}s ago', m:'{n}m ago', h:'{n}h ago',
     place:['Champion','2nd place','3rd place'], top:'Rankings · Top {n}', you:'You', top1:"👑 You're on top!", toNext:'{n} OTP to reach #{r}', toTop3:'Top 3: {n} more',
     climb:'Submit more OTP to climb', noOtp:'No OTP submitted today yet', emptyT:'No OTP submitted yet today', emptyD:'Be the first one on the board!',
     errT:"Couldn't load leaderboard", retry:'Try again', offT:'Leaderboard is currently off', openBot:'Open it from the 🏆 Leaderboard button in the bot',
-    nosync:'No data synced yet', rules:'Firestore rules are blocking access', nodb:'Firestore Database is not enabled', updatedT:'✅ Updated', champ:"Today's champion" }
+    nosync:'No data synced yet', rules:'Firestore rules are blocking access', nodb:'Firestore Database is not enabled', updatedT:'✅ Updated', champ:"Today's champion",
+    tToday:'Today', tWeek:'Weekly', tMonth:'Monthly', tLife:'Lifetime', allTime:'All time',
+    titles:{today:"Today's Leaderboard", week:'Weekly Leaderboard', month:'Monthly Leaderboard', life:'Lifetime Leaderboard'},
+    seasons:{today:'Daily championship', week:'This week (from Saturday)', month:'This month', life:'Hall of fame'},
+    champs:{today:"Today's champion", week:'Champion of the week', month:'Champion of the month', life:'All-time champion'},
+    resetW:'Resets in', since:'Since the beginning', sUsers:'Players', sOtp:'Total OTP', sTk:'Total Earn',
+    emptyP:{today:'No OTP submitted yet today', week:'No OTP submitted yet this week', month:'No OTP submitted yet this month', life:'No OTP yet'},
+    noOtpP:{today:'No OTP submitted today yet', week:'No OTP this week yet', month:'No OTP this month yet', life:'No OTP submitted yet'},
+    dd:'d' }
 };
 const t = (k, v) => { let s = L[LANG][k]; if (s === undefined) s = L.bn[k]; if (v && typeof s === 'string') for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
 function applyLang() {
   document.documentElement.lang = LANG;
   document.querySelectorAll('[data-i]').forEach(el => { if (el.closest('#admSheet')) return; el.textContent = t(el.dataset.i); });
+  setPeriodText();
   $('langBtn').textContent = LANG === 'bn' ? 'EN' : 'বাং';
   tick();
 }
@@ -468,18 +526,30 @@ document.addEventListener('pointerdown', e => { if (e.target.closest('button')) 
 function updSoundBtn() { $('soundBtn').textContent = SOUND ? '🔊' : '🔇'; }
 
 /* ================= Telegram + mode ================= */
+let THEME = store.get('theme', 'auto');   // auto = Telegram এর মতো, dark / light = নিজে বাছাই
 function applyMode() {
-  const light = tg.colorScheme === 'light';
+  const light = THEME === 'auto' ? tg.colorScheme === 'light' : THEME === 'light';
   document.documentElement.dataset.mode = light ? 'light' : 'dark';
   const bg = light ? '#eef0f6' : '#06070b';
   try { tg.setHeaderColor && tg.setHeaderColor(bg); tg.setBackgroundColor && tg.setBackgroundColor(bg); tg.setBottomBarColor && tg.setBottomBarColor(bg); } catch (e) {}
+  const tb = document.getElementById('themeBtn'); if (tb) tb.textContent = light ? '☀️' : '🌙';
 }
 try { tg.ready(); tg.expand(); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg.onEvent && tg.onEvent('themeChanged', applyMode); } catch (e) {}
 applyMode();
 const haptic = k => { try { tg.HapticFeedback && (k === 'ok' ? tg.HapticFeedback.notificationOccurred('success') : tg.HapticFeedback.impactOccurred(k || 'light')); } catch (e) {} };
 
 /* ================= Helpers ================= */
+const PERIODS = ['today', 'week', 'month', 'life'];
+let PERIOD = PERIODS.includes(store.get('period', 'today')) ? store.get('period', 'today') : 'today';
 let data = null, lastRaw = '', myPhoto = store.get('myphoto', ''), loading = false, firstPaint = true, prevRank = 0;
+const tk = a => '৳' + Number(a || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+function setPeriodText() {
+  $('clkLbl').textContent = PERIOD === 'life' ? t('since') : t('resetW');
+  $('clkSeason').textContent = t('seasons')[PERIOD];
+  const h1 = document.querySelector('.ttl h1'); if (h1) h1.textContent = t('titles')[PERIOD];
+  $('cReset').classList.toggle('hide', PERIOD === 'life'); $('allTime').style.display = PERIOD === 'life' ? '' : 'none';
+  document.querySelectorAll('#tabs button').forEach((b, i) => { b.classList.toggle('on', b.dataset.p === PERIOD); if (b.dataset.p === PERIOD) $('tabInd').style.transform = 'translateX(' + (i * 100) + '%)'; });
+}
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n || 0).toLocaleString('en-US');
 const initial = n => Array.from(String(n || '?').replace(/^@/, '')).find(c => /\p{L}|\p{N}/u.test(c)) || '#';
@@ -499,8 +569,11 @@ function countUp(el, from, to) {
 
 /* ================= Reset clock (বাংলাদেশ সময় রাত ১২টা) ================= */
 function tick() {
-  const left = Math.floor((86400000 - ((Date.now() + 21600000) % 86400000)) / 1000), p = n => String(n).padStart(2, '0');
-  [['tH', p(Math.floor(left / 3600))], ['tM', p(Math.floor(left % 3600 / 60))], ['tS', p(left % 60)]].forEach(([id, v]) => {
+  const p = n => String(n).padStart(2, '0');
+  let left = Math.floor((86400000 - ((Date.now() + 21600000) % 86400000)) / 1000);
+  if (data && data.reset_at && PERIOD !== 'today') left = Math.max(0, data.reset_at - Math.floor(Date.now() / 1000));
+  const days = Math.floor(left / 86400), hh = days ? days + t('dd') + ' ' + p(Math.floor(left % 86400 / 3600)) : p(Math.floor(left / 3600));
+  [['tH', hh], ['tM', p(Math.floor(left % 3600 / 60))], ['tS', p(left % 60)]].forEach(([id, v]) => {
     const el = $(id); if (el.textContent === v) return;
     el.textContent = v; el.classList.remove('flip'); void el.offsetWidth; el.classList.add('flip');
   });
@@ -527,7 +600,7 @@ function place(u, r, prize) {
     <div class="who">${r === 1 ? CROWN : `<span class="medal">${MEDAL[r]}</span>`}
       <div class="ring">${avatar(u.n, u.p)}</div>
       <div class="nm">${esc(u.n)}${youTag(u)}</div>
-      <div class="sc">${fmt(u.o)}<small>OTP</small></div></div>
+      <div class="sc">${fmt(u.o)}<small>OTP</small></div><div class="tk">💰 ${tk(u.a)}</div></div>
     <div class="blk"><div class="tp"></div><div class="fr"><span class="rn">${r}<sup>${sup}</sup></span>${prize ? `<span class="gift">🎁 ${esc(prize)}</span>` : ''}</div></div></div>`;
 }
 function confetti() {
@@ -540,13 +613,13 @@ function confetti() {
 }
 function podiumHtml(top, prizes) {
   return `<div class="arena in-up"><i class="beam l"></i><i class="beam c"></i><i class="beam r"></i>${confetti()}
-    <div class="arena-h">🏆 <b>${esc(t('champ'))}</b> 🏆</div>
+    <div class="arena-h">🏆 <b>${esc(t('champs')[PERIOD])}</b> 🏆</div>
     <div class="podium3d">${place(top[1], 2, prizes[1])}${place(top[0], 1, prizes[0])}${place(top[2], 3, prizes[2])}</div><div class="floor"></div></div>`;
 }
 const rowHtml = (u, i, max) => `<div class="rk-row${isMe(u) ? ' mine' : ''}" style="animation-delay:${Math.min(.15 + i * .03, .55)}s">
   <div class="pos"><span>${u.r}</span></div>${avatar(u.n, u.p)}
   <div class="mid"><div class="nm">${esc(u.n)}${u.r <= 10 ? '<span class="fire">🔥</span>' : ''}${youTag(u)}</div><div class="bar"><i style="width:${Math.max(4, Math.min(100, (u.o || 0) / (max || 1) * 100)).toFixed(1)}%"></i></div></div>
-  <div class="pts">${fmt(u.o)}<small>OTP</small></div></div>`;
+  <div class="pts">${fmt(u.o)}<small>OTP</small><div class="tk">${tk(u.a)}</div></div></div>`;
 
 function render() {
   const d = data || {};
@@ -564,7 +637,8 @@ function render() {
   const top = Array.isArray(d.top) ? d.top.filter(Boolean) : [];
   const prizes = Array.isArray(d.prizes) ? d.prizes : [];
   let html;
-  if (!top.length) html = `<div class="empty panel in-up"><div class="em">🏁</div><h3>${t('emptyT')}</h3><p>${t('emptyD')}</p></div>`;
+  $('sUsers').textContent = fmt(d.total_users); $('sOtp').textContent = fmt(d.total_otp); $('sTk').textContent = tk(d.total_amount);
+  if (!top.length) html = `<div class="empty panel in-up"><div class="em">🏁</div><h3>${t('emptyP')[PERIOD]}</h3><p>${t('emptyD')}</p></div>`;
   else {
     html = podiumHtml(top, prizes);
     const rest = top.slice(3);
@@ -588,7 +662,8 @@ function renderMe(top) {
   av.innerHTML = avInner(name, photo);
   const r = data && data.ranks ? data.ranks[ME_KEY] : null, bar = $('meProg').querySelector('i'), b = $('meRank').querySelector('b');
   if (r && r[0]) {
-    const [rank, otp] = r;
+    const [rank, otp, amt] = r;
+    $('meTk').style.display = ''; $('meTk').textContent = '💰 ' + tk(amt);
     b.classList.remove('none'); b.firstChild.textContent = '#';
     countUp(b.querySelector('.cu'), prevRank || 0, rank); prevRank = rank;
     $('meOtp').textContent = fmt(otp) + ' OTP';
@@ -604,7 +679,7 @@ function renderMe(top) {
   } else {
     b.classList.add('none'); b.firstChild.textContent = ''; b.querySelector('.cu').textContent = '—'; prevRank = 0;
     $('meOtp').textContent = '0 OTP';
-    $('meHint').textContent = t('noOtp'); $('meProg').style.display = 'none';
+    $('meHint').textContent = t('noOtpP')[PERIOD]; $('meProg').style.display = 'none'; $('meTk').style.display = 'none';
   }
 }
 
@@ -621,7 +696,8 @@ async function load(manual, silent) {
   if (!FIREBASE_PROJECT_ID) { renderError(t('openBot')); return; }
   loading = true;
   try {
-    const res = await fetch(`${FS_BASE}/lb_live/today`, { cache: 'no-store' });
+    const want = PERIOD;
+    const res = await fetch(`${FS_BASE}/lb_live/${want}`, { cache: 'no-store' });
     if (!res.ok) {
       let detail = ''; try { const j = await res.json(); detail = (j.error && j.error.message) || ''; } catch (e) {}
       if (res.status === 404 && /database/i.test(detail)) throw new Error(t('nodb'));
@@ -632,7 +708,8 @@ async function load(manual, silent) {
     const doc = await res.json(), raw = doc && doc.fields && doc.fields.data && doc.fields.data.stringValue;
     if (!raw) throw new Error(t('nosync'));
     $('liveDot').classList.remove('off');
-    if (raw !== lastRaw) { lastRaw = raw; data = JSON.parse(raw); render(); store.set('cache', raw); }   // ডাটা না বদলালে কিছুই নড়বে না
+    if (want !== PERIOD) { setTimeout(() => load(false, true), 0); return; }   // এর মধ্যে অন্য ট্যাবে চলে গেছে → নতুন ট্যাবেরটা আনো
+    if (raw !== lastRaw) { lastRaw = raw; data = JSON.parse(raw); render(); store.set('cache_' + want, raw); }   // ডাটা না বদলালে কিছুই নড়বে না
     tick(); schedule();
     if (manual) { toast(t('updatedT')); haptic('ok'); click('ok'); }
   } catch (e) { renderError(e.message || 'Network error', silent); }
@@ -680,6 +757,21 @@ async function refresh() {
 }
 $('refreshBtn').onclick = refresh;
 $('langBtn').onclick = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; store.set('lang2', LANG); applyLang(); if (data) render(); haptic(); };
+$('themeBtn').onclick = () => {
+  const nowLight = document.documentElement.dataset.mode === 'light';
+  THEME = nowLight ? 'dark' : 'light'; store.set('theme', THEME); applyMode(); haptic();
+};
+function showPeriod(p, quiet) {
+  if (!PERIODS.includes(p)) return;
+  PERIOD = p; store.set('period', p); setPeriodText(); prevRank = 0;
+  const c = store.get('cache_' + p, '');
+  lastRaw = ''; data = null; firstPaint = true; document.body.classList.remove('calm');
+  if (c) try { data = JSON.parse(c); lastRaw = c; render(); } catch (e) {}
+  else $('content').innerHTML = '<div class="sk" style="height:400px;margin-top:16px;border-radius:26px"></div><div class="sk" style="height:220px;margin-top:24px"></div>';
+  const ct = $('content'); ct.classList.remove('swap'); void ct.offsetWidth; ct.classList.add('swap');
+  tick(); if (!quiet) { haptic(); load(false, true); }
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { if (b.dataset.p !== PERIOD) showPeriod(b.dataset.p); });
 $('soundBtn').onclick = () => { SOUND = !SOUND; store.set('sound', SOUND ? '1' : '0'); updSoundBtn(); if (SOUND) click('ok'); haptic(); };
 
 /* ================= Sheets ================= */
@@ -748,7 +840,7 @@ $('aSync').onclick = async () => {
 if (IS_ADMIN) $('admBtn').style.display = '';
 updSoundBtn(); applyLang();
 // ⚡ আগের বার যা দেখেছিল সেটা সাথে সাথে দেখায়, তারপর নতুন ডাটা এলে চুপচাপ বদলায়
-(function () { const c = store.get('cache', ''); if (c) try { data = JSON.parse(c); lastRaw = c; render(); tick(); } catch (e) {} })();
+showPeriod(PERIOD, true);
 (async function start() {
   if (!FIREBASE_PROJECT_ID) { renderError(t('openBot')); return; }
   load(false, true);                 // আগে যা আছে দেখাও
