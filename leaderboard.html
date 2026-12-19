@@ -312,15 +312,6 @@ textarea.in{min-height:74px;resize:vertical}
 .tabs button i{font-style:normal;font-size:14px;line-height:1}
 .tabs button.on{color:#fff}
 html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.5px}
-/* ───── 💰 স্ট্যাটস ───── */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.st{padding:11px 10px;border-radius:16px;background:var(--panel);border:1px solid var(--line);text-align:center;position:relative;overflow:hidden}
-.st::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,var(--c,var(--ac)),transparent);opacity:.9}
-.st b{display:block;font:800 17px/1.1 var(--fd);font-variant-numeric:tabular-nums;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.st small{display:block;margin-top:5px;font:700 9.5px var(--fm);letter-spacing:1.4px;text-transform:uppercase;color:var(--sub)}
-html[lang="bn"] .st small{font-family:'Hind Siliguri',var(--fb);letter-spacing:0;font-size:11px;text-transform:none}
-.st.money b{background:linear-gradient(180deg,var(--g1),var(--g2) 60%,var(--g3));-webkit-background-clip:text;background-clip:text;color:transparent}
-[data-mode="light"] .st.money b{background:none;color:var(--g3)}
 /* টাকা */
 .tk{display:inline-flex;align-items:center;gap:3px;margin-top:5px;padding:3px 8px;border-radius:8px;font:800 11.5px var(--fm);font-variant-numeric:tabular-nums;
   color:var(--g2);background:var(--gs);border:1px solid color-mix(in srgb,var(--g2) 30%,transparent);white-space:nowrap}
@@ -367,11 +358,6 @@ html[lang="bn"] .st small{font-family:'Hind Siliguri',var(--fb);letter-spacing:0
     <div class="lbl"><span id="clkLbl">Resets in</span><b id="clkSeason">Daily championship</b></div>
     <div class="digits" id="cReset"><span id="tH">--</span><i>:</i><span id="tM">--</span><i>:</i><span id="tS">--</span></div>
     <div class="all-time" id="allTime" style="display:none">♾️ <span data-i="allTime">All time</span></div>
-  </div>
-  <div class="stats in-up" style="animation-delay:.08s">
-    <div class="st" style="--c:var(--ac2)"><b id="sUsers">0</b><small data-i="sUsers">Players</small></div>
-    <div class="st" style="--c:var(--ok)"><b id="sOtp">0</b><small data-i="sOtp">Total OTP</small></div>
-    <div class="st money" style="--c:var(--g2)"><b id="sTk">৳0</b><small data-i="sTk">Total Earn</small></div>
   </div>
   <div class="live">
     <div class="live-l"><i class="pulse" id="liveDot"></i><span id="liveText">…</span></div>
@@ -637,7 +623,6 @@ function render() {
   const top = Array.isArray(d.top) ? d.top.filter(Boolean) : [];
   const prizes = Array.isArray(d.prizes) ? d.prizes : [];
   let html;
-  $('sUsers').textContent = fmt(d.total_users); $('sOtp').textContent = fmt(d.total_otp); $('sTk').textContent = tk(d.total_amount);
   if (!top.length) html = `<div class="empty panel in-up"><div class="em">🏁</div><h3>${t('emptyP')[PERIOD]}</h3><p>${t('emptyD')}</p></div>`;
   else {
     html = podiumHtml(top, prizes);
