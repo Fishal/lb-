@@ -26,10 +26,14 @@
   --r:20px;
 }
 [data-mode="light"]{
-  --bg:#eef0f6; --bg2:#f7f8fc; --panel:#ffffff; --panel2:#f3f4f9; --glass:rgba(16,20,40,.035); --line:rgba(16,20,40,.08); --line2:rgba(16,20,40,.14);
-  --tx:#0d1020; --sub:#5d6480; --mute:#a2a8bb; --inv:#ffffff;
+  --bg:#eaf1fb; --bg2:#f4f8fe; --panel:#ffffff; --panel2:#f1f5fc; --glass:rgba(40,80,160,.045); --line:rgba(40,70,140,.09); --line2:rgba(40,70,140,.15);
+  --tx:#0c1a33; --sub:#5a6b8a; --mute:#9aa9c2; --inv:#ffffff;
   --g3:#a86f00; --s3:#5e6a82; --b3:#8a4214;
 }
+[data-mode="light"] .panel{box-shadow:0 12px 30px -22px rgba(30,64,175,.45)}
+[data-mode="light"] .stage{background:radial-gradient(80% 40% at 50% -5%,rgba(96,165,250,.28),transparent 70%),radial-gradient(60% 30% at 100% 30%,rgba(167,139,250,.16),transparent 70%),var(--bg)}
+[data-mode="light"] .stage::before,[data-mode="light"] .stage::after{opacity:.25}
+[data-mode="light"] .arena{background:radial-gradient(90% 70% at 50% 8%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 65%),linear-gradient(180deg,#ffffff,#f3f7fe);box-shadow:0 22px 44px -28px rgba(30,64,175,.45)}
 [data-accent="blue"]  {--ac:#3b82f6;--ac2:#7dd3fc;--ac3:#1e40af;--acs:rgba(59,130,246,.16)}
 [data-accent="green"] {--ac:#10b981;--ac2:#6ee7b7;--ac3:#047857;--acs:rgba(16,185,129,.16)}
 [data-accent="pink"]  {--ac:#ec4899;--ac2:#f9a8d4;--ac3:#9d174d;--acs:rgba(236,72,153,.16)}
@@ -324,6 +328,66 @@ html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.
 .digits.hide{display:none}
 #content.swap{animation:swapIn .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes swapIn{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* ───── 🔴 লাইভ OTP ───── */
+.ticker{margin-top:12px;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;overflow:hidden;position:relative;
+  background:linear-gradient(90deg,#0f172a,#1e293b);color:#fff;box-shadow:0 14px 28px -18px rgba(15,23,42,.8)}
+.ticker.on{display:flex}
+.ticker .tl{flex:none;display:flex;align-items:center;gap:6px;font:800 9.5px var(--fm);letter-spacing:1.6px;color:#fca5a5}
+.ticker .tl i{width:7px;height:7px;border-radius:50%;background:#ef4444;animation:blink 1.2s steps(1) infinite}
+.ticker .tv{flex:1;min-width:0;position:relative;height:22px}
+.ticker .ti{position:absolute;inset:0;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12.5px;font-weight:700;transition:transform .45s cubic-bezier(.3,1.2,.5,1),opacity .35s}
+.ticker .ti.out{transform:translateY(-110%);opacity:0}.ticker .ti.in{transform:translateY(110%);opacity:0}
+.ticker .ti b{overflow:hidden;text-overflow:ellipsis;max-width:42%}
+.ticker .ti .ap{display:inline-flex;align-items:center;gap:5px;color:#cbd5e1;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.ticker .ti .pl1{margin-left:auto;flex:none;color:#4ade80;font:800 12px var(--fm)}
+.ticker .ti small{flex:none;color:#94a3b8;font:700 10.5px var(--fm)}
+/* অ্যাপের ছোট লোগো (অক্ষর) */
+.al{width:20px;height:20px;border-radius:6px;flex:none;display:inline-grid;place-items:center;font:900 9px/1 var(--fb);color:#fff;background:var(--c,#64748b);box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.al.big{width:34px;height:34px;border-radius:10px;font-size:12px}
+/* চাপা যায় এমন */
+[data-u]{cursor:pointer}
+.rk-row[data-u]:active,.pl[data-u]:active .who{transform:scale(.97)}
+/* ───── Show more ───── */
+.more{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px;height:46px;border-radius:16px;font-size:13.5px;font-weight:800;color:#fff;
+  background:linear-gradient(140deg,var(--ac2),var(--ac) 55%,var(--ac3));box-shadow:0 12px 24px -14px var(--ac)}
+.more u{text-decoration:none;font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.22)}
+.more:active{transform:scale(.98)}
+/* ───── 👤 প্রোফাইল ───── */
+.pf-h{display:flex;align-items:center;gap:14px;padding:4px 2px 14px;padding-right:44px}
+.pf-h .ring{--c1:var(--ac2);--c2:var(--ac);--c3:var(--ac3);padding:3px}
+.pf-h .av{--sz:66px}
+.pf-nm{font:800 18px/1.2 var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="bn"] .pf-nm{font-family:'Hind Siliguri',var(--fd)}
+.pf-id{font:700 11.5px var(--fm);color:var(--sub);margin-top:4px;letter-spacing:.5px}
+.badge2{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:5px 11px 5px 6px;border-radius:12px;color:#3a2600;
+  background:linear-gradient(140deg,var(--g1),var(--g2) 55%,var(--g3));box-shadow:0 8px 18px -10px var(--g2)}
+.badge2 b{font-size:12.5px;font-weight:900;display:block;line-height:1.15}.badge2 small{font-size:10px;letter-spacing:1px;display:block}
+.pf-st{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.pf-st div{padding:10px 6px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);text-align:center}
+.pf-st small{display:block;font:700 9.5px var(--fm);letter-spacing:1.2px;color:var(--sub);text-transform:uppercase}
+.pf-st b{display:block;margin-top:4px;font:800 17px var(--fd);font-variant-numeric:tabular-nums}
+.pf-card{display:flex;align-items:center;gap:12px;margin-top:9px;padding:12px 14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}
+.pf-card .ic{font-size:24px;flex:none}
+.pf-card .tx{flex:1;min-width:0}
+.pf-card small{display:block;font:700 9.5px var(--fm);letter-spacing:1.3px;color:var(--sub);text-transform:uppercase}
+.pf-card p{font-size:13.5px;font-weight:700;margin-top:3px}
+.pf-card p b{font-weight:900}
+.pf-bar{height:5px;border-radius:5px;background:var(--line2);margin-top:8px;overflow:hidden}
+.pf-bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--ac3),var(--ac),var(--ac2));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.pf-sec{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 8px;font-size:14px;font-weight:800}
+.pf-sec span{font-size:11.5px;color:var(--sub);font-weight:700}
+.pf-pl{display:flex;align-items:center;gap:11px;padding:6px 2px}
+.pf-pl .mid{flex:1;min-width:0}
+.pf-pl .mid div{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800}
+.pf-pl .mid div small{font:700 10.5px var(--fm);color:var(--sub)}
+.pf-pl .cnt{min-width:46px;text-align:right;font:800 14px var(--fd);font-variant-numeric:tabular-nums}
+.pf-7{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;align-items:end;height:130px;padding:6px 2px 0}
+.pf-7 div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px}
+.pf-7 i{display:block;width:100%;max-width:34px;border-radius:9px 9px 4px 4px;background:linear-gradient(180deg,var(--ac2),var(--ac));min-height:4px;transition:height .8s cubic-bezier(.2,.8,.2,1)}
+.pf-7 i.z{background:var(--line2)}
+.pf-7 b{font:800 10.5px var(--fm);color:var(--tx)}
+.pf-7 small{font:700 9.5px var(--fm);color:var(--sub)}
+.pf-sk{height:90px;border-radius:16px;margin-top:9px}
 @media (max-width:380px){.digits span{min-width:32px;height:36px;font-size:16px}.ch-av .av{--sz:88px}.ch-score b{font-size:38px}.ru .av{--sz:56px}.ttl h1{font-size:18px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
@@ -366,6 +430,7 @@ html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.
     <div class="chips"><button class="chip" id="themeBtn" aria-label="Theme">🌙</button><button class="chip" id="soundBtn" aria-label="Sound">🔊</button><button class="chip" id="langBtn">বাং</button></div>
   </div>
 
+  <div class="ticker" id="ticker"><span class="tl"><i></i>LIVE OTP</span><div class="tv" id="tickV"></div></div>
   <div class="notice" id="offBanner" data-i="offBanner"></div>
 
   <div id="content">
@@ -377,7 +442,7 @@ html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.
 </div>
 
 <!-- 📍 আপনার পজিশন (নিচে ভাসমান) -->
-<div class="dock" id="meBox">
+<div class="dock" id="meBox" data-tapme>
   <div class="dk">
     <div class="ring" id="meAvWrap"><div class="av" id="meAv">?</div><i class="on"></i></div>
     <div class="dk-info"><small data-i="yourPos">Your position</small><b id="meName">—</b><em id="meHint">…</em></div>
@@ -387,6 +452,13 @@ html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.
 </div>
 
 <div class="scrim" id="scrim"></div>
+
+<!-- ===== 👤 প্রোফাইল ===== -->
+<div class="sheet" id="profSheet">
+  <div class="grab"></div>
+  <button class="x" data-close style="position:absolute;top:16px;right:16px">✕</button>
+  <div id="profBody"></div>
+</div>
 
 <!-- ===== Admin Panel ===== -->
 <div class="sheet" id="admSheet">
@@ -401,8 +473,11 @@ html[lang="bn"] .tabs button{font-family:'Hind Siliguri',var(--fb);font-size:12.
     <div class="mask-demo" id="aMaskDemo"></div></div>
   <div class="f"><label>অটো রিফ্রেশ (সেকেন্ড)<small>যত কম, তত দ্রুত আপডেট — কিন্তু Firestore read বেশি খরচ হয়</small></label><div class="seg" data-k="refresh_sec">
     <button data-v="4">4</button><button data-v="10">10</button><button data-v="15">15</button><button data-v="30">30</button><button data-v="60">60</button></div></div>
-  <div class="f"><label>কতজন দেখাবে</label><div class="seg" data-k="list_limit">
-    <button data-v="10">10</button><button data-v="20">20</button><button data-v="30">30</button><button data-v="50">50</button><button data-v="100">100</button></div></div>
+  <div class="f"><label>কতজন দেখাবে<small>"সব" দিলে নিচে "Show more" বাটন আসবে (সর্বোচ্চ ১০০০ জন)</small></label><div class="seg" data-k="list_limit">
+    <button data-v="10">10</button><button data-v="20">20</button><button data-v="50">50</button><button data-v="100">100</button><button data-v="1000">সব</button></div></div>
+  <div class="f"><div class="lb row2"><span>🖼 প্রোফাইল ছবি দেখাবে<small>বন্ধ করলে সবার জায়গায় রঙিন অক্ষর</small></span><button class="tg" id="aShowPhotos"></button></div></div>
+  <div class="f"><div class="lb row2"><span>🔴 লাইভ OTP লাইন<small>উপরে কে কোন অ্যাপে এইমাত্র OTP দিল (একটু দেরিতে)</small></span><button class="tg" id="aLive"></button></div></div>
+  <div class="f"><div class="lb row2"><span>👤 মেম্বারে চাপলে প্রোফাইল<small>Rank, ৭ দিন, অ্যাপ অনুযায়ী OTP, লেভেল</small></span><button class="tg" id="aProfile"></button></div></div>
   <div class="f"><label>কতজনের প্রোফাইল ছবি দেখাবে</label><div class="seg" data-k="photo_top">
     <button data-v="0">0</button><button data-v="3">3</button><button data-v="5">5</button><button data-v="10">10</button><button data-v="20">20</button></div></div>
   <div class="f"><div class="lb row2"><span>প্রাইজ দেখাবে</span><button class="tg" id="aShowPrize"></button></div>
@@ -471,7 +546,9 @@ const L = {
     resetW:'রিসেট হবে', since:'শুরু থেকে আজ পর্যন্ত', sUsers:'খেলোয়াড়', sOtp:'মোট OTP', sTk:'মোট আয়',
     emptyP:{today:'আজ এখনো কেউ OTP দেয়নি', week:'এই সপ্তাহে এখনো কেউ OTP দেয়নি', month:'এই মাসে এখনো কেউ OTP দেয়নি', life:'এখনো কোনো OTP নেই'},
     noOtpP:{today:'আজ এখনো কোনো OTP দেননি', week:'এই সপ্তাহে এখনো কোনো OTP দেননি', month:'এই মাসে এখনো কোনো OTP দেননি', life:'এখনো কোনো OTP দেননি'},
-    dd:'দি' },
+    dd:'দি', more:'আরও দেখুন', moreN:'আরও {n} জন', pRank:'র‍্যাঙ্ক', pToday:'আজ', p7:'৭ দিন', pAll:'সব সময়', pNext:'পরের র‍্যাঙ্ক', pNextL:'পরের লেভেল',
+    pMore:'OTP আরও', pReach:'লাগবে #{r} হতে', pTop:'সবার উপরে আছেন!', pLevel:'লাগবে {a} এ {l} হতে', pMax:'সর্বোচ্চ লেভেল', pOn:'— {a}', pPlat:'অ্যাপ অনুযায়ী', pUsed:'{n}টা অ্যাপ · শুরু থেকে',
+    pLast7:'শেষ ৭ দিন', tabs:{today:'আজ', week:'সাপ্তাহিক', month:'মাসিক', life:'লাইফটাইম'} },
   en: { title:"Today's Leaderboard", reset:'Resets in', season:'Daily championship', yourPos:'Your position', offBanner:'🔧 Leaderboard is off — you see it only as admin',
     updated:'Live · updated {x}', offline:'Offline', loading:'Loading…', now:'just now', s:'{n}s ago', m:'{n}m ago', h:'{n}h ago',
     place:['Champion','2nd place','3rd place'], top:'Rankings · Top {n}', you:'You', top1:"👑 You're on top!", toNext:'{n} OTP to reach #{r}', toTop3:'Top 3: {n} more',
@@ -485,7 +562,9 @@ const L = {
     resetW:'Resets in', since:'Since the beginning', sUsers:'Players', sOtp:'Total OTP', sTk:'Total Earn',
     emptyP:{today:'No OTP submitted yet today', week:'No OTP submitted yet this week', month:'No OTP submitted yet this month', life:'No OTP yet'},
     noOtpP:{today:'No OTP submitted today yet', week:'No OTP this week yet', month:'No OTP this month yet', life:'No OTP submitted yet'},
-    dd:'d' }
+    dd:'d', more:'Show more', moreN:'{n} more users', pRank:'Rank', pToday:'Today', p7:'7 days', pAll:'All-time', pNext:'Next rank', pNextL:'Next level',
+    pMore:'more OTP', pReach:'to reach #{r}', pTop:"You're at the top!", pLevel:'to become {a} {l}', pMax:'Highest level', pOn:'reached on {a}', pPlat:'Platforms', pUsed:'{n} used · since joining',
+    pLast7:'Last 7 days', tabs:{today:'Today', week:'Weekly', month:'Monthly', life:'Lifetime'} }
 };
 const t = (k, v) => { let s = L[LANG][k]; if (s === undefined) s = L.bn[k]; if (v && typeof s === 'string') for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
 function applyLang() {
@@ -513,11 +592,11 @@ function click(kind) {
       o2.connect(g2); g2.connect(actx.destination); o2.start(t0 + .08); o2.stop(t0 + .28); }
   } catch (e) {}
 }
-document.addEventListener('pointerdown', e => { if (e.target.closest('button')) click(); }, true);
+document.addEventListener('pointerdown', e => { if (e.target.closest('button,[data-u],.ticker,#meBox')) click(); }, true);
 function updSoundBtn() { $('soundBtn').textContent = SOUND ? '🔊' : '🔇'; }
 
 /* ================= Telegram + mode ================= */
-let THEME = store.get('theme', 'auto');   // auto = Telegram এর মতো, dark / light = নিজে বাছাই
+let THEME = store.get('theme2', 'light');   // auto = Telegram এর মতো, dark / light = নিজে বাছাই
 function applyMode() {
   const light = THEME === 'auto' ? tg.colorScheme === 'light' : THEME === 'light';
   document.documentElement.dataset.mode = light ? 'light' : 'dark';
@@ -531,6 +610,7 @@ const haptic = k => { try { tg.HapticFeedback && (k === 'ok' ? tg.HapticFeedback
 
 /* ================= Helpers ================= */
 const PERIODS = ['today', 'week', 'month', 'life'];
+let SHOWN = 27;   // প্রথমে কতজন (পডিয়ামের পরে) — Show more চাপলে আরও ৩০
 let PERIOD = PERIODS.includes(store.get('period', 'today')) ? store.get('period', 'today') : 'today';
 let data = null, lastRaw = '', myPhoto = store.get('myphoto', ''), loading = false, firstPaint = true, prevRank = 0;
 const tk = a => '৳' + Number(a || 0).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -579,6 +659,74 @@ const CROWN = `<svg class="crown" viewBox="0 0 64 48"><defs><linearGradient id="
   <circle cx="3" cy="13" r="3.6" fill="#fff6cf"/><circle cx="24" cy="6" r="3.6" fill="#fff6cf"/><circle cx="40" cy="6" r="3.6" fill="#fff6cf"/><circle cx="61" cy="13" r="3.6" fill="#fff6cf"/>
   <path d="M32 26 l5 5 -5 5 -5 -5z" fill="#ff3d6e" stroke="#fff" stroke-width="1.2"/></svg>`;
 
+/* ================= 📱 অ্যাপের রং / অক্ষর ================= */
+const APPS = { facebook:['#1877f2','f'], whatsapp:['#22c55e','WA'], telegram:['#229ed9','TG'], instagram:['#d62976','IG'], tiktok:['#111111','TT'], google:['#ea4335','G'],
+  youtube:['#ff0000','YT'], snapchat:['#f7d400','SC'], twitter:['#111111','X'], x:['#111111','X'], xapp:['#111111','X'], uber:['#111111','Ub'], imo:['#1e88e5','imo'],
+  ebay:['#e53238','eB'], amazon:['#ff9900','a'], microsoft:['#00a4ef','MS'], apple:['#333333',''], discord:['#5865f2','DC'], viber:['#7360f2','V'], line:['#06c755','L'],
+  wechat:['#07c160','WC'], signal:['#3a76f0','S'], netflix:['#e50914','N'], binance:['#f0b90b','B'], paypal:['#003087','P'], linkedin:['#0a66c2','in'], tinder:['#fd267a','T'],
+  rednote:['#ff2442','RN'], alligator:['#4b5563','AL'], other:['#64748b','•'] };
+const appTag = (k, name, cls) => { const a = APPS[k] || ['hsl(' + hueOf(k) + ' 55% 46%)', String(name || k || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 2).toUpperCase() || '•'];
+  return `<span class="al ${cls || ''}" style="--c:${a[0]};${k === 'snapchat' || k === 'binance' ? 'color:#222' : ''}">${esc(a[1])}</span>`; };
+const appKey = n => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'other';
+
+/* ================= 🔴 লাইভ OTP লাইন ================= */
+let tickList = [], tickI = 0, tickTimer = null, tickSig = '';
+function renderTicker(live) {
+  const on = Array.isArray(live) && live.length > 0;
+  $('ticker').classList.toggle('on', on);
+  if (!on) { clearInterval(tickTimer); tickTimer = null; return; }
+  const sig = live.map(x => x.k + x.t).join(',');
+  if (sig === tickSig) return; tickSig = sig; tickList = live.slice(); tickI = 0;
+  showTick(true);
+  clearInterval(tickTimer); tickTimer = setInterval(() => showTick(false), 3200);
+}
+function tickHTML(x) { const s = Math.max(0, Math.floor(Date.now() / 1000 - x.t));
+  const ago = s < 60 ? s + 's' : s < 3600 ? Math.floor(s / 60) + 'm' : Math.floor(s / 3600) + 'h';
+  return `<b>${esc(x.n)}</b><span class="ap">${appTag(appKey(x.s), x.s)}${esc(x.s || 'OTP')}</span><span class="pl1">+1 OTP</span><small>${ago}</small>`; }
+function showTick(first) {
+  if (!tickList.length) return;
+  const v = $('tickV'), x = tickList[tickI % tickList.length]; tickI++;
+  const el = document.createElement('div'); el.className = 'ti' + (first ? '' : ' in'); el.innerHTML = tickHTML(x); el.dataset.u = x.k;
+  const old = v.firstElementChild; v.appendChild(el);
+  if (!first) requestAnimationFrame(() => { el.classList.remove('in'); if (old) old.classList.add('out'); });
+  setTimeout(() => { while (v.children.length > 1) v.firstElementChild.remove(); }, 600);
+}
+
+/* ================= 👤 প্রোফাইল ================= */
+const DOW = { en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], bn: ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'] };
+async function openProfile(k) {
+  if (!k || (data && data.profile_on === false)) return;
+  haptic('medium'); openSheet('profSheet');
+  const b = $('profBody'), fromList = (data && data.top || []).find(u => u.k === k), rk = data && data.ranks ? data.ranks[k] : null;
+  b.innerHTML = `<div class="pf-h"><div class="ring">${avatar(fromList ? fromList.n : '?', fromList ? fromList.p : '')}</div><div style="min-width:0"><div class="pf-nm">${esc(fromList ? fromList.n : '…')}</div><div class="pf-id">${t('loading')}</div></div></div>
+    <div class="sk pf-sk"></div><div class="sk pf-sk"></div><div class="sk pf-sk" style="height:200px"></div>`;
+  let j;
+  try { j = await post({ action: 'profile', u: k }, 15000); } catch (e) { b.innerHTML = `<div class="empty"><div class="em">📡</div><h3>${t('errT')}</h3></div>`; return; }
+  const p = j.p, rank = rk ? rk[0] : 0, LANGd = DOW[LANG] || DOW.en;
+  // পরের র‍্যাঙ্ক
+  let nextHtml = '';
+  if (rank === 1) nextHtml = `<p>👑 <b>${t('pTop')}</b></p><div class="pf-bar"><i style="width:100%"></i></div>`;
+  else if (rank > 1) { const above = (data.top || []).find(u => u.r === rank - 1), mine = rk[1];
+    if (above) nextHtml = `<p><b>${fmt(above.o - mine + 1)} ${t('pMore')}</b> ${t('pReach', {r: rank - 1})}</p><div class="pf-bar"><i style="width:${Math.max(4, Math.min(100, mine / above.o * 100)).toFixed(1)}%"></i></div>`; }
+  else nextHtml = `<p>${t('noOtpP')[PERIOD]}</p>`;
+  // লেভেল
+  const m = p.master; let lvHtml = '';
+  if (m) lvHtml = m.next ? `<p><b>${fmt(m.next.need)} ${t('pMore')}</b> ${t('pLevel', {l: m.next.level, a: m.app})}</p><div class="pf-bar"><i style="width:${Math.max(4, Math.min(100, (m.n - m.next.from) / (m.next.at - m.next.from) * 100)).toFixed(1)}%"></i></div>`
+                    : `<p><b>${t('pMax')}</b> ${t('pOn', {a: m.app})}</p><div class="pf-bar"><i style="width:100%"></i></div>`;
+  const tot = p.plat.reduce((s, x) => s + x.n, 0) || 1, mx7 = Math.max(1, ...p.days.map(x => x.n)), sum7 = p.days.reduce((s, x) => s + x.n, 0);
+  b.innerHTML = `
+    <div class="pf-h"><div class="ring">${avatar(p.name, p.photo)}</div><div style="min-width:0"><div class="pf-nm">${esc(p.name)}${k === ME_KEY ? `<span class="me-tag">${t('you')}</span>` : ''}</div><div class="pf-id">ID ${esc(p.id)}</div>
+      ${m ? `<div class="badge2">${appTag(appKey(m.app), m.app)}<span><b>${esc(m.app)} ${esc(m.level)}</b><small>${'★'.repeat(m.stars)}${'☆'.repeat(4 - m.stars)}</small></span></div>` : ''}</div></div>
+    <div class="pf-st"><div><small>${t('pRank')}</small><b>${rank ? '#' + fmt(rank) : '—'}</b></div><div><small>${t('pToday')}</small><b>${fmt(p.today)}</b></div><div><small>${t('p7')}</small><b>${fmt(p.d7)}</b></div><div><small>${t('pAll')}</small><b>${fmt(p.all)}</b></div></div>
+    <div class="pf-card"><span class="ic">🚀</span><div class="tx"><small>${t('pNext')} · ${esc(t('tabs')[PERIOD])}</small>${nextHtml}</div></div>
+    ${m ? `<div class="pf-card"><span class="ic">🏅</span><div class="tx"><small>${t('pNextL')}</small>${lvHtml}</div></div>` : ''}
+    ${p.plat.length ? `<div class="pf-sec">${t('pPlat')}<span>${t('pUsed', {n: fmt(p.plat_n)})}</span></div>` + p.plat.map(x => `<div class="pf-pl">${appTag(appKey(x.k), x.name, 'big')}<div class="mid"><div>${esc(x.name)}<small>${Math.round(x.n / tot * 100)}%</small></div><div class="pf-bar"><i style="width:${Math.max(2, x.n / tot * 100).toFixed(1)}%"></i></div></div><span class="cnt">${fmt(x.n)}</span></div>`).join('') : ''}
+    <div class="pf-sec">${t('pLast7')}<span>${fmt(sum7)} OTP</span></div>
+    <div class="pf-7">${p.days.map(x => { const dd = new Date(Date.UTC(+x.d.slice(0, 4), +x.d.slice(4, 6) - 1, +x.d.slice(6, 8)));
+      return `<div><b>${x.n ? fmt(x.n) : ''}</b><i class="${x.n ? '' : 'z'}" style="height:${x.n ? Math.max(6, x.n / mx7 * 100) : 3}%"></i><small>${LANGd[dd.getUTCDay()]}</small></div>`; }).join('')}</div>`;
+}
+document.addEventListener('click', e => { const el = e.target.closest('[data-u]'); if (!el || el.closest('#profSheet')) return; openProfile(el.dataset.u); });
+
 /* ================= Render ================= */
 const isMe = u => ME_KEY && u && u.k === ME_KEY;
 const youTag = u => isMe(u) ? `<span class="me-tag">${t('you')}</span>` : '';
@@ -587,7 +735,7 @@ function place(u, r, prize) {
   const sup = r === 1 ? 'st' : r === 2 ? 'nd' : 'rd';
   if (!u) return `<div class="pl p${r} ghost"><div class="who">${r > 1 ? `<span class="medal">${MEDAL[r]}</span>` : CROWN}<div class="ring"><div class="av">?</div></div><div class="nm">—</div><div class="sc">0</div></div>
     <div class="blk"><div class="tp"></div><div class="fr"><span class="rn">${r}<sup>${sup}</sup></span></div></div></div>`;
-  return `<div class="pl p${r}">
+  return `<div class="pl p${r}"${PROF_ON() ? ` data-u="${esc(u.k)}"` : ''}>
     <div class="who">${r === 1 ? CROWN : `<span class="medal">${MEDAL[r]}</span>`}
       <div class="ring">${avatar(u.n, u.p)}</div>
       <div class="nm">${esc(u.n)}${youTag(u)}</div>
@@ -607,7 +755,8 @@ function podiumHtml(top, prizes) {
     <div class="arena-h">🏆 <b>${esc(t('champs')[PERIOD])}</b> 🏆</div>
     <div class="podium3d">${place(top[1], 2, prizes[1])}${place(top[0], 1, prizes[0])}${place(top[2], 3, prizes[2])}</div><div class="floor"></div></div>`;
 }
-const rowHtml = (u, i, max) => `<div class="rk-row${isMe(u) ? ' mine' : ''}" style="animation-delay:${Math.min(.15 + i * .03, .55)}s">
+const PROF_ON = () => !(data && data.profile_on === false);
+const rowHtml = (u, i, max) => `<div class="rk-row${isMe(u) ? ' mine' : ''}"${PROF_ON() ? ` data-u="${esc(u.k)}"` : ''} style="animation-delay:${Math.min(.15 + i * .03, .55)}s">
   <div class="pos"><span>${u.r}</span></div>${avatar(u.n, u.p)}
   <div class="mid"><div class="nm">${esc(u.n)}${u.r <= 10 ? '<span class="fire">🔥</span>' : ''}${youTag(u)}</div><div class="bar"><i style="width:${Math.max(4, Math.min(100, (u.o || 0) / (max || 1) * 100)).toFixed(1)}%"></i></div></div>
   <div class="pts">${fmt(u.o)}<small>OTP</small><div class="tk">${tk(u.a)}</div></div></div>`;
@@ -632,9 +781,13 @@ function render() {
   else {
     html = podiumHtml(top, prizes);
     const rest = top.slice(3);
-    if (rest.length) html += `<div class="head"><b>${t('top', {n: top.length})}</b><span>${esc(d.date || '')}</span></div><div class="board panel">${rest.map((u, i) => rowHtml(u, i, top[0].o)).join('')}</div>`;
+    const shown = rest.slice(0, SHOWN), left = rest.length - shown.length;
+    if (rest.length) html += `<div class="head"><b>${t('top', {n: top.length})}</b><span>${esc(d.date || '')}</span></div><div class="board panel">${shown.map((u, i) => rowHtml(u, i, top[0].o)).join('')}</div>`
+      + (left > 0 ? `<button class="more" id="moreBtn">⌄ ${t('more')} <u>${t('moreN', {n: fmt(left)})}</u></button>` : '');
   }
   $('content').innerHTML = html;
+  const mb = $('moreBtn'); if (mb) mb.onclick = () => { SHOWN += 30; firstPaint = true; document.body.classList.remove('calm'); render(); haptic(); };
+  renderTicker(d.live);
   renderMe(top);
   firstPaint = false;
 }
@@ -746,14 +899,15 @@ async function refresh() {
   b.classList.remove('spin');
 }
 $('refreshBtn').onclick = refresh;
+$('meBox').addEventListener('click', () => { if (ME_KEY && PROF_ON()) openProfile(ME_KEY); });
 $('langBtn').onclick = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; store.set('lang2', LANG); applyLang(); if (data) render(); haptic(); };
 $('themeBtn').onclick = () => {
   const nowLight = document.documentElement.dataset.mode === 'light';
-  THEME = nowLight ? 'dark' : 'light'; store.set('theme', THEME); applyMode(); haptic();
+  THEME = nowLight ? 'dark' : 'light'; store.set('theme2', THEME); applyMode(); haptic();
 };
 function showPeriod(p, quiet) {
   if (!PERIODS.includes(p)) return;
-  PERIOD = p; store.set('period', p); setPeriodText(); prevRank = 0;
+  PERIOD = p; store.set('period', p); setPeriodText(); prevRank = 0; SHOWN = 27;
   const c = store.get('cache_' + p, '');
   lastRaw = ''; data = null; firstPaint = true; document.body.classList.remove('calm');
   if (c) try { data = JSON.parse(c); lastRaw = c; render(); } catch (e) {}
@@ -783,6 +937,7 @@ function fillAdmin() {
   $('aTitle').value = AS.title || '';
   document.querySelectorAll('#admSheet .seg').forEach(sg => sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', String(AS[sg.dataset.k]) === b.dataset.v)));
   $('aShowPrize').classList.toggle('on', !!AS.show_prizes);
+  $('aShowPhotos').classList.toggle('on', AS.show_photos !== false); $('aLive').classList.toggle('on', AS.live_feed !== false); $('aProfile').classList.toggle('on', AS.profile_on !== false);
   ['aP1', 'aP2', 'aP3'].forEach((id, i) => $(id).value = (AS.prizes || [])[i] || '');
   $('aNote').value = AS.note || '';
   $('aAccent').innerHTML = Object.entries(ACC).map(([k, c]) => `<button data-a="${k}" class="${AS.accent === k ? 'on' : ''}" style="background:${c}"></button>`).join('');
@@ -808,6 +963,9 @@ $('admSheet').addEventListener('click', e => {
   else if (ac) { readForm(); AS.accent = ac.dataset.a; fillAdmin(); document.documentElement.dataset.accent = AS.accent; haptic(); }
   else if (e.target.id === 'aEnabled') { readForm(); AS.enabled = !AS.enabled; fillAdmin(); haptic(); }
   else if (e.target.id === 'aShowPrize') { readForm(); AS.show_prizes = !AS.show_prizes; fillAdmin(); haptic(); }
+  else if (e.target.id === 'aShowPhotos') { readForm(); AS.show_photos = AS.show_photos === false; fillAdmin(); haptic(); }
+  else if (e.target.id === 'aLive') { readForm(); AS.live_feed = AS.live_feed === false; fillAdmin(); haptic(); }
+  else if (e.target.id === 'aProfile') { readForm(); AS.profile_on = AS.profile_on === false; fillAdmin(); haptic(); }
 });
 $('aSave').onclick = async () => {
   if (!AS) return;
