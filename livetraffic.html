@@ -62,13 +62,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
 .chip{position:absolute;z-index:4;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:999px;white-space:nowrap;
   background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(232,240,255,.93));color:#0b1730;box-shadow:0 10px 20px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.55);
-  animation:flyIn .8s cubic-bezier(.2,.9,.25,1.2) both,drift 3.2s ease-in-out .8s infinite alternate}
+  will-change:transform,opacity}
 @keyframes flyIn{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.55) rotate(var(--rt))}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 .chip.old{animation:flyOut .5s ease-in forwards}
 @keyframes flyOut{from{opacity:1}to{opacity:0;transform:scale(.6) translateY(-8px)}}
-.burst{position:absolute;z-index:3;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(74,222,128,.65);animation:burst .9s ease-out forwards}
-@keyframes burst{to{box-shadow:0 0 0 46px rgba(74,222,128,0)}}
+.burst{position:absolute;z-index:3;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(74,222,128,.4);animation:burst .8s ease-out forwards}
+@keyframes burst{to{box-shadow:0 0 0 30px rgba(74,222,128,0)}}
 .chip .av{width:26px;height:26px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
   background:linear-gradient(145deg,hsl(var(--h) 80% 60%),hsl(calc(var(--h) + 40) 70% 45%));box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80}
 .chip .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -124,7 +124,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .fg{width:46px;height:34px;border-radius:9px;flex:none;position:relative;overflow:hidden;background:var(--card2);
   box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent),0 8px 16px -8px rgba(15,23,42,.55)}
 .fg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:wave 4s ease-in-out infinite;transform-origin:left center}
-@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-1.6deg) scaleX(1.03)}}
+@keyframes wave{0%,100%{transform:skewY(0)}50%{transform:skewY(-1.4deg)}}
 .fg b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
 .fg::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18));border-radius:inherit}
 .fg::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:fshine 4.5s ease-in-out infinite}
@@ -156,7 +156,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .gn{flex:none;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#22b455,#15803d);box-shadow:0 12px 22px -10px #15803d,inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,filter .2s}
 .gn:active{transform:scale(.95)}
 .gn.busy{filter:grayscale(.4) brightness(.9);pointer-events:none}
-.gn.off{background:linear-gradient(180deg,#94a3b8,#64748b);box-shadow:none;pointer-events:none}
+.gn.pz{background:linear-gradient(180deg,#94a3b8,#64748b);box-shadow:0 10px 20px -12px #475569}
 
 /* 🕒 আজকের ট্রাফিক */
 .tb{border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
@@ -176,7 +176,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 :root[data-mode="dark"] .try{color:#93c5fd;border-color:rgba(147,197,253,.45)}
 .try.run{color:var(--ok);border-color:var(--okln);background:var(--okbg)}
 .try.run i{width:7px;height:7px;border-radius:50%;background:var(--ok2);animation:pulse 1.8s infinite}
-.try.off{color:var(--mute);border-color:var(--line2);background:none;pointer-events:none}
+.try.pz{color:var(--sub);border-color:var(--line2);background:none}
 .empty{text-align:center;color:var(--sub);padding:28px 16px;font-size:14px;font-weight:700;line-height:1.7}
 .empty .emo{width:44px;height:44px;display:block;margin:0 auto 6px}
 .sk{height:120px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;position:relative;overflow:hidden}
@@ -296,7 +296,7 @@ setTimeout(() => { if (VOL && (!AC || AC.state !== 'running')) $('tap').classLis
 
 /* ---------- 🔴 লাইভ OTP — চার দিক থেকে উড়ে আসে ---------- */
 let seen = new Set(), since = 0, queue = [], showing = false, lastShow = 0, firstFeed = true;
-const MAXC = () => $('stage').clientWidth >= 470 ? 4 : 3;   // একসাথে ৩–৪ জন
+const MAXC = () => 4;
 let SLOTS = [];   // মঞ্চের কোন জায়গায় কে বসে আছে
 function chipHtml(i) {
   const pf = i.ph && API ? `<img src="${API}?action=pfp&k=${esc(i.k)}" alt="" onerror="this.remove()">` : '';
@@ -305,34 +305,38 @@ function chipHtml(i) {
     <span class="fl">${fi ? `<img src="${fi}" alt="" onerror="this.replaceWith(document.createTextNode('${fe}'))">` : fe}</span><span class="plus">+1 OTP</span>`;
 }
 function fly(i) {
+  // ✈️ এক দিক দিয়ে ঢোকে, না থেমে অন্য দিক দিয়ে বেরিয়ে যায় (প্রায় ১.৪ সেকেন্ডে) — একসাথে কয়েকজন উড়তে পারে
   const st = $('stage'); $('wait').style.display = 'none';
-  const W = st.clientWidth, H = st.clientHeight, cols = W >= 470 ? 4 : 3, cw = W / cols, rows = 2, top0 = 26, rh = (H - top0 - 4) / rows;
-  SLOTS = SLOTS.filter(x => x.el.isConnected && !x.el.classList.contains('old'));
-  while (SLOTS.length >= MAXC()) { const o = SLOTS.shift(); o.el.classList.add('old'); setTimeout(() => o.el.remove(), 520); }
-  const used = new Set(SLOTS.map(x => x.s)), usedCol = new Set(SLOTS.map(x => x.s % cols));
-  let free = [...Array(cols * rows).keys()].filter(k => !used.has(k) && !usedCol.has(k % cols));   // আগে ফাঁকা কলামে — যাতে ঢেকে না যায়
-  if (!free.length) free = [...Array(cols * rows).keys()].filter(k => !used.has(k));
-  const slot = free[Math.floor(Math.random() * free.length)] ?? 0;
-  const c = document.createElement('div'); c.className = 'chip new'; c.title = (i.n || '') + ' · ' + (i.c || '') + ' · ' + (i.s || ''); c.innerHTML = chipHtml(i);
-  const col = slot % cols, row = Math.floor(slot / cols) % rows;
+  const W = st.clientWidth, H = st.clientHeight, top0 = 24;
+  const c = document.createElement('div'); c.className = 'chip'; c.title = (i.n || '') + ' · ' + (i.c || '') + ' · ' + (i.s || ''); c.innerHTML = chipHtml(i);
   c.style.visibility = 'hidden'; st.appendChild(c);
-  const cwid = c.offsetWidth || 96;
-  const x = Math.max(4, Math.min(W - cwid - 4, col * cw + (cw - cwid) / 2 + (Math.random() * 18 - 9)));
-  const y = top0 + row * rh + (rh - 32) / 2 + (Math.random() * 8 - 4);    // কেউ একটু উপরে, কেউ নিচে — এলোমেলো
-  c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.visibility = '';
-  const side = Math.floor(Math.random() * 4), v = [['-' + (x + 120) + 'px', '0px', '-14deg'], [(W - x + 40) + 'px', '0px', '14deg'], ['0px', '-' + (y + 40) + 'px', '0deg'], ['0px', (H - y + 20) + 'px', '0deg']][side];
-  c.style.setProperty('--dx', v[0]); c.style.setProperty('--dy', v[1]); c.style.setProperty('--rt', v[2]); c.style.animationDelay = '0s,' + (0.8 + Math.random()).toFixed(2) + 's';
-  SLOTS.push({ el: c, s: slot }); setTimeout(() => c.classList.remove('new'), 1300);
-  setTimeout(() => { if (c.isConnected && !c.classList.contains('old')) { c.classList.add('old'); setTimeout(() => c.remove(), 520); } }, 9000);   // ৯ সেকেন্ড পর নিজে মিলিয়ে যায়
-  const b = document.createElement('i'); b.className = 'burst'; b.style.left = (x + 16) + 'px'; b.style.top = (y + 16) + 'px'; st.appendChild(b); setTimeout(() => b.remove(), 1000);
+  const cw = c.offsetWidth || 110, ch = c.offsetHeight || 32;
+  const ry = () => top0 + Math.random() * Math.max(4, H - top0 - ch - 4), rx = () => Math.random() * Math.max(4, W - cw);
+  const P = {   // চার দিকের বাইরে থেকে শুরু / শেষ
+    L: () => [-cw - 10, ry()], R: () => [W + 10, ry()], T: () => [rx(), -ch - 6], B: () => [rx(), H + 6] };
+  const sides = ['L', 'R', 'T', 'B'], a = sides[Math.floor(Math.random() * 4)];
+  const opp = { L: ['R', 'R', 'T', 'B'], R: ['L', 'L', 'T', 'B'], T: ['B', 'B', 'L', 'R'], B: ['T', 'T', 'L', 'R'] }[a];
+  const z = opp[Math.floor(Math.random() * opp.length)];
+  const [x0, y0] = P[a](), [x1, y1] = P[z](), mx = (x0 + x1) / 2 + (Math.random() * 60 - 30), my = Math.max(top0, Math.min(H - ch - 2, (y0 + y1) / 2 + (Math.random() * 24 - 12)));
+  const rot = (Math.random() * 10 - 5).toFixed(1), dur = 1300 + Math.random() * 400;
+  c.style.left = '0px'; c.style.top = '0px'; c.style.visibility = '';
+  const an = c.animate([
+    { transform: `translate(${x0}px,${y0}px) rotate(${-rot}deg) scale(.9)`, opacity: 0 },
+    { transform: `translate(${(x0 * 2 + mx) / 3}px,${(y0 * 2 + my) / 3}px) rotate(0deg) scale(1)`, opacity: 1, offset: .3 },
+    { transform: `translate(${mx}px,${my}px) scale(1.06)`, opacity: 1, offset: .5 },
+    { transform: `translate(${(x1 * 2 + mx) / 3}px,${(y1 * 2 + my) / 3}px) rotate(0deg) scale(1)`, opacity: 1, offset: .7 },
+    { transform: `translate(${x1}px,${y1}px) rotate(${rot}deg) scale(.9)`, opacity: 0 }
+  ], { duration: dur, easing: 'linear', fill: 'forwards' });
+  an.onfinish = () => c.remove(); setTimeout(() => c.isConnected && c.remove(), dur + 500);
+  setTimeout(() => { if (!st.isConnected) return; const b = document.createElement('i'); b.className = 'burst'; b.style.left = (mx + cw / 2) + 'px'; b.style.top = (my + ch / 2) + 'px'; st.appendChild(b); setTimeout(() => b.remove(), 1000); }, dur * .45);
   ding(); try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {}
   lastShow = Date.now(); $('stc').textContent = hm(i.t);
 }
 function pump() {
   if (showing) return; const i = queue.shift(); if (!i) return;
-  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, queue.length > 4 ? 500 : 1100);
+  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, queue.length > 4 ? 280 : 520);
 }
-setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 30000) { $('stage').querySelectorAll('.chip').forEach(c => { c.classList.add('old'); setTimeout(() => c.remove(), 460); }); $('wait').style.display = ''; lastShow = 0; } }, 2000);
+setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 6000) { $('wait').style.display = ''; lastShow = 0; } }, 1000);
 async function feed() {
   if (!API || document.hidden) return;
   try {
@@ -371,12 +375,12 @@ function liveCard(r, i) {
     <div class="lb"><div class="rc"><p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22a55a"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Receiving OTP · started ${hm(r.run)}</p><div class="stp"></div></div>
       ${gnBtn(r, 'gn')}</div></div>`;
 }
-const gnBtn = (r, cls) => !r.id ? `<button class="${cls} off">Not in bot</button>` : r.paused ? `<button class="${cls} off">⏸ Paused</button>`
+const gnBtn = (r, cls) => r.paused ? `<button class="${cls} pz" data-g="${esc(r.id)}">⏸ Paused</button>`
   : `<button class="${cls}" data-g="${esc(r.id)}">${cls === 'gn' ? '⚡ Get Number →' : 'Try now →'}</button>`;
 function todayRow(r, i) {
   const d = r.day.slice(), f = Math.max(0, Math.floor((r.first - (now() - (now() + 21600) % 86400)) / 1800)), cut = d.slice(f, Math.floor(((now() + 21600) % 86400) / 1800) + 1);
   const col = r.live ? '#22a55a' : '#3b6fe0';
-  const btn = r.live ? (r.paused || !r.id ? gnBtn(r, 'try') : `<button class="try run" data-g="${esc(r.id)}"><i></i>Running Traffic</button>`) : gnBtn(r, 'try');
+  const btn = r.live && !r.paused ? `<button class="try run" data-g="${esc(r.id)}"><i></i>Running Traffic</button>` : gnBtn(r, 'try');
   return `<div class="tr">${flag(r.cc)}<div class="nm"><b>${esc(r.name)}</b><span>${app(r.pl, 'sm')}${esc(r.pl)} <u>· ${r.n.toLocaleString()}</u></span></div>
     ${spark(smooth(cut.length > 1 ? cut : [0, ...cut]), 74, 34, col, 'td' + i, 0)}
     <div class="rt"><small>▶ Start ${hm(r.first)}</small>${btn}</div></div>`;
