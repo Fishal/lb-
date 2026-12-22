@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#eaf1ff">
+<title>Live Traffic — GetPaid OTP 2.0</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#eaf1ff; --bg2:#f6f9ff; --card:#ffffff; --card2:#f4f7fd; --line:#e1e9f6; --line2:#cfdcf0;
+  --tx:#0b1730; --sub:#56698a; --mute:#93a3bd;
+  --ac:#2563eb; --ac2:#60a5fa;
+  --ok:#16a34a; --ok2:#22c55e; --okbg:#e8f9ee; --okln:#a7e8bf;
+  --vi:#7c3aed; --vibg:#f1e9ff; --viln:#d9c6ff;
+  --hero:linear-gradient(150deg,#2f6bff 0%,#2449d6 45%,#1b2f9c 100%);
+  --sh:0 14px 30px -20px rgba(30,64,175,.45); --sh2:0 2px 10px -6px rgba(30,64,175,.25);
+}
+:root[data-mode="dark"]{
+  --bg:#070b16; --bg2:#0b1222; --card:#0f1729; --card2:#0c1322; --line:rgba(120,150,230,.12); --line2:rgba(120,150,230,.22);
+  --tx:#eef3ff; --sub:#8fa0c0; --mute:#5b6a88;
+  --ok:#34d399; --ok2:#22c55e; --okbg:rgba(34,197,94,.10); --okln:rgba(52,211,153,.35);
+  --vi:#a78bfa; --vibg:rgba(124,58,237,.14); --viln:rgba(167,139,250,.35);
+  --hero:linear-gradient(150deg,#1e40af 0%,#172e86 50%,#0f1c55 100%);
+  --sh:0 16px 34px -22px rgba(0,0,0,.9); --sh2:0 2px 12px -6px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);min-height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;color:var(--tx);padding:10px 12px calc(24px + env(safe-area-inset-bottom));-webkit-user-select:none;user-select:none;-webkit-font-smoothing:antialiased;transition:background .3s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 35% at 100% 0%,color-mix(in srgb,var(--ac2) 26%,transparent),transparent 70%),radial-gradient(60% 35% at 0% 40%,color-mix(in srgb,#a78bfa 14%,transparent),transparent 70%)}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto}
+.emo{width:1.25em;height:1.25em;vertical-align:-.28em;object-fit:contain}
+
+/* ===== 🏦 হিরো ===== */
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:14px 14px 12px;color:#fff;background:var(--hero);box-shadow:0 24px 44px -22px #1d3bb3,inset 0 1px 0 rgba(255,255,255,.25)}
+.hero::before{content:"";position:absolute;right:-70px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 65%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 20% 30%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 70% 15%,rgba(255,255,255,.6),transparent),radial-gradient(1.3px 1.3px at 85% 60%,rgba(255,255,255,.5),transparent),radial-gradient(1px 1px at 40% 80%,rgba(255,255,255,.5),transparent);pointer-events:none}
+.ht{position:relative;z-index:2;display:flex;align-items:center;gap:11px}
+.lg{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2b3a8f,#121a52);box-shadow:0 0 0 2.5px #f5c542,0 0 18px rgba(245,197,66,.55),inset 0 0 10px rgba(0,0,0,.4)}
+.lg svg{width:26px;height:26px}
+.bn{min-width:0}
+.bn h1{font-size:21px;font-weight:900;letter-spacing:-.4px;line-height:1.05;white-space:nowrap}
+.bn h1 em{font-style:normal;background:linear-gradient(180deg,#ffe58a,#f5b70a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bn p{font-size:11px;font-weight:700;opacity:.8;margin-top:3px;letter-spacing:.3px}
+.hbtn{margin-left:auto;display:flex;gap:8px}
+.ib{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-size:18px;transition:transform .15s}
+.ib:active{transform:scale(.9)}
+/* 🔴 লাইভ OTP মঞ্চ */
+.stage{position:relative;z-index:2;margin-top:12px;height:96px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(3,10,40,.55),rgba(3,10,40,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 10px 30px rgba(0,0,0,.25)}
+.stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 32px,56px 100%;pointer-events:none}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(120,180,255,.12),transparent);transform:translateX(-100%);animation:scan 3.6s linear infinite;pointer-events:none}
+@keyframes scan{to{transform:translateX(100%)}}
+.stl{position:absolute;left:10px;top:8px;z-index:3;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;letter-spacing:1.2px;opacity:.92}
+.stl i{width:7px;height:7px;border-radius:50%;background:#4ade80;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.75)}70%{box-shadow:0 0 0 8px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
+.stc{position:absolute;right:10px;top:7px;z-index:3;font-size:10.5px;font-weight:800;opacity:.75;font-variant-numeric:tabular-nums}
+.wait{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700;opacity:.65;padding-top:10px}
+.wait span::after{content:"";animation:dots 1.4s steps(4) infinite}
+@keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.row{position:absolute;left:0;right:0;top:24px;bottom:6px;z-index:4;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;overflow:hidden}
+.chip{flex:none;display:flex;align-items:center;gap:5px;padding:4px 8px 4px 4px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(232,240,255,.94));color:#0b1730;box-shadow:0 10px 20px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.55);
+  animation:flyIn .75s cubic-bezier(.2,.9,.25,1.2) both}
+@keyframes flyIn{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6) rotate(var(--rt))}to{opacity:1;transform:none}}
+.chip.old{animation:flyOut .45s ease-in forwards}
+@keyframes flyOut{to{opacity:0;transform:scale(.6);width:0;padding:0;margin:0 -4px}}
+.chip .av{width:28px;height:28px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
+  background:linear-gradient(145deg,hsl(var(--h) 80% 60%),hsl(calc(var(--h) + 40) 70% 45%));box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80}
+.chip .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip .fl{width:20px;height:14px;border-radius:3px;flex:none;overflow:hidden;display:grid;place-items:center;font-size:13px;line-height:1;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.chip .fl img{width:100%;height:100%;object-fit:cover}
+.chip .plus{font-size:12px;font-weight:900;color:#15803d;word-spacing:1px}
+.chip.new .av{animation:ringP 1.2s ease-out}
+@keyframes ringP{0%{box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80,0 0 0 3.2px rgba(74,222,128,.7)}100%{box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80,0 0 0 14px rgba(74,222,128,0)}}
+@media(max-width:370px){.chip .fl{display:none}}
+/* ভলিউম */
+.vol{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin-top:10px}
+.vb{height:36px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;background:rgba(5,15,60,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .15s}
+.vb:active{transform:scale(.93)}
+.eq{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;height:30px}
+.eq i{width:4px;border-radius:4px;background:rgba(255,255,255,.28);height:8px;transition:background .3s}
+.eq i.on{background:linear-gradient(180deg,#86efac,#22c55e);animation:eq 1s ease-in-out infinite}
+.eq.mute i.on{animation:none;background:rgba(255,255,255,.28)}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.vl{min-width:30px;text-align:center;font-size:11px;font-weight:900;opacity:.85;font-variant-numeric:tabular-nums}
+
+/* ===== স্ট্যাট ===== */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.st{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;padding:12px;border-radius:20px;box-shadow:var(--sh2)}
+.st.g{background:linear-gradient(140deg,color-mix(in srgb,var(--okbg) 100%,#fff 0%),var(--card));border:1.5px solid var(--okln)}
+.st.v{background:linear-gradient(140deg,var(--vibg),var(--card));border:1.5px solid var(--viln)}
+.st .ic{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
+.st.g .ic{background:linear-gradient(160deg,#34d058,#15803d);box-shadow:0 10px 18px -8px #16a34a}
+.st.v .ic{background:linear-gradient(160deg,#a78bfa,#6d28d9);box-shadow:0 10px 18px -8px #7c3aed}
+.st .ic svg{width:22px;height:22px}
+.st b{display:block;font-size:19px;font-weight:900;letter-spacing:-.4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st span{font-size:11.5px;font-weight:700;color:var(--sub)}
+.st .dot{position:absolute;right:10px;top:10px;width:9px;height:9px;border-radius:50%;background:#22c55e;animation:pulse 1.8s infinite}
+.st .glb{position:absolute;right:-14px;bottom:-16px;width:62px;height:62px;opacity:.13}
+
+/* ===== প্লাটফর্ম ===== */
+.pf{display:flex;gap:8px;overflow-x:auto;margin:14px -12px 0;padding:2px 12px 6px;scrollbar-width:none}
+.pf::-webkit-scrollbar{display:none}
+.pc{flex:none;height:40px;display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 6px;border-radius:999px;background:var(--card);border:1px solid var(--line2);font-size:14px;font-weight:800;box-shadow:var(--sh2);transition:transform .15s}
+.pc:active{transform:scale(.95)}
+.pc.all{padding-left:12px}
+.pc.on{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;border-color:transparent;box-shadow:0 10px 20px -10px #2563eb}
+.al{width:28px;height:28px;border-radius:9px;flex:none;position:relative;overflow:hidden;display:inline-grid;place-items:center;font:900 11px/1 system-ui;color:#fff;background:var(--c,#64748b)}
+.al img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .2s;background:#fff}
+.al.ok img{opacity:1}.al.ok b{opacity:0}
+.al.sm{width:20px;height:20px;border-radius:6px;font-size:8.5px}
+
+/* ===== সেকশন ===== */
+.sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:16px 4px 9px}
+.sh b{display:flex;align-items:center;gap:7px;font-size:18px;font-weight:900;letter-spacing:-.3px}
+.sh span{font-size:12px;color:var(--sub);font-weight:700}
+.sh span.lk{color:var(--ac);font-weight:800}
+:root[data-mode="dark"] .sh span.lk{color:var(--ac2)}
+.fg{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;position:relative;background:var(--card2);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line2),0 6px 12px -6px rgba(0,0,0,.4)}
+.fg img{width:100%;height:100%;object-fit:cover;transform:scale(1.5)}
+.fg b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
+
+/* 🟢 লাইভ কার্ড */
+.lv{position:relative;overflow:hidden;margin-bottom:10px;padding:12px 12px 12px;border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--okbg) 70%,var(--card)),var(--card));border:1.6px solid var(--okln);box-shadow:var(--sh)}
+.lv.in{animation:inUp .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes inUp{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.lt{display:flex;align-items:center;gap:10px}
+.lt .nm{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lt .nm b{font-size:18px;font-weight:900;letter-spacing:-.3px}
+.lt .nm span{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:800;color:var(--sub)}
+.spd{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 6px;border-radius:999px;background:var(--card);border:1.6px solid var(--okln)}
+.spd svg{width:26px;height:18px}
+.spd div{line-height:1}
+.spd small{display:block;font-size:8.5px;font-weight:900;letter-spacing:1px;color:var(--ac)}
+.spd b{font-size:13.5px;font-weight:900;color:var(--ok)}
+.spd.good b{color:#d97706}.spd.slow b{color:#64748b}
+.spk{display:block;width:100%;height:46px;margin:6px 0 2px}
+.lb{display:flex;align-items:center;gap:10px;margin-top:4px}
+.lb .rc{flex:1;min-width:0}
+.lb .rc p{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.25;font-weight:800;color:var(--ok)}
+.lb .rc p svg{width:16px;height:16px;flex:none}
+.stp{height:7px;margin-top:7px;border-radius:9px;background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--ok2) 30%,transparent) 0 7px,color-mix(in srgb,var(--ok2) 12%,transparent) 7px 14px);background-size:20px 20px;animation:strp 1s linear infinite}
+@keyframes strp{to{background-position:20px 0}}
+.gn{flex:none;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#22b455,#15803d);box-shadow:0 12px 22px -10px #15803d,inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,filter .2s}
+.gn:active{transform:scale(.95)}
+.gn.busy{filter:grayscale(.4) brightness(.9);pointer-events:none}
+.gn.off{background:linear-gradient(180deg,#94a3b8,#64748b);box-shadow:none;pointer-events:none}
+
+/* 🕒 আজকের ট্রাফিক */
+.tb{border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
+.tb .sh{margin:0;padding:13px 14px;border-bottom:1px solid var(--line)}
+.tb .sh b{font-size:17px}
+.tr{display:flex;align-items:center;gap:10px;padding:11px 12px 11px 14px;border-bottom:1px solid var(--line)}
+.tr:last-child{border-bottom:0}
+.tr .nm{min-width:0;flex:1}
+.tr .nm b{display:block;font-size:15px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr .nm span{display:flex;align-items:center;gap:5px;margin-top:3px;font-size:12px;font-weight:800;color:var(--sub);white-space:nowrap;overflow:hidden}
+.tr .nm span u{text-decoration:none;font-weight:700;opacity:.8}
+.tr svg.ms{width:64px;height:34px;flex:none}
+.tr .rt{flex:none;text-align:right;min-width:104px}
+.tr .rt small{display:block;font-size:11.5px;font-weight:900;color:var(--ok);font-variant-numeric:tabular-nums}
+.tr .rt small u{text-decoration:none;color:var(--sub);font-weight:700}
+.try{margin-top:5px;height:30px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:900;color:var(--ac);border:1.6px solid color-mix(in srgb,var(--ac) 55%,transparent);background:color-mix(in srgb,var(--ac) 6%,transparent)}
+:root[data-mode="dark"] .try{color:#93c5fd;border-color:rgba(147,197,253,.45)}
+.try.run{color:var(--ok);border-color:var(--okln);background:var(--okbg)}
+.try.run i{width:7px;height:7px;border-radius:50%;background:var(--ok2);animation:pulse 1.8s infinite}
+.try.off{color:var(--mute);border-color:var(--line2);background:none;pointer-events:none}
+.empty{text-align:center;color:var(--sub);padding:28px 16px;font-size:14px;font-weight:700;line-height:1.7}
+.empty .emo{width:44px;height:44px;display:block;margin:0 auto 6px}
+.sk{height:120px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;position:relative;overflow:hidden}
+.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--ac2) 14%,transparent),transparent 70%);animation:shm 1.3s infinite}
+@keyframes shm{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.foot{text-align:center;margin-top:14px;font-size:11.5px;font-weight:700;color:var(--mute)}
+.toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-90px);max-width:92vw;padding:11px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line2);font-size:13.5px;font-weight:800;box-shadow:var(--sh);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:60;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.tap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);display:none}
+.tap.on{display:block;animation:inUp .4s both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="ht">
+      <div class="lg"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="13" width="3.2" height="7" rx="1.2" fill="#ffd34d"/><rect x="10.4" y="9" width="3.2" height="11" rx="1.2" fill="#ffd34d"/><rect x="16.8" y="5" width="3.2" height="15" rx="1.2" fill="#ffd34d"/><path d="M4 9.5 10 5l3.5 2.5L20 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="bn"><h1>GetPaid OTP <em>2.0</em></h1><p>LIVE TRAFFIC · REAL TIME</p></div>
+      <div class="hbtn"><button class="ib" id="modeBtn" aria-label="Theme">🌙</button></div>
+    </div>
+    <div class="stage" id="stage"><div class="stl"><i></i>LIVE OTP</div><div class="stc" id="stc"></div><div class="wait" id="wait"><span>Waiting for new OTP</span></div><div class="row" id="row"></div></div>
+    <div class="vol">
+      <button class="vb" id="vMinus">🔉 Vol –</button>
+      <div class="eq" id="eq"></div>
+      <span class="vl" id="vl">3/5</span>
+      <button class="vb" id="vPlus">🔊 Vol +</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="st g"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="3.4" height="8" rx="1.2" fill="#fff"/><rect x="10.3" y="8" width="3.4" height="12" rx="1.2" fill="#fff"/><rect x="16.6" y="4" width="3.4" height="16" rx="1.2" fill="#fff"/></svg></div>
+      <div><b id="sN">—</b><span>working right now</span></div>
+      <svg class="glb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+    <div class="st v"><i class="dot"></i><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+      <div><b id="sL">—</b><span>last OTP received</span></div></div>
+  </div>
+
+  <div class="pf" id="pf"></div>
+
+  <div class="sh"><b><img class="emo" data-e="1f7e2" alt="🟢">Live now</b><span>tap Get Number to start</span></div>
+  <div id="live"><div class="sk"></div><div class="sk"></div></div>
+
+  <div class="tb" style="margin-top:6px">
+    <div class="sh"><b><img class="emo" data-e="1f552" alt="🕒">Today's traffic</b><span class="lk" id="tdN"></span></div>
+    <div id="today"><div class="sk" style="margin:12px;height:60px"></div></div>
+  </div>
+  <div class="foot">GetPaid OTP 2.0 · <span id="upd">—</span></div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="tap" id="tap">🔈 Tap anywhere to turn on sound</div>
+
+<script>
+(function () {
+'use strict';
+const tg = window.Telegram && window.Telegram.WebApp;
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const cfg = (n, re) => { let v = P.get(n) || ''; try { if (v && re.test(v)) localStorage.setItem('lt_' + n, v); else v = localStorage.getItem('lt_' + n) || ''; } catch (e) {} return re.test(v) ? v : ''; };
+const BASE = cfg('b', /^https:\/\/[^\s"'<>?#]+\/$/);
+const API = BASE ? BASE + 'live_traffic_api.php' : '';
+const LOGO = k => BASE ? BASE + 'leaderboard_firebase_sync.php?action=logo&a=' + encodeURIComponent(k) : '';
+const store = { get(k, d) { try { const v = localStorage.getItem('lt_' + k); return v === null ? d : v; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('lt_' + k, v); } catch (e) {} } };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const p2 = n => String(n).padStart(2, '0');
+const hue = s => { let h = 0; for (const c of String(s)) h = (h * 31 + c.codePointAt(0)) >>> 0; return h % 360; };
+const haptic = k => { try { tg && tg.HapticFeedback && tg.HapticFeedback.impactOccurred(k || 'light'); } catch (e) {} };
+function toast(m) { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2600); }
+let skew = 0;   // সার্ভারের সময় − ফোনের সময়
+const now = () => Math.floor(Date.now() / 1000) + skew;
+const hm = ts => { const d = new Date((ts + 21600) * 1000); let h = d.getUTCHours(); const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12; return h + ':' + p2(d.getUTCMinutes()) + ' ' + ap; };   // বাংলাদেশ সময়, ১২ ঘণ্টা
+const flagEmoji = cc => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65)) : '🌍';
+const flagImg = cc => cc && API ? `${API}?action=flag&c=${cc}` : '';
+const flag = (cc, cls) => `<div class="fg ${cls || ''}"><b>${flagEmoji(cc)}</b>${flagImg(cc) ? `<img src="${flagImg(cc)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>`;
+document.querySelectorAll('img.emo[data-e]').forEach(im => { if (API) { im.src = API + '?action=emo&u=' + im.dataset.e; im.onerror = () => im.replaceWith(document.createTextNode(im.alt + ' ')); } else im.replaceWith(document.createTextNode(im.alt + ' ')); });
+
+/* ---------- 📱 অ্যাপের লোগো ---------- */
+const APPS = { tiktok:['#111111','TT'], facebook:['#1877f2','f'], instagram:['#d62976','IG'], whatsapp:['#22c55e','WA'], telegram:['#229ed9','TG'], google:['#ea4335','G'], shein:['#f59e0b','S'], bumble:['#3a9d6a','B'], snapchat:['#f7d400','SC'], imo:['#1e88e5','imo'], discord:['#5865f2','DC'] };
+const appKey = n => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'other';
+const app = (name, cls) => { const k = appKey(name), a = APPS[k] || ['hsl(' + hue(k) + ' 55% 46%)', String(name || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase() || '•'], u = LOGO(k);
+  return `<span class="al ${cls || ''}" style="--c:${a[0]}"><b>${esc(a[1])}</b>${u ? `<img src="${esc(u)}" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</span>`; };
+
+/* ---------- 🌗 মোড ---------- */
+let MODE = store.get('mode', 'light');
+function applyMode() {
+  document.documentElement.dataset.mode = MODE;
+  const bg = MODE === 'dark' ? '#070b16' : '#eaf1ff';
+  document.querySelector('meta[name=theme-color]').setAttribute('content', bg);
+  try { tg && tg.setHeaderColor && tg.setHeaderColor(bg); tg && tg.setBackgroundColor && tg.setBackgroundColor(bg); } catch (e) {}
+  $('modeBtn').textContent = MODE === 'dark' ? '☀️' : '🌙';
+}
+$('modeBtn').onclick = () => { MODE = MODE === 'dark' ? 'light' : 'dark'; store.set('mode', MODE); applyMode(); haptic(); if (DATA) render(); };
+try { tg && tg.ready(); tg && tg.expand(); } catch (e) {}
+applyMode();
+
+/* ---------- 🔊 শব্দ (ফাইল লাগে না) + ভলিউম ---------- */
+let VOL = Math.max(0, Math.min(5, +store.get('vol', 3))), AC = null;
+for (let i = 0; i < 12; i++) { const b = document.createElement('i'); b.style.animationDelay = (i * 0.08) + 's'; $('eq').appendChild(b); }
+function paintVol() {
+  const bars = $('eq').children, on = Math.round(VOL / 5 * bars.length);
+  [...bars].forEach((b, i) => { b.classList.toggle('on', i < on); b.style.height = (8 + Math.sin(i * 1.3) * 5 + 12) + 'px'; });
+  $('eq').classList.toggle('mute', VOL === 0); $('vl').textContent = VOL ? VOL + '/5' : 'OFF';
+}
+function unlock() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) {} $('tap').classList.remove('on'); }
+document.addEventListener('pointerdown', unlock, { passive: true });
+function ding() {
+  if (!VOL || !AC || AC.state !== 'running') return;
+  const t = AC.currentTime, g = AC.createGain(), v = 0.06 * VOL;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.55); g.connect(AC.destination);
+  [[1046.5, 0], [1568, 0.07]].forEach(([f, d]) => { const o = AC.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f, t + d); o.connect(g); o.start(t + d); o.stop(t + d + 0.5); });
+}
+$('vMinus').onclick = () => { VOL = Math.max(0, VOL - 1); store.set('vol', VOL); paintVol(); haptic(); unlock(); ding(); };
+$('vPlus').onclick = () => { VOL = Math.min(5, VOL + 1); store.set('vol', VOL); paintVol(); haptic(); unlock(); ding(); };
+paintVol();
+setTimeout(() => { if (VOL && (!AC || AC.state !== 'running')) $('tap').classList.add('on'); }, 1500);
+
+/* ---------- 🔴 লাইভ OTP — চার দিক থেকে উড়ে আসে ---------- */
+let seen = new Set(), since = 0, queue = [], showing = false, lastShow = 0, firstFeed = true;
+const MAXC = () => { const w = $('stage').clientWidth; return w >= 470 ? 4 : w >= 340 ? 3 : 2; };   // একসাথে কতজন দেখাবে (জায়গা অনুযায়ী ৩–৪ জন)
+function chipHtml(i) {
+  const pf = i.ph && API ? `<img src="${API}?action=pfp&k=${esc(i.k)}" alt="" onerror="this.remove()">` : '';
+  const fi = flagImg(i.cc), fe = flagEmoji(i.cc);
+  return `<div class="av" style="--h:${hue(i.k)}">${esc((i.n || '?').trim().charAt(0).toUpperCase())}${pf}</div>
+    <span class="fl">${fi ? `<img src="${fi}" alt="" onerror="this.replaceWith(document.createTextNode('${fe}'))">` : fe}</span><span class="plus">+1 OTP</span>`;
+}
+function fly(i) {
+  const row = $('row'); $('wait').style.display = 'none';
+  const c = document.createElement('div'); c.className = 'chip new'; c.title = (i.n || '') + ' · ' + (i.c || '') + ' · ' + (i.s || ''); c.innerHTML = chipHtml(i);
+  const side = Math.floor(Math.random() * 4), v = [['-180px', '0px', '-12deg'], ['180px', '0px', '12deg'], ['0px', '-70px', '0deg'], ['0px', '70px', '0deg']][side];
+  c.style.setProperty('--dx', v[0]); c.style.setProperty('--dy', v[1]); c.style.setProperty('--rt', v[2]);
+  row.prepend(c); setTimeout(() => c.classList.remove('new'), 1300);
+  const live = [...row.querySelectorAll('.chip:not(.old)')];
+  live.slice(MAXC()).forEach(o => { o.classList.add('old'); setTimeout(() => o.remove(), 460); });
+  const b = document.createElement('i'); b.className = 'burst'; $('stage').appendChild(b); setTimeout(() => b.remove(), 1000);
+  ding(); try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {}
+  lastShow = Date.now(); $('stc').textContent = hm(i.t);
+}
+function pump() {
+  if (showing) return; const i = queue.shift(); if (!i) return;
+  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, queue.length > 4 ? 450 : 900);
+}
+setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 30000) { $('row').querySelectorAll('.chip').forEach(c => { c.classList.add('old'); setTimeout(() => c.remove(), 460); }); $('wait').style.display = ''; lastShow = 0; } }, 2000);
+async function feed() {
+  if (!API || document.hidden) return;
+  try {
+    const r = await fetch(`${API}?action=feed&since=${since}&_=${Date.now()}`, { cache: 'no-store' }); const j = await r.json(); if (!j.ok) return;
+    skew = j.now - Math.floor(Date.now() / 1000);
+    const fresh = j.items.filter(x => !seen.has(x.id)).sort((a, b) => a.t - b.t);
+    fresh.forEach(x => seen.add(x.id));
+    if (j.items.length) since = Math.max(since, ...j.items.map(x => x.t)) - 1;
+    if (firstFeed) { firstFeed = false; queue.push(...fresh.filter(x => now() - x.t < 600).slice(-MAXC())); }   // খোলার সময় শেষ কয়েকজন
+    else queue.push(...fresh.slice(-8));
+    pump();
+  } catch (e) {}
+}
+
+/* ---------- 📊 দেশ / ট্রাফিক ---------- */
+let DATA = null, PF = store.get('pf', 'all'), shownLive = new Set();
+const SPEED = { fast: ['Fast', '⚡'], good: ['Good', '🔥'], slow: ['Slow', '🐢'] };
+function gauge(sp) { const a = { fast: 40, good: 0, slow: -40 }[sp] || 0;
+  return `<svg viewBox="0 0 30 20"><path d="M3 17a12 12 0 0 1 24 0" fill="none" stroke="var(--line2)" stroke-width="3" stroke-linecap="round"/><path d="M3 17a12 12 0 0 1 24 0" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="38" stroke-dashoffset="${sp === 'fast' ? 4 : sp === 'good' ? 16 : 28}"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><g transform="rotate(${a} 15 17)"><path d="M15 17 15 7" stroke="var(--tx)" stroke-width="2.2" stroke-linecap="round"/></g><circle cx="15" cy="17" r="2.4" fill="var(--tx)"/></svg>`; }
+function spark(arr, w, h, col, id, area) {
+  const a = arr.length ? arr : [0], mx = Math.max(1, ...a), n = a.length;
+  const pts = a.map((v, i) => [i / Math.max(1, n - 1) * w, h - 4 - (v / mx) * (h - 10)]);
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  const last = pts[pts.length - 1];
+  return `<svg class="${area ? 'spk' : 'ms'}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
+    <path d="${d} L${w} ${h} L0 ${h}Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    ${area ? `<circle cx="${last[0]}" cy="${last[1]}" r="4.5" fill="var(--card)" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>` : ''}</svg>`;
+}
+const smooth = a => a.map((v, i) => (a[i - 1] ?? v) * .25 + v * .5 + (a[i + 1] ?? v) * .25);
+function liveCard(r, i) {
+  const s = SPEED[r.speed] || SPEED.slow, isNew = !shownLive.has(r.id + r.cc);
+  return `<div class="lv${isNew ? ' in' : ''}">
+    <div class="lt">${flag(r.cc)}<div class="nm"><b>${esc(r.name)}</b><span>${app(r.pl, 'sm')}${esc(r.pl)}</span></div>
+      <div class="spd ${r.speed}">${gauge(r.speed)}<div><small>SPEED</small><b>${s[1]} ${s[0]}</b></div></div></div>
+    ${spark(smooth(r.sp), 300, 46, '#22a55a', 'sp' + i, 1)}
+    <div class="lb"><div class="rc"><p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22a55a"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Receiving OTP · started ${hm(r.run)}</p><div class="stp"></div></div>
+      ${gnBtn(r, 'gn')}</div></div>`;
+}
+const gnBtn = (r, cls) => !r.id ? `<button class="${cls} off">Not in bot</button>` : r.paused ? `<button class="${cls} off">⏸ Paused</button>`
+  : `<button class="${cls}" data-g="${esc(r.id)}">${cls === 'gn' ? '⚡ Get Number →' : 'Try now →'}</button>`;
+function todayRow(r, i) {
+  const d = r.day.slice(), f = Math.max(0, Math.floor((r.first - (now() - (now() + 21600) % 86400)) / 1800)), cut = d.slice(f, Math.floor(((now() + 21600) % 86400) / 1800) + 1);
+  const col = r.live ? '#22a55a' : '#3b6fe0';
+  const btn = r.live ? (r.paused || !r.id ? gnBtn(r, 'try') : `<button class="try run" data-g="${esc(r.id)}"><i></i>Running Traffic</button>`) : gnBtn(r, 'try');
+  return `<div class="tr">${flag(r.cc)}<div class="nm"><b>${esc(r.name)}</b><span>${app(r.pl, 'sm')}${esc(r.pl)} <u>· ${r.n.toLocaleString()}</u></span></div>
+    ${spark(smooth(cut.length > 1 ? cut : [0, ...cut]), 74, 34, col, 'td' + i, 0)}
+    <div class="rt"><small>▶ Start ${hm(r.first)}</small>${btn}</div></div>`;
+}
+function render() {
+  const d = DATA; if (!d) return;
+  const pl = d.plats || [];
+  $('pf').innerHTML = `<button class="pc all${PF === 'all' ? ' on' : ''}" data-p="all">▦ All Platforms</button>` + pl.map(p => `<button class="pc${PF === p ? ' on' : ''}" data-p="${esc(p)}">${app(p)}${esc(p)}</button>`).join('');
+  const rows = d.rows.filter(r => PF === 'all' || r.pl === PF), live = rows.filter(r => r.live);
+  const liveAll = d.rows.filter(r => r.live);
+  $('sN').textContent = liveAll.length + (liveAll.length === 1 ? ' country' : ' countries');
+  $('sL').textContent = d.last ? hm(d.last) : '—';
+  $('live').innerHTML = live.length ? live.map(liveCard).join('') : `<div class="lv" style="border-style:dashed"><div class="empty"><img class="emo" src="${API ? API + '?action=emo&u=23f3' : ''}" alt="" onerror="this.remove()">এই মুহূর্তে কোনো দেশে OTP আসছে না<br><small>নতুন ট্রাফিক এলেই এখানে দেখাবে</small></div></div>`;
+  live.forEach(r => shownLive.add(r.id + r.cc));
+  $('tdN').textContent = rows.length + (rows.length === 1 ? ' country today' : ' countries today');
+  $('today').innerHTML = rows.length ? rows.slice().sort((a, b) => b.first - a.first).map(todayRow).join('') : `<div class="empty">আজ এখনো কোনো ট্রাফিক নেই</div>`;
+  $('upd').textContent = 'updated ' + hm(d.now);
+}
+async function data() {
+  if (!API) { $('live').innerHTML = `<div class="empty">⚠️ বট থেকে খুলুন (লিংক ঠিক নেই)</div>`; return; }
+  if (document.hidden) return;
+  try { const r = await fetch(`${API}?action=data&_=${Date.now()}`, { cache: 'no-store' }); const j = await r.json(); if (!j.ok) throw 0;
+    skew = j.now - Math.floor(Date.now() / 1000); DATA = j; render(); }
+  catch (e) { if (!DATA) $('live').innerHTML = `<div class="empty">📡 লোড হয়নি — একটু পরে আবার চেষ্টা করুন</div>`; }
+}
+$('pf').addEventListener('click', e => { const b = e.target.closest('.pc'); if (!b || b.dataset.p === PF) return; PF = b.dataset.p; store.set('pf', PF); haptic(); render(); });
+
+/* ---------- ⚡ Get Number — বট থেকে ঐ দেশের নাম্বার ---------- */
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-g]'); if (!b) return;
+  const id = b.dataset.g; haptic('medium'); unlock();
+  const init = tg && tg.initData;
+  if (init && API) {
+    b.classList.add('busy'); const old = b.innerHTML; b.innerHTML = '⏳ ...';
+    try {
+      const fd = new FormData(); fd.append('action', 'getnum'); fd.append('init', init); fd.append('f', id);
+      const r = await fetch(API, { method: 'POST', body: fd }); const j = await r.json();
+      if (j.ok) { toast('✅ বটে নাম্বার পাঠানো হয়েছে'); try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {} setTimeout(() => { try { tg.close(); } catch (x) {} }, 700); }
+      else toast('⚠️ ' + (j.msg || 'আবার চেষ্টা করুন'));
+    } catch (x) { toast('📡 আবার চেষ্টা করুন'); }
+    b.classList.remove('busy'); b.innerHTML = old; return;
+  }
+  const bot = DATA && DATA.bot; const url = bot ? `https://t.me/${bot}?start=gn_${id}` : '';
+  if (!url) return toast('⚠️ বট থেকে মিনি অ্যাপ খুলুন');
+  try { tg && tg.openTelegramLink ? tg.openTelegramLink(url) : (location.href = url); } catch (x) { location.href = url; }
+});
+
+data(); feed();
+setInterval(data, 10000); setInterval(feed, 3000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { data(); feed(); } });
+})();
+</script>
+</body>
+</html>
