@@ -304,11 +304,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 (function () {
 'use strict';
 const tg = window.Telegram && window.Telegram.WebApp;
-if (!(tg && tg.initData)) {   // 🔐 শুধু Telegram বটের ভেতর থেকে খোলা যাবে
+const P0 = new URLSearchParams(location.search), LID = (P0.get('id') || '').replace(/\D/g, ''), LK = /^[a-f0-9]{24}$/.test(P0.get('k') || '') ? P0.get('k') : '';
+if (!(tg && (tg.initData || (LID && LK && tg.platform && tg.platform !== 'unknown')))) {   // 🔐 শুধু Telegram বটের ভেতর থেকে খোলা যাবে (মেনুর বাটন বা ইনলাইন বাটন)
   document.body.innerHTML = '<div class="blk"><div><b>🔒</b><h2>শুধু Telegram এ খোলা যাবে</h2><p>এই পেজটা GetPaid OTP 2.0 বটের ভেতর থেকে খুলুন।<br>Open this page from the GetPaid OTP 2.0 Telegram bot.</p></div></div>';
   return;
 }
-const HDR = { 'X-Init': tg.initData };
+const HDR = Object.assign({ 'X-Init': tg.initData || '' }, LID && LK ? { 'X-Lt-Id': LID, 'X-Lt-K': LK } : {});
+const authFd = fd => { fd.append('init', tg.initData || ''); if (LID && LK) { fd.append('lid', LID); fd.append('lk', LK); } return fd; };
 const $ = id => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 const cfg = (n, re) => { let v = P.get(n) || ''; try { if (v && re.test(v)) localStorage.setItem('lt_' + n, v); else v = localStorage.getItem('lt_' + n) || ''; } catch (e) {} return re.test(v) ? v : ''; };
@@ -494,9 +496,9 @@ document.addEventListener('click', async e => {
   const id = b.dataset.g; haptic('medium'); unlock();
   const init = tg && tg.initData;
   b.classList.add('busy');
-  if (init && API) {   // 🤖 বট নিজে "Number allocating…" অ্যানিমেশন দেখিয়ে নাম্বার দেবে — মিনি অ্যাপ সাথে সাথে বন্ধ হয়ে বটে চলে যায়
+  if ((init || (LID && LK)) && API) {   // 🤖 বট নিজে "Number allocating…" অ্যানিমেশন দেখিয়ে নাম্বার দেবে — মিনি অ্যাপ সাথে সাথে বন্ধ হয়ে বটে চলে যায়
     try {
-      const fd = new FormData(); fd.append('action', 'getnum'); fd.append('init', init); fd.append('f', id);
+      const fd = authFd(new FormData()); fd.append('action', 'getnum'); fd.append('f', id);
       const rs = await fetch(API, { method: 'POST', body: fd }); const j = await rs.json();
       if (j.ok) { try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {} try { tg.close(); } catch (x) {} b.classList.remove('busy'); return; }
       toast('⚠️ ' + (j.msg || 'আবার চেষ্টা করুন'));
@@ -528,7 +530,7 @@ function admOpen() {
   $('adm').classList.add('on'); haptic('medium');
 }
 const admClose = () => $('adm').classList.remove('on');
-async function admPost(fd) { fd.append('init', tg.initData); const r = await fetch(API, { method: 'POST', body: fd, headers: { 'X-Init': tg.initData } }); return r.json(); }
+async function admPost(fd) { authFd(fd); const r = await fetch(API, { method: 'POST', body: fd, headers: HDR }); return r.json(); }
 $('adm').addEventListener('click', async e => {
   if (e.target === $('adm') || e.target.closest('#admX')) return admClose();
   const sp = e.target.closest('[data-sp]'); if (sp) { SPEED_LV = +sp.dataset.sp; admOpen(); return; }
