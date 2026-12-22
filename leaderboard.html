@@ -474,6 +474,39 @@ textarea.in{min-height:74px;resize:vertical}
 @media (max-width:380px){.digits span{min-width:32px;height:36px;font-size:16px}.ttl h1{font-size:18px}.who .av{--sz:54px}.p1 .who .av{--sz:74px}.rk{font-size:30px}.p1 .rk{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
+
+/* ───── 🏆 Yesterday Win বাটন + শিট ───── */
+.ywbtn{width:100%;margin-top:12px;height:54px;padding:0 15px;display:flex;align-items:center;gap:12px;border-radius:18px;color:#3a2600;
+  background:linear-gradient(135deg,var(--g1),var(--g2) 55%,#f0890a);box-shadow:0 16px 28px -16px var(--g2),inset 0 1px 0 rgba(255,255,255,.55)}
+.ywbtn:active{transform:scale(.98)}
+.ywbtn .yi{width:36px;height:36px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.ywbtn .yi svg{width:21px;height:21px}
+.ywbtn .yt{flex:1;min-width:0;text-align:left}
+.ywbtn .yt b{display:block;font:800 15.5px var(--fd);letter-spacing:-.2px}
+html[lang="bn"] .ywbtn .yt b{font-family:'Hind Siliguri',var(--fd);font-weight:700}
+.ywbtn .yt span{font-size:11px;font-weight:700;opacity:.72}
+.ywbtn .yg{font-size:22px;font-weight:900;opacity:.55}
+.yw-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:16px 0 4px}
+.yw-c{position:relative;border-radius:18px 18px 0 0;padding:14px 6px 12px;text-align:center;background:linear-gradient(180deg,var(--pn1),var(--pn2));border:1px solid var(--edge)}
+.yw-c.c1{background:linear-gradient(180deg,var(--gs),var(--panel2))}
+.yw-c .yav{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;overflow:hidden;display:grid;place-items:center;font:800 21px var(--fd);color:#fff;background:linear-gradient(145deg,hsl(var(--h) 80% 62%),hsl(calc(var(--h) + 40) 74% 46%));box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px var(--g2)}
+.yw-c.c1 .yav{width:64px;height:64px;font-size:25px}
+.yw-c .ym{font-size:26px;line-height:1;margin-bottom:5px}
+.yw-c .yn{font:800 13px var(--fd);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[lang="bn"] .yw-c .yn{font-family:'Hind Siliguri',var(--fd)}
+.yw-c .yo{font-size:11px;font-weight:700;color:var(--sub);margin-top:2px}
+.yw-c .yp{margin-top:6px;font:800 13px var(--fd);color:var(--ok)}
+.yw-c .yb{margin-top:8px;border-radius:9px 9px 0 0;background:linear-gradient(180deg,var(--g1),var(--g2));color:#3a2600;font:800 15px var(--fm);display:grid;place-items:center}
+.yw-c.c1 .yb{height:46px}.yw-c.c2 .yb{height:34px}.yw-c.c3 .yb{height:26px}
+.yw-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.yw-r{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:14px;background:var(--glass);border:1px solid var(--line)}
+.yw-r .yr{width:28px;text-align:center;font:800 14px var(--fm);color:var(--sub)}
+.yw-r .yav2{width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center;font:800 15px var(--fd);color:#fff;background:linear-gradient(145deg,hsl(var(--h) 80% 62%),hsl(calc(var(--h) + 40) 74% 46%))}
+.yw-r .ymid{flex:1;min-width:0}.yw-r .ymid b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yw-r .ymid span{font-size:11.5px;color:var(--sub);font-weight:700}
+.yw-r .yp{font:800 14px var(--fd);color:var(--ok)}
+.yw-c .yav img,.yw-r .yav2 img{width:100%;height:100%;object-fit:cover}
+.yw-note{text-align:center;color:var(--sub);font-size:12px;font-weight:600;margin-top:14px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -513,6 +546,11 @@ textarea.in{min-height:74px;resize:vertical}
     <div class="chips"><button class="chip" id="themeBtn" aria-label="Theme"></button><button class="chip" id="soundBtn" aria-label="Sound"></button><button class="chip" id="langBtn">বাং</button></div>
   </div>
 
+  <button class="ywbtn in-up" id="ywBtn" style="animation-delay:.055s">
+    <span class="yi"><svg viewBox="0 0 24 24" fill="none" stroke="#7a4a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span>
+    <span class="yt"><b data-i2="ywBtnT">Yesterday Win</b><span data-i2="ywBtnS">See yesterday\'s winners</span></span>
+    <span class="yg">›</span>
+  </button>
   <div class="ticker" id="ticker"><span class="tl"><i></i>LIVE OTP</span><div class="tv" id="tickV"></div></div>
   <div class="notice" id="offBanner" data-i="offBanner"></div>
 
@@ -575,6 +613,15 @@ textarea.in{min-height:74px;resize:vertical}
     <button class="btn2" id="aSync">এখনই Sync</button>
   </div>
   <div class="note" id="aInfo"></div>
+  </div>
+</div>
+
+<!-- ===== 🏆 Yesterday Win ===== -->
+<div class="sheet" id="ywinSheet">
+  <div class="grab"></div>
+  <div class="wrapin">
+    <div class="sh-h"><b id="ywTitle">🏆 Yesterday's Winners</b><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div id="ywBody"></div>
   </div>
 </div>
 
@@ -1035,7 +1082,7 @@ async function refresh() {
 }
 $('refreshBtn').onclick = refresh;
 $('meBox').addEventListener('click', () => { if (ME_KEY && PROF_ON()) openProfile(ME_KEY); });
-$('langBtn').onclick = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; store.set('lang2', LANG); applyLang(); if (data) render(); if (PROF && $('profSheet').classList.contains('on')) paintProfile(); haptic(); };
+$('langBtn').onclick = () => { LANG = LANG === 'bn' ? 'en' : 'bn'; store.set('lang2', LANG); applyLang(); applyYwLang(); if (data) render(); if (PROF && $('profSheet').classList.contains('on')) paintProfile(); haptic(); };
 $('themeBtn').onclick = () => {
   const nowLight = document.documentElement.dataset.mode === 'light';
   THEME = nowLight ? 'dark' : 'light'; store.set('theme2', THEME); applyMode(); haptic();
@@ -1120,6 +1167,37 @@ $('aSync').onclick = async () => {
   catch (e) { toast(e.message); }
   finally { b.disabled = false; b.textContent = 'এখনই Sync'; }
 };
+
+/* ================= 🏆 Yesterday Win ================= */
+const YMEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+const ywTitleTxt = () => LANG === 'bn' ? '🏆 গতকালের বিজয়ী' : "🏆 Yesterday's Winners";
+async function openYwin() {
+  haptic('medium'); openSheet('ywinSheet');
+  $('ywTitle').textContent = ywTitleTxt();
+  $('ywBody').innerHTML = '<div class="sk" style="height:170px;border-radius:18px"></div><div class="sk" style="height:60px;margin-top:10px;border-radius:14px"></div>';
+  if (!SYNC_URL) { $('ywBody').innerHTML = `<div class="empty"><div class="em">${IC.tools}</div><h3>${t('openBot')}</h3></div>`; return; }
+  try {
+    const r = await fetch(SYNC_URL + '?action=ywin&_=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json(); if (!j.ok) throw 0; renderYwin(j);
+  } catch (e) { $('ywBody').innerHTML = `<div class="empty"><div class="em">${IC.wifi}</div><h3>${t('errT')}</h3></div>`; }
+}
+function renderYwin(j) {
+  const sub = (j.is_yesterday ? (LANG === 'bn' ? 'গতকাল' : 'Yesterday') : '') + (j.date ? ((j.is_yesterday ? ' · ' : '') + j.date) : '');
+  $('ywTitle').innerHTML = ywTitleTxt() + (sub ? ` <span style="font-weight:700;color:var(--sub);font-size:12px">${esc(sub)}</span>` : '');
+  const w = (j.winners || []).slice(0, 10);
+  if (!w.length) { $('ywBody').innerHTML = `<div class="empty"><div class="em">${IC.trophy}</div><h3>${LANG === 'bn' ? 'গতকালের কোনো বিজয়ী নেই' : 'No winners for yesterday'}</h3><p>${LANG === 'bn' ? 'প্রতিদিন রাত ১১:৫৯ এ বিজয়ী ঘোষণা হয়' : 'Winners are announced daily at 11:59 PM'}</p></div>`; return; }
+  const av = (n, photo, cls) => `<div class="${cls}" style="--h:${hueOf(n || '?')}">${okPhoto(photo) ? `<img src="${photo}" alt="" decoding="async">` : esc(initial(n).toUpperCase())}</div>`;
+  const by = r => w.find(x => x.rank === r);
+  const cell = r => { const x = by(r); if (!x) return '<div class="yw-c"></div>';
+    return `<div class="yw-c c${r}">${av(x.name, x.photo, 'yav')}<div class="ym">${YMEDAL[r]}</div><div class="yn">${esc(x.name)}</div><div class="yo">${fmt(x.otp)} OTP</div><div class="yp">+${tk(x.prize)}</div><div class="yb">#${r}</div></div>`; };
+  const rest = w.filter(x => x.rank > 3);
+  $('ywBody').innerHTML = `<div class="yw-pod">${cell(2)}${cell(1)}${cell(3)}</div>`
+    + (rest.length ? `<div class="yw-list">${rest.map(x => `<div class="yw-r"><div class="yr">#${x.rank}</div>${av(x.name, x.photo, 'yav2')}<div class="ymid"><b>${esc(x.name)}</b><span>${fmt(x.otp)} OTP</span></div><div class="yp">+${tk(x.prize)}</div></div>`).join('')}</div>` : '')
+    + `<div class="yw-note">${LANG === 'bn' ? '🏆 প্রতিদিন সবচেয়ে বেশি OTP দেওয়া Top 3 মেম্বার পুরস্কার পায়।' : '🏆 Top 3 members with the most OTP win prizes every day.'}</div>`;
+}
+$('ywBtn').onclick = openYwin;
+function applyYwLang() { $('ywBtn').querySelector('[data-i2=ywBtnT]').textContent = LANG === 'bn' ? 'গতকালের বিজয়ী' : 'Yesterday Win'; $('ywBtn').querySelector('[data-i2=ywBtnS]').textContent = LANG === 'bn' ? 'গতকালের বিজয়ী দেখুন' : "See yesterday's winners"; }
+applyYwLang();
 
 /* ================= Start ================= */
 if (IS_ADMIN) $('admBtn').style.display = '';
