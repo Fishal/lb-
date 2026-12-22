@@ -245,7 +245,7 @@ const M = {
 const CRYPTO = new Set(['binance','bybit','bitget','okx','trust','mexc','kucoin','gate','htx']);
 const minfo = k => M[k] || [k.charAt(0).toUpperCase() + k.slice(1), '#64748b', k.slice(0, 2).toUpperCase()];
 const wl = (k, cls) => { const m = minfo(k);
-  return `<span class="wl ${cls || ''}" style="--c1:${m[1]};${k === 'binance' ? 'color:#1e2026' : ''}">${m[2]}${LOGOS ? `<img src="${LOGOS}${k}.png" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`; };
+  return `<span class="wl ${cls || ''}" style="--c1:${m[1]};${k === 'binance' ? 'color:#1e2026' : ''}">${m[2]}${LOGOS ? `<img src="${LOGOS}${k}.png?v=2" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`; };
 
 /* ---------- সাহায্য ---------- */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
