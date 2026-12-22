@@ -383,23 +383,34 @@ textarea.in{min-height:74px;resize:vertical}
 /* ════ ✨ টপ ৩ — উপর থেকে আলো + কাচের ভেতরে প্রোফাইল ছবি (লাইট + ডার্ক) ════ */
 .arena{isolation:isolate}
 .lights{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;border-radius:inherit;filter:blur(7px)}
-.lamp{position:absolute;top:-6px;width:46px;height:12px;border-radius:0 0 40px 40px;background:radial-gradient(60% 120% at 50% 0%,#fff,rgba(255,255,255,0) 70%);filter:blur(1px)}
-.lamp.l1{left:50%;margin-left:-23px;background:radial-gradient(60% 140% at 50% 0%,#fff8dc,rgba(255,214,110,0) 75%)}
-.lamp.l2{left:17%;margin-left:-23px}.lamp.l3{left:83%;margin-left:-23px;background:radial-gradient(60% 140% at 50% 0%,#ffe6d2,rgba(255,170,110,0) 75%)}
-.beam{position:absolute;top:-10px;height:300px;transform-origin:50% 0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beamSway 7s ease-in-out infinite}
-.beam.b1{left:50%;width:170px;margin-left:-85px;height:250px;background:linear-gradient(180deg,rgba(255,236,170,.95),rgba(255,214,110,.35) 55%,rgba(255,214,110,0));animation-name:beamPulse}
-.beam.b2{left:17%;width:130px;margin-left:-65px;height:250px;background:linear-gradient(180deg,rgba(220,232,255,.9),rgba(180,200,240,.3) 55%,rgba(180,200,240,0));transform:rotate(3deg)}
-.beam.b3{left:83%;width:130px;margin-left:-65px;height:250px;background:linear-gradient(180deg,rgba(255,215,185,.9),rgba(235,150,95,.3) 55%,rgba(235,150,95,0));transform:rotate(-3deg);animation-delay:-3.5s}
-.dust{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 22% 30%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 48% 18%,rgba(255,255,255,.8),transparent),radial-gradient(1.4px 1.4px at 58% 42%,rgba(255,240,200,.9),transparent),radial-gradient(1px 1px at 80% 26%,rgba(255,255,255,.8),transparent),radial-gradient(1.2px 1.2px at 35% 52%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 70% 58%,rgba(255,255,255,.7),transparent);animation:dustUp 9s linear infinite;opacity:.8}
+/* 💡 শুধু চ্যাম্পিয়নের উপর — দুই কোণা থেকে দুইটা স্পটলাইট এসে #1 এ পড়ে */
+.beam{position:absolute;top:-14px;transform-origin:50% 0;clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.beam.bl,.beam.br{width:118px;margin-left:-59px;height:270px;background:linear-gradient(180deg,rgba(255,246,210,.95),rgba(255,222,140,.55) 50%,rgba(255,214,110,.08) 85%,rgba(255,214,110,0))}
+.beam.bl{left:5%;transform:rotate(-53deg);animation:swL 6s ease-in-out infinite}
+.beam.br{left:95%;transform:rotate(53deg);animation:swR 6s ease-in-out infinite}
+@keyframes swL{0%,100%{transform:rotate(-53deg);opacity:.8}50%{transform:rotate(-50deg);opacity:1}}
+@keyframes swR{0%,100%{transform:rotate(50deg);opacity:1}50%{transform:rotate(53deg);opacity:.8}}
+.halo{position:absolute;left:50%;top:38px;width:240px;height:200px;margin-left:-120px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,140,.75),rgba(255,200,90,.28) 55%,transparent);animation:beamPulse 3.6s ease-in-out infinite}
+/* কোণার ল্যাম্প (ঝাপসা না) */
+.fixt{position:absolute;inset:0;pointer-events:none;z-index:2}
+.fixt i{position:absolute;top:-3px;width:34px;height:16px;border-radius:0 0 14px 14px;background:linear-gradient(180deg,#2b3350,#141a2e);box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.fixt i::after{content:"";position:absolute;left:5px;right:5px;bottom:2px;height:5px;border-radius:5px;background:#fff6d8;box-shadow:0 0 10px 3px rgba(255,226,150,.95),0 0 26px 8px rgba(255,210,110,.55)}
+.fixt i.fa{left:5%;margin-left:-17px;transform:rotate(-35deg);transform-origin:50% 0}
+.fixt i.fb{left:95%;margin-left:-17px;transform:rotate(35deg);transform-origin:50% 0}
+[data-mode="light"] .fixt i{background:linear-gradient(180deg,#ffffff,#dfe6f5);box-shadow:0 2px 6px rgba(40,60,120,.25)}
+.dust{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 22% 30%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 48% 18%,rgba(255,255,255,.8),transparent),radial-gradient(1.4px 1.4px at 58% 42%,rgba(255,240,200,.9),transparent),radial-gradient(1px 1px at 80% 26%,rgba(255,255,255,.8),transparent),radial-gradient(1.2px 1.2px at 35% 52%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 70% 58%,rgba(255,255,255,.7),transparent);animation:dustUp 9s linear infinite;opacity:.8;-webkit-mask:radial-gradient(42% 60% at 50% 35%,#000,transparent);mask:radial-gradient(42% 60% at 50% 35%,#000,transparent)}
 @keyframes beamSway{0%,100%{opacity:.55}50%{opacity:.8}}
 @keyframes beamPulse{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes dustUp{from{transform:translateY(12px)}to{transform:translateY(-12px)}}
-[data-mode="light"] .beam{opacity:.75}
+
+[data-mode="light"] .beam.bl,[data-mode="light"] .beam.br{background:linear-gradient(180deg,rgba(255,196,60,.9),rgba(255,180,50,.55) 50%,rgba(255,170,40,.1) 85%,transparent)}
+[data-mode="light"] .halo{background:radial-gradient(closest-side,rgba(255,190,70,.7),rgba(255,180,60,.25) 55%,transparent)}
+[data-mode="light"] .lights{filter:blur(6px)}
 [data-mode="dark"] .beam{mix-blend-mode:screen}
 .arena-h,.podium{position:relative;z-index:3}
 /* মঞ্চের মেঝেতে আলো পড়া */
 .pl{position:relative}
-.pl::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 55%,transparent),transparent);filter:blur(2px);z-index:-1}
+.pl.p1::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 55%,transparent),transparent);filter:blur(2px);z-index:-1}
 /* ✨ চ্যাম্পিয়নের চারপাশে ঝিকিমিকি */
 .sparks{position:absolute;left:50%;top:30px;width:190px;height:150px;margin-left:-95px;z-index:4;pointer-events:none}
 .sparks i{position:absolute;width:12px;height:12px;animation:twk 2.6s ease-in-out infinite}
@@ -427,7 +438,39 @@ textarea.in{min-height:74px;resize:vertical}
 [data-mode="dark"] .who .ring.glass>.av{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 6px 14px -6px rgba(0,0,0,.6)}
 .topic{position:relative;z-index:4}
 
-@media (prefers-reduced-motion:reduce){.beam,.dust,.sparks i,.ring.glass::after,.ring.glass .glow{animation:none!important}}
+
+/* 📱 প্লাটফর্ম কার্ড — আজ / ৭ দিন */
+.pl-h{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}
+.pl-h>b{font-size:15px;font-weight:800;letter-spacing:-.2px}
+.pl-seg{display:inline-grid;grid-auto-flow:column;gap:2px;padding:3px;border-radius:12px;background:var(--glass);border:1px solid var(--line)}
+.pl-seg button{height:28px;padding:0 13px;border-radius:9px;font:800 12px var(--fb);color:var(--sub);transition:all .2s}
+.pl-seg button.on{background:linear-gradient(135deg,var(--ac3),var(--ac));color:#fff;box-shadow:0 6px 12px -6px var(--ac)}
+.pl-box{padding:6px;border-radius:20px;background:linear-gradient(180deg,var(--pn1),var(--pn2));border:1px solid var(--edge);box-shadow:0 10px 18px -14px rgba(30,70,190,.5)}
+.pl2{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:15px;overflow:hidden}
+.pl2+.pl2{margin-top:4px}
+.pl2::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 70%);opacity:.9;z-index:0}
+.pl2.top::before{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent),transparent 80%)}
+.pl2>*{position:relative;z-index:1}
+.lgw{width:44px;height:44px;flex:none;border-radius:14px;padding:3px;background:linear-gradient(150deg,rgba(255,255,255,.95),rgba(255,255,255,.55));
+  box-shadow:0 8px 16px -8px color-mix(in srgb,var(--c) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--c) 22%,transparent)}
+[data-mode="dark"] .lgw{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.06));box-shadow:0 8px 18px -8px color-mix(in srgb,var(--c) 90%,transparent),0 0 0 1px rgba(255,255,255,.14)}
+.al.xl{width:38px;height:38px;border-radius:11px;font-size:13px;box-shadow:none}
+.al.xl.lg{background:#fff;box-shadow:none}
+.al.xl img{inset:0;border-radius:11px;transform:scale(1.08)}
+.pl2 .mid{flex:1;min-width:0}
+.nm2{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-best{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:6px;color:#3a2600;background:linear-gradient(140deg,var(--g1),var(--g2))}
+.pl-best svg{width:11px;height:11px}
+.bar2{height:7px;border-radius:7px;margin-top:8px;background:color-mix(in srgb,var(--c) 12%,var(--line2));overflow:hidden}
+.bar2 i{display:block;height:100%;border-radius:7px;background:var(--bar);box-shadow:0 0 10px color-mix(in srgb,var(--c) 55%,transparent);animation:barIn .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:none}}
+.cnt2{min-width:52px;text-align:right}
+.cnt2 b{display:block;font:800 16px var(--fd);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+.cnt2 small{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:7px;font:800 10.5px var(--fm);color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+[data-mode="dark"] .cnt2 small{color:#fff;background:color-mix(in srgb,var(--c) 38%,transparent)}
+.pl-none{display:flex;align-items:center;justify-content:center;gap:8px;padding:22px 10px;color:var(--sub);font-size:13px;font-weight:700}
+.pl-none svg{width:16px;height:16px;opacity:.6}
+@media (prefers-reduced-motion:reduce){.beam,.halo,.dust,.sparks i,.ring.glass::after,.ring.glass .glow{animation:none!important}}
 @media (max-width:380px){.digits span{min-width:32px;height:36px;font-size:16px}.ttl h1{font-size:18px}.who .av{--sz:54px}.p1 .who .av{--sz:74px}.rk{font-size:30px}.p1 .rk{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
@@ -609,7 +652,7 @@ const L = {
     noOtpP:{today:'আজ এখনো কোনো OTP দেননি', week:'এই সপ্তাহে এখনো কোনো OTP দেননি', month:'এই মাসে এখনো কোনো OTP দেননি', life:'এখনো কোনো OTP দেননি'},
     dd:'দি', more:'আরও দেখুন', moreN:'আরও {n} জন', pRank:'র‍্যাঙ্ক', pToday:'আজ', p7:'৭ দিন', pAll:'সব সময়', pNext:'পরের র‍্যাঙ্ক',
     pMore:'OTP আরও', pReach:'লাগবে #{r} হতে', pTop:'সবার উপরে আছেন!', pPlat:'অ্যাপ অনুযায়ী', pUsed:'{n}টা অ্যাপ · শুরু থেকে',
-    pLast7:'শেষ ৭ দিন', pOtp:'OTP', pEarn:'আয়', liveWait:'নতুন OTP এর অপেক্ষায়', joined:'যোগ দিয়েছেন {d}', jdays:'{n} দিন', jtoday:'আজ', tabs:{today:'আজ', week:'সাপ্তাহিক', month:'মাসিক', life:'লাইফটাইম'} },
+    pLast7:'শেষ ৭ দিন', plT:'আজ', pl7:'৭ দিন', plNone:'এই সময়ে কোনো OTP নেই', plOtp:'OTP', pOtp:'OTP', pEarn:'আয়', liveWait:'নতুন OTP এর অপেক্ষায়', joined:'যোগ দিয়েছেন {d}', jdays:'{n} দিন', jtoday:'আজ', tabs:{today:'আজ', week:'সাপ্তাহিক', month:'মাসিক', life:'লাইফটাইম'} },
   en: { title:"Today's Leaderboard", reset:'Resets in', season:'Daily championship', yourPos:'Your position', offBanner:'Leaderboard is off — you see it only as admin',
     live:'Live', offline:'Offline', loading:'Loading…',
     place:['Champion','2nd place','3rd place'], top:'Rankings · Top {n}', you:'You', top1:"You're on top!", toNext:'{n} OTP to reach #{r}', toTop3:'Top 3: {n} more',
@@ -625,7 +668,7 @@ const L = {
     noOtpP:{today:'No OTP submitted today yet', week:'No OTP this week yet', month:'No OTP this month yet', life:'No OTP submitted yet'},
     dd:'d', more:'Show more', moreN:'{n} more users', pRank:'Rank', pToday:'Today', p7:'7 days', pAll:'All-time', pNext:'Next rank',
     pMore:'more OTP', pReach:'to reach #{r}', pTop:"You're at the top!", pPlat:'Platforms', pUsed:'{n} used · since joining',
-    pLast7:'Last 7 days', pOtp:'OTP', pEarn:'Earning', liveWait:'Waiting for new OTP', joined:'Joined {d}', jdays:'{n} days', jtoday:'today', tabs:{today:'Today', week:'Weekly', month:'Monthly', life:'Lifetime'} }
+    pLast7:'Last 7 days', plT:'Today', pl7:'7 Days', plNone:'No OTP in this period', plOtp:'OTP', pOtp:'OTP', pEarn:'Earning', liveWait:'Waiting for new OTP', joined:'Joined {d}', jdays:'{n} days', jtoday:'today', tabs:{today:'Today', week:'Weekly', month:'Monthly', life:'Lifetime'} }
 };
 const t = (k, v) => { let s = L[LANG][k]; if (s === undefined) s = L.bn[k]; if (v && typeof s === 'string') for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
 function applyLang() {
@@ -769,7 +812,7 @@ function startLivePoll() { clearInterval(livePoll); livePoll = setInterval(pollL
 
 /* ================= 👤 প্রোফাইল ================= */
 const DOW = { en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], bn: ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'] };
-let PROF = null, PTAB = 'otp';
+let PROF = null, PTAB = 'otp', PLT = store.get('plt', 't') === '7' ? '7' : 't';
 const starsHtml = n => '<div class="stars">' + [1, 2, 3, 4].map(i => IC.star.replace('<svg', '<svg' + (i > n ? ' class="off"' : '')) ).join('') + '</div>';
 /* ব্যাজের নাম: সবাই "Master" · যে র‍্যাঙ্ক #1 সে "Expert" */
 const jdate = s => { const [y, mo, d] = String(s).split('-').map(Number); if (!y) return s;
@@ -807,9 +850,29 @@ function paintProfile() {
     <div class="pf-chart"><div class="ct">${t('pLast7')}<span>${earn ? '৳' + fmt(Math.round(sum7 * 100) / 100) : fmt(sum7) + ' OTP'}</span></div>
     <div class="pf-7">${days.map(x => { const dd = new Date(Date.UTC(+x.d.slice(0, 4), +x.d.slice(4, 6) - 1, +x.d.slice(6, 8))), v = val(x);
       return `<div><b>${v ? (earn ? cmp(v) : fmt(v)) : ''}</b><i class="${v ? '' : 'z'}" style="height:${v ? Math.max(6, v / mx * 100) : 3}%"></i><small>${LANGd[dd.getUTCDay()]}</small></div>`; }).join('')}</div></div>
-    ${(p.plat || []).length ? `<div class="pf-sec">${t('pPlat')}<span>${t('pUsed', {n: fmt(p.plat_n)})}</span></div>` + p.plat.map(x => `<div class="pf-pl">${appTag(appKey(x.k), x.name, 'big')}<div class="mid"><div>${esc(x.name)}<small>${Math.round(x.n / tot * 100)}%</small></div><div class="pf-bar" style="margin-top:6px"><i style="width:${Math.max(2, x.n / tot * 100).toFixed(1)}%"></i></div></div><span class="cnt">${fmt(x.n)}</span></div>`).join('') : ''}`;
+    ${platHtml(p)}`;
+}
+/* 📱 প্লাটফর্ম — আজ / ৭ দিন */
+const BAR = { tiktok:'#25f4ee,#fe2c55', instagram:'#f9a43a,#e1306c,#8a3ab9', facebook:'#1877f2,#5aa8ff', whatsapp:'#25d366,#7be3a4', telegram:'#229ed9,#6cd0ff',
+  snapchat:'#ffd400,#ffef7a', youtube:'#ff0000,#ff6b6b', google:'#4285f4,#34a853,#fbbc05,#ea4335', twitter:'#64748b,#a3b1c6', x:'#64748b,#a3b1c6', xapp:'#64748b,#a3b1c6',
+  uber:'#64748b,#a3b1c6', apple:'#64748b,#a3b1c6', imo:'#1e88e5,#64b5f6', discord:'#5865f2,#98a1ff', binance:'#f0b90b,#ffe07a' };
+function platHtml(p) {
+  const has = Array.isArray(p.plat_t) || Array.isArray(p.plat_7);
+  const list = has ? (PLT === '7' ? p.plat_7 : p.plat_t) || [] : (p.plat || []);
+  if (!has && !list.length) return '';
+  const tot = list.reduce((s, x) => s + x.n, 0) || 1, mx = Math.max(1, ...list.map(x => x.n));
+  const head = `<div class="pl-h"><b>${t('pPlat')}</b>${has ? `<div class="pl-seg" id="plTabs"><button data-p="t" class="${PLT === '7' ? '' : 'on'}">${t('plT')}</button><button data-p="7" class="${PLT === '7' ? 'on' : ''}">${t('pl7')}</button></div>` : ''}</div>`;
+  if (!list.length) return head + `<div class="pl-box"><div class="pl-none">${IC.bolt}<span>${t('plNone')}</span></div></div>`;
+  return head + `<div class="pl-box">` + list.map((x, i) => { const k = appKey(x.k), a = APPS[k], c0 = a ? a[0] : 'hsl(' + hueOf(k) + ' 55% 46%)', c = /^#(111|222|333)/.test(c0) ? (k === 'tiktok' ? '#fe2c55' : '#7c8aa5') : c0, g = BAR[k] || (c + ',' + c),
+      pct = Math.round(x.n / tot * 100);
+    return `<div class="pl2${i === 0 ? ' top' : ''}" style="--c:${c};--bar:linear-gradient(90deg,${g})">
+      <div class="lgw">${appTag(k, x.name, 'xl')}</div>
+      <div class="mid"><div class="nm2">${esc(x.name)}${i === 0 && list.length > 1 ? `<span class="pl-best">${IC.bolt}</span>` : ''}</div>
+        <div class="bar2"><i style="width:${Math.max(3, x.n / mx * 100).toFixed(1)}%"></i></div></div>
+      <div class="cnt2"><b>${fmt(x.n)}</b><small>${pct}%</small></div></div>`; }).join('') + `</div>`;
 }
 document.addEventListener('click', e => {
+  const pt = e.target.closest('#plTabs button'); if (pt) { if (pt.dataset.p !== PLT) { PLT = pt.dataset.p; store.set('plt', PLT); haptic(); paintProfile(); } return; }
   const tb = e.target.closest('#pTabs button'); if (tb) { if (tb.dataset.t !== PTAB) { PTAB = tb.dataset.t; haptic(); paintProfile(); } return; }
   const el = e.target.closest('[data-u]'); if (!el || el.closest('#profSheet')) return; openProfile(el.dataset.u);
 });
@@ -831,7 +894,7 @@ function place(u, r, prize) {
 }
 function podiumHtml(top, prizes) {
   return `<div class="arena panel in-up">
-    <div class="lights" aria-hidden="true"><i class="lamp l2"></i><i class="lamp l1"></i><i class="lamp l3"></i><i class="beam b2"></i><i class="beam b1"></i><i class="beam b3"></i><i class="dust"></i></div>
+    <div class="lights" aria-hidden="true"><i class="halo"></i><i class="beam bl"></i><i class="beam br"></i><i class="dust"></i></div><div class="fixt" aria-hidden="true"><i class="fa"></i><i class="fb"></i></div>
     <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="arena-h">${IC.trophy}<b>${esc(t('champs')[PERIOD])}</b></div>
     <div class="podium">${place(top[1], 2, prizes[1])}${place(top[0], 1, prizes[0])}${place(top[2], 3, prizes[2])}</div></div>`;
