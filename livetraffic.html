@@ -227,6 +227,35 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .blk b{display:block;font-size:52px}
 .blk h2{font-size:20px;font-weight:900;margin-top:10px}
 .blk p{font-size:14px;color:var(--sub);font-weight:700;margin-top:8px;line-height:1.6}
+/* ✨ প্রিমিয়াম আইকন */
+.bcn{position:relative;width:22px;height:22px;flex:none;display:inline-grid;place-items:center}
+.bcn b{position:relative;z-index:2;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#bbf7d0,#22c55e 55%,#15803d);box-shadow:0 0 10px rgba(34,197,94,.9),inset 0 -1px 2px rgba(0,0,0,.25)}
+.bcn i{position:absolute;inset:0;border-radius:50%;border:2px solid #22c55e;opacity:0;animation:bcn 2s ease-out infinite}
+.bcn i+i{animation-delay:1s}
+@keyframes bcn{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.clk{width:24px;height:24px;flex:none;filter:drop-shadow(0 3px 6px rgba(124,58,237,.35))}
+.clk .mh{transform-origin:16px 16px;animation:rot 6s linear infinite}
+.clk .hh{transform-origin:16px 16px;animation:rot 72s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.spd b{display:inline-flex;align-items:center;gap:3px}
+.si{width:17px;height:17px;flex:none;overflow:visible}
+.si.bolt{filter:drop-shadow(0 0 4px rgba(255,193,7,.85));animation:zap 1.6s ease-in-out infinite}
+@keyframes zap{0%,100%{transform:scale(1);filter:drop-shadow(0 0 3px rgba(255,193,7,.7))}45%{transform:scale(1.12) rotate(-4deg);filter:drop-shadow(0 0 7px rgba(255,193,7,1))}55%{transform:scale(.96)}}
+.si.flame{filter:drop-shadow(0 0 4px rgba(255,109,0,.7))}
+.si.flame .f1{transform-origin:12px 22px;animation:fl1 .9s ease-in-out infinite alternate}
+.si.flame .f2{transform-origin:12px 21px;animation:fl2 .6s ease-in-out infinite alternate}
+@keyframes fl1{from{transform:scale(1,1) skewX(0)}to{transform:scale(.94,1.06) skewX(-3deg)}}
+@keyframes fl2{from{transform:scale(1)}to{transform:scale(1.1,.9)}}
+.si.wave rect{transform-origin:center bottom;animation:wv 1.4s ease-in-out infinite}
+.si.wave .w2{animation-delay:.2s}.si.wave .w3{animation-delay:.4s}
+@keyframes wv{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}
+.spd.fast{border-color:#fcd34d;background:linear-gradient(180deg,#fffbeb,var(--card))}
+.spd.good{border-color:#fdba74;background:linear-gradient(180deg,#fff7ed,var(--card))}
+.spd.slow{border-color:#bae6fd;background:linear-gradient(180deg,#f0f9ff,var(--card))}
+.spd.fast b{color:#d97706}.spd.good b{color:#ea580c}.spd.slow b{color:#0284c7}
+:root[data-mode="dark"] .spd.fast,:root[data-mode="dark"] .spd.good,:root[data-mode="dark"] .spd.slow{background:var(--card)}
+.si.gb{width:18px;height:18px;margin-right:1px}
+.gi{width:18px;height:18px;flex:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -257,11 +286,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 
   <div class="pf" id="pf"></div>
 
-  <div class="sh"><b><img class="emo" data-e="1f7e2" alt="🟢">Live now</b><span>tap Get Number to start</span></div>
+  <div class="sh"><b><span class="bcn"><i></i><i></i><b></b></span>Live now</b><span>tap Get Number to start</span></div>
   <div id="live"><div class="sk"></div><div class="sk"></div></div>
 
   <div class="tb" style="margin-top:6px">
-    <div class="sh"><b><img class="emo" data-e="1f552" alt="🕒">Today's traffic</b><span class="lk" id="tdN"></span></div>
+    <div class="sh"><b><svg class="clk" viewBox="0 0 32 32"><defs><linearGradient id="ckg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7aa7ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><circle cx="16" cy="16" r="14" fill="url(#ckg)"/><circle cx="16" cy="16" r="11" fill="#fff" opacity=".96"/><g stroke="#c7d2fe" stroke-width="1.4" stroke-linecap="round"><path d="M16 6.5v2M16 23.5v2M6.5 16h2M23.5 16h2"/></g><path class="hh" d="M16 16V10.5" stroke="#1e3a8a" stroke-width="2.4" stroke-linecap="round"/><path class="mh" d="M16 16h6" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="16" r="1.8" fill="#1e3a8a"/><path d="M7 7.5a12.5 12.5 0 0 1 7-3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55" fill="none"/></svg>Today's traffic</b><span class="lk" id="tdN"></span></div>
     <div id="today"><div class="sk" style="margin:12px;height:60px"></div></div>
   </div>
   <div class="foot">GetPaid OTP 2.0 · <span id="upd">—</span></div>
@@ -399,7 +428,12 @@ async function feed() {
 
 /* ---------- 📊 দেশ / ট্রাফিক ---------- */
 let DATA = null, PF = store.get('pf', 'all'), shownLive = new Set();
-const SPEED = { fast: ['Fast', '⚡'], good: ['Good', '🔥'], slow: ['Slow', '🐢'] };
+const SPI = {
+  fast: '<svg class="si bolt" viewBox="0 0 24 24"><defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff59d"/><stop offset=".5" stop-color="#ffca28"/><stop offset="1" stop-color="#ff8f00"/></linearGradient></defs><path d="M13.5 1.8 4.6 13.4h6.1l-1.4 8.8 9.2-12.1h-6.3z" fill="url(#bg1)" stroke="#e65100" stroke-width=".8" stroke-linejoin="round"/><path d="M12.6 4.6 7.4 11.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/></svg>',
+  good: '<svg class="si flame" viewBox="0 0 24 24"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d50000"/><stop offset=".45" stop-color="#ff6d00"/><stop offset="1" stop-color="#ffd54f"/></linearGradient><linearGradient id="fg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffab00"/><stop offset="1" stop-color="#fff59d"/></linearGradient></defs><path class="f1" d="M12 1.5c.8 3.2 4.6 5.4 5.6 9.4 1.2 4.9-1.8 10.6-5.6 10.6s-7-3.4-6.4-8.4c.3-2.6 1.8-3.9 2.6-5.6.4 1.6.9 2.7 2 3.3-.4-3.4.3-6.6 1.8-9.3z" fill="url(#fg1)"/><path class="f2" d="M12 11.2c.4 1.8 2.8 3 2.8 5.6 0 2.4-1.3 3.8-2.8 3.8s-2.9-1.2-2.8-3.4c.1-1.4.9-2.1 1.3-3 .3.8.6 1.2 1 1.4-.2-1.6 0-3.1.5-4.4z" fill="url(#fg2)"/></svg>',
+  slow: '<svg class="si wave" viewBox="0 0 24 24"><defs><linearGradient id="wg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0ea5e9"/><stop offset="1" stop-color="#7dd3fc"/></linearGradient></defs><rect class="w1" x="3" y="13" width="4" height="8" rx="2" fill="url(#wg1)"/><rect class="w2" x="10" y="9" width="4" height="12" rx="2" fill="url(#wg1)" opacity=".55"/><rect class="w3" x="17" y="5" width="4" height="16" rx="2" fill="url(#wg1)" opacity=".3"/></svg>'
+};
+const SPEED = { fast: ['Fast', SPI.fast], good: ['Good', SPI.good], slow: ['Slow', SPI.slow] };
 function gauge(sp) { const a = { fast: 40, good: 0, slow: -40 }[sp] || 0;
   return `<svg viewBox="0 0 30 20"><path d="M3 17a12 12 0 0 1 24 0" fill="none" stroke="var(--line2)" stroke-width="3" stroke-linecap="round"/><path d="M3 17a12 12 0 0 1 24 0" fill="none" stroke="url(#gg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="38" stroke-dashoffset="${sp === 'fast' ? 4 : sp === 'good' ? 16 : 28}"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs><g transform="rotate(${a} 15 17)"><path d="M15 17 15 7" stroke="var(--tx)" stroke-width="2.2" stroke-linecap="round"/></g><circle cx="15" cy="17" r="2.4" fill="var(--tx)"/></svg>`; }
 function spark(arr, w, h, col, id, area) {
@@ -416,13 +450,13 @@ function liveCard(r, i) {
   const s = SPEED[r.speed] || SPEED.slow, isNew = !shownLive.has(r.id + r.cc);
   return `<div class="lv${isNew ? ' in' : ''}${r.paused ? ' pzd' : ''}">
     <div class="lt">${flag(r.cc)}<div class="nm"><b>${esc(r.name)}</b><span>${app(r.pl, 'sm')}${esc(r.pl)}</span></div>
-      <div class="spd ${r.speed}">${gauge(r.speed)}<div><small>SPEED</small><b>${s[1]} ${s[0]}</b></div></div></div>
+      <div class="spd ${r.speed}">${gauge(r.speed)}<div><small>SPEED</small><b>${s[1]}${s[0]}</b></div></div></div>
     ${spark(smooth(r.sp), 300, 46, '#22a55a', 'sp' + i, 1)}
     <div class="lb"><div class="rc"><p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22a55a"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Receiving OTP · started ${hm(r.run)}</p><div class="stp"></div></div>
       ${gnBtn(r, 'gn')}</div></div>`;
 }
 const gnBtn = (r, cls) => r.paused ? `<button class="${cls} pz" data-g="${esc(r.id)}"><i>❚❚</i>Paused</button>`
-  : `<button class="${cls}" data-g="${esc(r.id)}">${cls === 'gn' ? '⚡ Get Number →' : 'Try now →'}</button>`;
+  : `<button class="${cls}" data-g="${esc(r.id)}">${cls === 'gn' ? SPI.fast.replace('class="si bolt"', 'class="si bolt gb"') + 'Get Number →' : 'Try now →'}</button>`;
 function todayRow(r, i) {
   const d = r.day.slice(), f = Math.max(0, Math.floor((r.first - (now() - (now() + 21600) % 86400)) / 1800)), cut = d.slice(f, Math.floor(((now() + 21600) % 86400) / 1800) + 1);
   const col = r.live ? '#22a55a' : '#3b6fe0';
@@ -434,7 +468,7 @@ function todayRow(r, i) {
 function render() {
   const d = DATA; if (!d) return;
   const pl = d.plats || [];
-  $('pf').innerHTML = `<button class="pc all${PF === 'all' ? ' on' : ''}" data-p="all">▦ All Platforms</button>` + pl.map(p => `<button class="pc${PF === p ? ' on' : ''}" data-p="${esc(p)}">${app(p)}${esc(p)}</button>`).join('');
+  $('pf').innerHTML = `<button class="pc all${PF === 'all' ? ' on' : ''}" data-p="all"><svg class="gi" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2.2" fill="currentColor"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2.2" fill="currentColor" opacity=".75"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2.2" fill="currentColor" opacity=".75"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2.2" fill="currentColor" opacity=".5"/></svg>All Platforms</button>` + pl.map(p => `<button class="pc${PF === p ? ' on' : ''}" data-p="${esc(p)}">${app(p)}${esc(p)}</button>`).join('');
   const rows = d.rows.filter(r => PF === 'all' || r.pl === PF), live = rows.filter(r => r.live);
   const liveAll = d.rows.filter(r => r.live);
   $('sN').textContent = liveAll.length + (liveAll.length === 1 ? ' country' : ' countries');
