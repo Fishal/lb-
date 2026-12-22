@@ -262,16 +262,21 @@ const avInner = (l, h) => `<span>${esc(l || '?')}</span>${h && API ? `<img src="
 const money = i => { const c = CRYPTO.has(i.m) && i.usd > 0; return `+${c ? usd(i.usd) : tk(i.amt)}${c ? `<small>${tk(i.amt)}</small>` : ''}`; };
 
 /* ---------- ডাটা ---------- */
-let FILTER = 'all', next = 0, seen = new Set(), first = true, busy = false, MEDATA = null;
+let FILTER = 'all', next = 0, seen = new Set(), first = true, busy = false, MEDATA = null, listSig = '';
 const keyOf = i => i.h + '|' + i.ts + '|' + i.amt + '|' + i.m;
 const row = (i, isNew) => `<div class="it${isNew ? ' new' : ''}">
   <div class="avw"><div class="av" style="--h:${hue(i.h)}">${avInner(i.l, i.h)}</div>${wl(i.m)}</div>
   <div class="mid"><div class="nm">${esc(i.n)}</div><div class="mt"><b>${esc(minfo(i.m)[0])}</b> · <span class="ago" data-ts="${i.ts}">${ago(i.ts)}</span></div></div>
   <div class="rt"><div class="am">${money(i)}</div><span class="pill">✓ ${t('paid')}</span></div></div>`;
+let flSig = '';
 function renderFilters(methods, all) {
-  $('fl').innerHTML = `<button class="fc all${FILTER === 'all' ? ' on' : ''}" data-m="all">${t('all')} <u>${fmt(all)}</u></button>` +
+  const sg = FILTER + '|' + all + '|' + JSON.stringify(methods || {}); if (sg === flSig) return; flSig = sg;   // 🤫 কিছু না বদলালে হাত দেয় না
+  const fl = $('fl'), sx = fl.scrollLeft;
+  fl.innerHTML = `<button class="fc all${FILTER === 'all' ? ' on' : ''}" data-m="all">${t('all')} <u>${fmt(all)}</u></button>` +
     Object.keys(methods || {}).map(k => `<button class="fc${FILTER === k ? ' on' : ''}" data-m="${esc(k)}">${wl(k)}${esc(minfo(k)[0])} <u>${fmt(methods[k])}</u></button>`).join('');
+  fl.scrollLeft = sx;   // স্ক্রল যেখানে ছিল সেখানেই থাকে
 }
+const setTx = (id, v) => { const e = $(id); if (e && e.textContent !== v) e.textContent = v; };
 async function api(params) {
   if (!API) throw new Error('no api');
   const q = new URLSearchParams(Object.assign({ a: 'feed', m: FILTER }, ME && KEY ? { id: ME, k: KEY } : {}, params));
@@ -279,16 +284,16 @@ async function api(params) {
   const j = await r.json(); if (!j || !j.ok) throw new Error('bad'); return j;
 }
 function paint(j) {
-  $('sAll').textContent = tk0(j.paid_all); $('sAllN').textContent = t('n', { n: fmt(j.all) });
-  $('sToday').textContent = tk0(j.paid_today); $('sTodayN').textContent = t('todayN', { n: fmt(j.today) });
-  $('sLast').textContent = j.items && j.items.length && FILTER === 'all' ? ago(j.items[0].ts) : $('sLast').textContent;
+  setTx('sAll', tk0(j.paid_all)); setTx('sAllN', t('n', { n: fmt(j.all) }));
+  setTx('sToday', tk0(j.paid_today)); setTx('sTodayN', t('todayN', { n: fmt(j.today) }));
+  if (j.items && j.items.length && FILTER === 'all') setTx('sLast', ago(j.items[0].ts));
   renderFilters(j.methods, j.all);
-  $('more').classList.toggle('on', !!j.more); $('moreN').textContent = '+' + fmt(Math.max(0, j.total - next));
+  $('more').classList.toggle('on', !!j.more); setTx('moreN', '+' + fmt(Math.max(0, j.total - next)));
   if (j.me) {
-    MEDATA = j.me; $('dock').classList.add('on');
-    [$('meAv'), $('shAv')].forEach(av => { av.style.setProperty('--h', hue(j.me.h)); av.innerHTML = avInner(j.me.l, j.me.h); });
-    $('meTxt').textContent = j.me.n ? t('n', { n: fmt(j.me.n) }) + (j.me.last ? ' · ' + t('last', { x: ago(j.me.last) }) : '') : t('none');
-    $('meAmt').textContent = tk(j.me.amt); $('shName').textContent = j.me.name || '';
+    const firstMe = !MEDATA; MEDATA = j.me; $('dock').classList.add('on');
+    if (firstMe || $('meAv').dataset.h !== String(j.me.h)) [$('meAv'), $('shAv')].forEach(av => { av.dataset.h = String(j.me.h); av.style.setProperty('--h', hue(j.me.h)); av.innerHTML = avInner(j.me.l, j.me.h); });   // ছবি বারবার লোড হয় না
+    setTx('meTxt', j.me.n ? t('n', { n: fmt(j.me.n) }) + (j.me.last ? ' · ' + t('last', { x: ago(j.me.last) }) : '') : t('none'));
+    setTx('meAmt', tk(j.me.amt)); setTx('shName', j.me.name || '');
   }
 }
 async function load(reset) {
@@ -297,12 +302,22 @@ async function load(reset) {
     if (reset) next = 0;
     const j = await api({ off: 0, n: Math.max(20, next || 20) });
     const fresh = j.items.filter(i => !seen.has(keyOf(i)));
-    const isUpdate = !first && !reset && fresh.length > 0 && fresh.length < j.items.length;
+    const quiet = !first && !reset;   // 🤫 পেছনের আপডেট: টোস্ট / কাঁপুনি / ঝলক কিছুই না — ইউজার বুঝবে না
     j.items.forEach(i => seen.add(keyOf(i)));
     next = j.next;
-    $('list').innerHTML = j.items.length ? j.items.map(i => row(i, isUpdate && fresh.includes(i))).join('') : `<div class="empty"><b>💸</b>${t('empty')}</div>`;
+    const sig = j.items.map(keyOf).join(',');
+    if (!quiet || sig !== listSig) {
+      const L2 = $('list'), top = fresh.length && quiet && j.items.slice(fresh.length).map(keyOf).join(',') === listSig.split(',').slice(0, j.items.length - fresh.length).join(',');
+      if (top && L2.querySelector('.it')) {   // শুধু নতুনগুলো উপরে বসে — বাকি লিস্ট, ছবি, স্ক্রল যেমন ছিল তেমনই
+        const y = window.scrollY, h0 = document.body.scrollHeight;
+        L2.insertAdjacentHTML('afterbegin', fresh.map(i => row(i, false)).join(''));
+        if (y > 80) window.scrollTo(0, y + (document.body.scrollHeight - h0));   // নিচে স্ক্রল করা থাকলে লেখা লাফ দেয় না
+      } else {
+        L2.innerHTML = j.items.length ? j.items.map(i => row(i, false)).join('') : `<div class="empty"><b>💸</b>${t('empty')}</div>`;
+      }
+      listSig = sig;
+    }
     paint(j);
-    if (isUpdate) { toast(t('newp')); try { tg && tg.HapticFeedback && tg.HapticFeedback.notificationOccurred('success'); } catch (e) {} }
     first = false;
   } catch (e) { if (first) $('list').innerHTML = `<div class="empty"><b>📡</b>${t('err')}</div>`; }
   finally { busy = false; }
@@ -310,7 +325,7 @@ async function load(reset) {
 async function more() {
   if (busy) return; busy = true; const b = $('more'); b.style.opacity = '.6';
   try { const j = await api({ off: next, n: 20 }); j.items.forEach(i => seen.add(keyOf(i))); next = j.next;
-    $('list').insertAdjacentHTML('beforeend', j.items.map(i => row(i, false)).join('')); paint(j); haptic(); }
+    $('list').insertAdjacentHTML('beforeend', j.items.map(i => row(i, false)).join('')); listSig = (listSig ? listSig + ',' : '') + j.items.map(keyOf).join(','); paint(j); haptic(); }
   catch (e) { toast(t('err')); } finally { busy = false; b.style.opacity = ''; }
 }
 
@@ -340,9 +355,9 @@ try { tg && tg.BackButton && tg.BackButton.onClick(() => openSheet(false)); } ca
 $('more').onclick = more;
 $('fl').addEventListener('click', e => { const b = e.target.closest('.fc'); if (!b || b.dataset.m === FILTER) return; FILTER = b.dataset.m; haptic();
   document.querySelectorAll('.fc').forEach(x => x.classList.toggle('on', x === b));
-  $('list').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; seen = new Set(); first = true; load(true); });
-setInterval(() => document.querySelectorAll('.ago').forEach(el => el.textContent = ago(+el.dataset.ts)), 30000);
-setInterval(() => { if (!document.hidden) load(false); }, 20000);
+  $('list').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; seen = new Set(); first = true; listSig = ''; flSig = ''; load(true); });
+setInterval(() => document.querySelectorAll('.ago').forEach(el => { const v = ago(+el.dataset.ts); if (el.textContent !== v) el.textContent = v; }), 30000);
+setInterval(() => { if (!document.hidden) load(false); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
 load(true);
 })();
