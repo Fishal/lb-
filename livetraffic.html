@@ -156,7 +156,12 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .gn{flex:none;height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#22b455,#15803d);box-shadow:0 12px 22px -10px #15803d,inset 0 1px 0 rgba(255,255,255,.3);transition:transform .15s,filter .2s}
 .gn:active{transform:scale(.95)}
 .gn.busy{filter:grayscale(.4) brightness(.9);pointer-events:none}
-.gn.pz{background:linear-gradient(180deg,#94a3b8,#64748b);box-shadow:0 10px 20px -12px #475569}
+.gn.pz,.try.pz{color:#b45309;background:linear-gradient(180deg,#fff8e6,#ffefc7);border:1.6px solid #fcd34d;box-shadow:0 8px 16px -12px #d97706}
+.gn.pz i,.try.pz i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#fff;font-style:normal;font-size:9px;box-shadow:0 0 0 3px rgba(251,191,36,.25);animation:pzp 2s ease-in-out infinite}
+@keyframes pzp{50%{box-shadow:0 0 0 6px rgba(251,191,36,0)}}
+:root[data-mode="dark"] .gn.pz,:root[data-mode="dark"] .try.pz{color:#fcd34d;background:rgba(245,158,11,.12);border-color:rgba(252,211,77,.45)}
+.lv.pzd{border-color:#fcd34d;background:linear-gradient(180deg,color-mix(in srgb,#fef3c7 60%,var(--card)),var(--card))}
+:root[data-mode="dark"] .lv.pzd{border-color:rgba(252,211,77,.4);background:linear-gradient(180deg,rgba(245,158,11,.08),var(--card))}
 
 /* 🕒 আজকের ট্রাফিক */
 .tb{border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);overflow:hidden}
@@ -176,7 +181,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 :root[data-mode="dark"] .try{color:#93c5fd;border-color:rgba(147,197,253,.45)}
 .try.run{color:var(--ok);border-color:var(--okln);background:var(--okbg)}
 .try.run i{width:7px;height:7px;border-radius:50%;background:var(--ok2);animation:pulse 1.8s infinite}
-.try.pz{color:var(--sub);border-color:var(--line2);background:none}
+
 .empty{text-align:center;color:var(--sub);padding:28px 16px;font-size:14px;font-weight:700;line-height:1.7}
 .empty .emo{width:44px;height:44px;display:block;margin:0 auto 6px}
 .sk{height:120px;border-radius:22px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;position:relative;overflow:hidden}
@@ -187,6 +192,41 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .toast.on{transform:translate(-50%,0)}
 .tap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);display:none}
 .tap.on{display:block;animation:inUp .4s both}
+/* 🛠 অ্যাডমিন */
+#admBtn{display:none}
+#admBtn.on{display:grid}
+.adm{position:fixed;inset:0;z-index:80;background:rgba(6,12,30,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;align-items:flex-end;justify-content:center}
+.adm.on{opacity:1;pointer-events:auto}
+.ash{position:relative;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;padding:8px 14px calc(22px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;background:var(--bg);box-shadow:0 -20px 50px rgba(0,0,0,.35);transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.9,.3,1.05)}
+.adm.on .ash{transform:none}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line2);margin:4px auto 10px}
+.ax{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--card);border:1px solid var(--line2);font-weight:900;color:var(--sub)}
+.ash h3{font-size:19px;font-weight:900;padding:2px 4px}
+.ad{font-size:12.5px;color:var(--sub);font-weight:700;padding:3px 4px 10px;line-height:1.5}
+.abx{margin-top:10px;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh2)}
+.abx>b{display:block;font-size:15px;font-weight:900}
+.abx>span{display:block;margin-top:2px;font-size:12px;color:var(--sub);font-weight:700}
+.spd5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:12px}
+.spd5 button{padding:9px 2px 8px;border-radius:14px;background:var(--card2);border:1.5px solid var(--line2);font-size:17px;font-weight:900}
+.spd5 button small{display:block;margin-top:2px;font-size:9.5px;font-weight:800;color:var(--sub);white-space:nowrap}
+.spd5 button.on{background:linear-gradient(180deg,#3b82f6,#2563eb);color:#fff;border-color:transparent;box-shadow:0 10px 18px -10px #2563eb}
+.spd5 button.on small{color:#e0ecff}
+.arow{display:flex;gap:8px;margin-top:10px}
+.abtn{flex:1;height:42px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:900;color:#fff;background:linear-gradient(180deg,#22b455,#15803d);box-shadow:0 10px 20px -12px #15803d;cursor:pointer}
+.abtn.gh{color:var(--tx);background:var(--card2);border:1.5px solid var(--line2);box-shadow:none}
+.abtn.up{width:100%;margin-top:10px;background:linear-gradient(180deg,#3b82f6,#2563eb);box-shadow:0 10px 20px -12px #2563eb}
+.apps{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.apps button{height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 12px 0 5px;border-radius:999px;background:var(--card2);border:1.5px solid var(--line2);font-size:13px;font-weight:800}
+.apps button.on{border-color:#3b82f6;box-shadow:0 0 0 3px color-mix(in srgb,#3b82f6 22%,transparent)}
+.aprev{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px;border-radius:16px;background:var(--card2)}
+.aprev b{display:block;font-size:15px;font-weight:900}.aprev span{font-size:11.5px;color:var(--sub);font-weight:700}
+.al.xl{width:56px;height:56px;border-radius:16px;font-size:18px;box-shadow:0 8px 16px -8px rgba(0,0,0,.4)}
+/* 🔐 শুধু Telegram */
+.blk{min-height:90vh;display:grid;place-items:center;text-align:center;padding:30px}
+.blk div{max-width:320px}
+.blk b{display:block;font-size:52px}
+.blk h2{font-size:20px;font-weight:900;margin-top:10px}
+.blk p{font-size:14px;color:var(--sub);font-weight:700;margin-top:8px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -196,7 +236,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     <div class="ht">
       <div class="lg"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="13" width="3.2" height="7" rx="1.2" fill="#ffd34d"/><rect x="10.4" y="9" width="3.2" height="11" rx="1.2" fill="#ffd34d"/><rect x="16.8" y="5" width="3.2" height="15" rx="1.2" fill="#ffd34d"/><path d="M4 9.5 10 5l3.5 2.5L20 3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="bn"><h1>GetPaid OTP <em>2.0</em></h1><p>LIVE TRAFFIC · REAL TIME</p></div>
-      <div class="hbtn"><button class="ib" id="modeBtn" aria-label="Theme">🌙</button></div>
+      <div class="hbtn"><button class="ib" id="admBtn" aria-label="Admin">🛠</button><button class="ib" id="modeBtn" aria-label="Theme">🌙</button></div>
     </div>
     <div class="stage" id="stage"><div class="stl"><i></i>LIVE OTP</div><div class="stc" id="stc"></div><div class="wait" id="wait"><span>Waiting for new OTP</span></div></div>
     <div class="vol">
@@ -227,6 +267,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <div class="foot">GetPaid OTP 2.0 · <span id="upd">—</span></div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="adm" id="adm"></div>
 
 <div class="tap" id="tap">🔈 Tap anywhere to turn on sound</div>
 
@@ -234,6 +275,11 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 (function () {
 'use strict';
 const tg = window.Telegram && window.Telegram.WebApp;
+if (!(tg && tg.initData)) {   // 🔐 শুধু Telegram বটের ভেতর থেকে খোলা যাবে
+  document.body.innerHTML = '<div class="blk"><div><b>🔒</b><h2>শুধু Telegram এ খোলা যাবে</h2><p>এই পেজটা GetPaid OTP 2.0 বটের ভেতর থেকে খুলুন।<br>Open this page from the GetPaid OTP 2.0 Telegram bot.</p></div></div>';
+  return;
+}
+const HDR = { 'X-Init': tg.initData };
 const $ = id => document.getElementById(id);
 const P = new URLSearchParams(location.search);
 const cfg = (n, re) => { let v = P.get(n) || ''; try { if (v && re.test(v)) localStorage.setItem('lt_' + n, v); else v = localStorage.getItem('lt_' + n) || ''; } catch (e) {} return re.test(v) ? v : ''; };
@@ -257,7 +303,7 @@ document.querySelectorAll('img.emo[data-e]').forEach(im => { if (API) { im.src =
 /* ---------- 📱 অ্যাপের লোগো ---------- */
 const APPS = { tiktok:['#111111','TT'], facebook:['#1877f2','f'], instagram:['#d62976','IG'], whatsapp:['#22c55e','WA'], telegram:['#229ed9','TG'], google:['#ea4335','G'], shein:['#f59e0b','S'], bumble:['#3a9d6a','B'], snapchat:['#f7d400','SC'], imo:['#1e88e5','imo'], discord:['#5865f2','DC'] };
 const appKey = n => String(n || '').toLowerCase().replace(/[^a-z0-9]/g, '') || 'other';
-const app = (name, cls) => { const k = appKey(name), a = APPS[k] || ['hsl(' + hue(k) + ' 55% 46%)', String(name || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase() || '•'], u = LOGO(k);
+const app = (name, cls) => { const k = appKey(name), a = APPS[k] || ['hsl(' + hue(k) + ' 55% 46%)', String(name || '?').replace(/[^A-Za-z0-9]/g, '').slice(0, 1).toUpperCase() || '•'], iv = DATA && DATA.icons ? DATA.icons[k] : 0, u = iv && API ? `${API}?action=icon&a=${k}&v=${iv}` : '';
   return `<span class="al ${cls || ''}" style="--c:${a[0]}"><b>${esc(a[1])}</b>${u ? `<img src="${esc(u)}" alt="" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">` : ''}</span>`; };
 
 /* ---------- 🌗 মোড ---------- */
@@ -295,11 +341,11 @@ paintVol();
 setTimeout(() => { if (VOL && (!AC || AC.state !== 'running')) $('tap').classList.add('on'); }, 1500);
 
 /* ---------- 🔴 লাইভ OTP — চার দিক থেকে উড়ে আসে ---------- */
-let seen = new Set(), since = 0, queue = [], showing = false, lastShow = 0, firstFeed = true;
+let PT = '', SPEED_LV = 3, seenItems = [], seen = new Set(), since = 0, queue = [], showing = false, lastShow = 0, firstFeed = true;
 const MAXC = () => 4;
 let SLOTS = [];   // মঞ্চের কোন জায়গায় কে বসে আছে
 function chipHtml(i) {
-  const pf = i.ph && API ? `<img src="${API}?action=pfp&k=${esc(i.k)}" alt="" onerror="this.remove()">` : '';
+  const pf = i.ph && API && PT ? `<img src="${API}?action=pfp&k=${esc(i.k)}&t=${PT}" alt="" onerror="this.remove()">` : '';
   const fi = flagImg(i.cc), fe = flagEmoji(i.cc);
   return `<div class="av" style="--h:${hue(i.k)}">${esc((i.n || '?').trim().charAt(0).toUpperCase())}${pf}</div>
     <span class="fl">${fi ? `<img src="${fi}" alt="" onerror="this.replaceWith(document.createTextNode('${fe}'))">` : fe}</span><span class="plus">+1 OTP</span>`;
@@ -318,7 +364,7 @@ function fly(i) {
   const opp = { L: ['R', 'R', 'T', 'B'], R: ['L', 'L', 'T', 'B'], T: ['B', 'B', 'L', 'R'], B: ['T', 'T', 'L', 'R'] }[a];
   const z = opp[Math.floor(Math.random() * opp.length)];
   const [x0, y0] = P[a](), [x1, y1] = P[z](), mx = (x0 + x1) / 2 + (Math.random() * 60 - 30), my = Math.max(top0, Math.min(H - ch - 2, (y0 + y1) / 2 + (Math.random() * 24 - 12)));
-  const rot = (Math.random() * 10 - 5).toFixed(1), dur = 1300 + Math.random() * 400;
+  const rot = (Math.random() * 10 - 5).toFixed(1), dur = ({ 1: 2800, 2: 2100, 3: 1500, 4: 1100, 5: 800 }[SPEED_LV] || 1500) * (0.9 + Math.random() * 0.2);
   c.style.left = '0px'; c.style.top = '0px'; c.style.visibility = '';
   const an = c.animate([
     { transform: `translate(${x0}px,${y0}px) rotate(${-rot}deg) scale(.9)`, opacity: 0 },
@@ -334,16 +380,16 @@ function fly(i) {
 }
 function pump() {
   if (showing) return; const i = queue.shift(); if (!i) return;
-  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, queue.length > 4 ? 280 : 520);
+  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, (queue.length > 4 ? 280 : 520) * ({ 1: 1.6, 2: 1.3, 3: 1, 4: .8, 5: .6 }[SPEED_LV] || 1));
 }
 setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 6000) { $('wait').style.display = ''; lastShow = 0; } }, 1000);
 async function feed() {
   if (!API || document.hidden) return;
   try {
-    const r = await fetch(`${API}?action=feed&since=${since}&_=${Date.now()}`, { cache: 'no-store' }); const j = await r.json(); if (!j.ok) return;
-    skew = j.now - Math.floor(Date.now() / 1000);
+    const r = await fetch(`${API}?action=feed&since=${since}&_=${Date.now()}`, { cache: 'no-store', headers: HDR }); const j = await r.json(); if (!j.ok) return;
+    skew = j.now - Math.floor(Date.now() / 1000); PT = j.pt || PT; if (j.speed && !$('adm').classList.contains('on')) SPEED_LV = j.speed;
     const fresh = j.items.filter(x => !seen.has(x.id)).sort((a, b) => a.t - b.t);
-    fresh.forEach(x => seen.add(x.id));
+    fresh.forEach(x => seen.add(x.id)); if (j.items.length) seenItems = j.items;
     if (j.items.length) since = Math.max(since, ...j.items.map(x => x.t)) - 1;
     if (firstFeed) { firstFeed = false; queue.push(...fresh.filter(x => now() - x.t < 600).slice(-MAXC())); }   // খোলার সময় শেষ কয়েকজন
     else queue.push(...fresh.slice(-8));
@@ -368,14 +414,14 @@ function spark(arr, w, h, col, id, area) {
 const smooth = a => a.map((v, i) => (a[i - 1] ?? v) * .25 + v * .5 + (a[i + 1] ?? v) * .25);
 function liveCard(r, i) {
   const s = SPEED[r.speed] || SPEED.slow, isNew = !shownLive.has(r.id + r.cc);
-  return `<div class="lv${isNew ? ' in' : ''}">
+  return `<div class="lv${isNew ? ' in' : ''}${r.paused ? ' pzd' : ''}">
     <div class="lt">${flag(r.cc)}<div class="nm"><b>${esc(r.name)}</b><span>${app(r.pl, 'sm')}${esc(r.pl)}</span></div>
       <div class="spd ${r.speed}">${gauge(r.speed)}<div><small>SPEED</small><b>${s[1]} ${s[0]}</b></div></div></div>
     ${spark(smooth(r.sp), 300, 46, '#22a55a', 'sp' + i, 1)}
     <div class="lb"><div class="rc"><p><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22a55a"/><path d="m7 12.5 3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Receiving OTP · started ${hm(r.run)}</p><div class="stp"></div></div>
       ${gnBtn(r, 'gn')}</div></div>`;
 }
-const gnBtn = (r, cls) => r.paused ? `<button class="${cls} pz" data-g="${esc(r.id)}">⏸ Paused</button>`
+const gnBtn = (r, cls) => r.paused ? `<button class="${cls} pz" data-g="${esc(r.id)}"><i>❚❚</i>Paused</button>`
   : `<button class="${cls}" data-g="${esc(r.id)}">${cls === 'gn' ? '⚡ Get Number →' : 'Try now →'}</button>`;
 function todayRow(r, i) {
   const d = r.day.slice(), f = Math.max(0, Math.floor((r.first - (now() - (now() + 21600) % 86400)) / 1800)), cut = d.slice(f, Math.floor(((now() + 21600) % 86400) / 1800) + 1);
@@ -402,8 +448,8 @@ function render() {
 async function data() {
   if (!API) { $('live').innerHTML = `<div class="empty">⚠️ বট থেকে খুলুন (লিংক ঠিক নেই)</div>`; return; }
   if (document.hidden) return;
-  try { const r = await fetch(`${API}?action=data&_=${Date.now()}`, { cache: 'no-store' }); const j = await r.json(); if (!j.ok) throw 0;
-    skew = j.now - Math.floor(Date.now() / 1000); DATA = j; render(); }
+  try { const r = await fetch(`${API}?action=data&_=${Date.now()}`, { cache: 'no-store', headers: HDR }); const j = await r.json(); if (!j.ok) throw 0;
+    skew = j.now - Math.floor(Date.now() / 1000); DATA = j; PT = j.pt || PT; if (!$('adm').classList.contains('on')) SPEED_LV = j.speed || 3; $('admBtn').classList.toggle('on', !!j.admin); render(); }
   catch (e) { if (!DATA) $('live').innerHTML = `<div class="empty">📡 লোড হয়নি — একটু পরে আবার চেষ্টা করুন</div>`; }
 }
 $('pf').addEventListener('click', e => { const b = e.target.closest('.pc'); if (!b || b.dataset.p === PF) return; PF = b.dataset.p; store.set('pf', PF); haptic(); render(); });
@@ -428,6 +474,46 @@ document.addEventListener('click', async e => {
   if (!url) return toast('⚠️ বট থেকে মিনি অ্যাপ খুলুন');
   try { tg && tg.openTelegramLink ? tg.openTelegramLink(url) : (location.href = url); } catch (x) { location.href = url; }
 });
+
+/* ---------- 🛠 অ্যাডমিন প্যানেল (শুধু অ্যাডমিন দেখে) ---------- */
+const SPD_NAME = { 1: '🐢 খুব ধীর', 2: 'ধীর', 3: 'স্বাভাবিক', 4: 'দ্রুত', 5: '⚡ খুব দ্রুত' };
+let ADM_APP = '';
+function admOpen() {
+  const d = DATA || {}, apps = [...new Set([...(d.plats || []), ...Object.keys(d.icons || {}).map(k => (d.plats || []).find(p => appKey(p) === k) || k)])];
+  if (!ADM_APP) ADM_APP = apps[0] || '';
+  $('adm').innerHTML = `<div class="ash"><div class="grab"></div><button class="ax" id="admX">✕</button>
+    <h3>🛠 Admin Panel</h3><p class="ad">এখান থেকে যা বদলাবেন, সব মেম্বারের পেজে সাথে সাথে বদলে যাবে।</p>
+    <div class="abx"><b>✈️ Live OTP এর গতি</b><span>উপরের বক্সে OTP কত দ্রুত উড়ে যাবে</span>
+      <div class="spd5">${[1, 2, 3, 4, 5].map(n => `<button data-sp="${n}" class="${SPEED_LV === n ? 'on' : ''}">${n}<small>${SPD_NAME[n]}</small></button>`).join('')}</div>
+      <div class="arow"><button class="abtn gh" id="admTest">▶ টেস্ট করে দেখুন</button><button class="abtn" id="admSpd">💾 গতি সেভ</button></div></div>
+    <div class="abx"><b>🖼 অ্যাপের আইকন</b><span>যে অ্যাপ বাছবেন, তার আইকন আপনার দেওয়া ছবি দিয়ে বদলাবে (বট আর লিডারবোর্ডেও)</span>
+      <div class="apps">${apps.map(p => `<button data-ap="${esc(p)}" class="${ADM_APP === p ? 'on' : ''}">${app(p)}${esc(p)}</button>`).join('') || '<span class="ad">এখনো কোনো অ্যাপ নেই</span>'}</div>
+      ${ADM_APP ? `<div class="aprev">${app(ADM_APP, 'xl')}<div><b>${esc(ADM_APP)}</b><span>PNG / JPG / WEBP · চারকোনা ছবি সবচেয়ে ভালো দেখায়</span></div></div>
+      <label class="abtn up"><input type="file" id="admFile" accept="image/png,image/jpeg,image/webp" hidden>📤 নতুন আইকন বাছুন</label>
+      <div class="arow"><button class="abtn gh" id="admRst">↺ আগের আইকন</button></div>` : ''}</div></div>`;
+  $('adm').classList.add('on'); haptic('medium');
+}
+const admClose = () => $('adm').classList.remove('on');
+async function admPost(fd) { fd.append('init', tg.initData); const r = await fetch(API, { method: 'POST', body: fd, headers: { 'X-Init': tg.initData } }); return r.json(); }
+$('adm').addEventListener('click', async e => {
+  if (e.target === $('adm') || e.target.closest('#admX')) return admClose();
+  const sp = e.target.closest('[data-sp]'); if (sp) { SPEED_LV = +sp.dataset.sp; admOpen(); return; }
+  const ap = e.target.closest('[data-ap]'); if (ap) { ADM_APP = ap.dataset.ap; admOpen(); return; }
+  if (e.target.closest('#admTest')) { const it = (seenItems[0] || { n: 'Test', k: 'test', c: 'Norway', cc: 'no', s: 'TikTok', t: now() }); for (let k = 0; k < 3; k++) setTimeout(() => fly(Object.assign({}, it, { t: now() })), k * 450); return; }
+  if (e.target.closest('#admSpd')) { const fd = new FormData(); fd.append('action', 'admin_set'); fd.append('speed', SPEED_LV);
+    try { const j = await admPost(fd); toast(j.msg || (j.ok ? '✅' : '⚠️')); if (j.ok && DATA) DATA.speed = j.speed; } catch (x) { toast('📡 আবার চেষ্টা করুন'); } return; }
+  if (e.target.closest('#admRst')) { if (!confirm(ADM_APP + ' এর আগের আইকন ফিরিয়ে আনবেন?')) return; const fd = new FormData(); fd.append('action', 'icon_reset'); fd.append('a', appKey(ADM_APP));
+    try { const j = await admPost(fd); toast(j.msg || ''); if (j.ok) { DATA.icons = j.icons; render(); admOpen(); } } catch (x) { toast('📡 আবার চেষ্টা করুন'); } return; }
+});
+$('adm').addEventListener('change', async e => {
+  if (e.target.id !== 'admFile' || !e.target.files[0]) return;
+  const f = e.target.files[0]; if (f.size > 3 * 1024 * 1024) return toast('ছবি ৩ MB এর বেশি');
+  const fd = new FormData(); fd.append('action', 'icon_set'); fd.append('a', appKey(ADM_APP)); fd.append('img', f);
+  toast('⏳ আপলোড হচ্ছে…');
+  try { const j = await admPost(fd); toast(j.msg || ''); if (j.ok) { DATA.icons = j.icons; render(); admOpen(); } } catch (x) { toast('📡 আবার চেষ্টা করুন'); }
+});
+$('admBtn').onclick = admOpen;
+try { tg && tg.BackButton && tg.BackButton.onClick(admClose); } catch (e) {}
 
 data(); feed();
 setInterval(data, 10000); setInterval(feed, 3000);
