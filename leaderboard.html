@@ -379,6 +379,55 @@ textarea.in{min-height:74px;resize:vertical}
 .block h2{font:800 20px var(--fd);margin-top:14px}
 .block p{color:var(--sub);font-size:14px;line-height:1.6;margin-top:6px}
 
+
+/* ════ ✨ টপ ৩ — উপর থেকে আলো + কাচের ভেতরে প্রোফাইল ছবি (লাইট + ডার্ক) ════ */
+.arena{isolation:isolate}
+.lights{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden;border-radius:inherit;filter:blur(7px)}
+.lamp{position:absolute;top:-6px;width:46px;height:12px;border-radius:0 0 40px 40px;background:radial-gradient(60% 120% at 50% 0%,#fff,rgba(255,255,255,0) 70%);filter:blur(1px)}
+.lamp.l1{left:50%;margin-left:-23px;background:radial-gradient(60% 140% at 50% 0%,#fff8dc,rgba(255,214,110,0) 75%)}
+.lamp.l2{left:17%;margin-left:-23px}.lamp.l3{left:83%;margin-left:-23px;background:radial-gradient(60% 140% at 50% 0%,#ffe6d2,rgba(255,170,110,0) 75%)}
+.beam{position:absolute;top:-10px;height:300px;transform-origin:50% 0;clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);animation:beamSway 7s ease-in-out infinite}
+.beam.b1{left:50%;width:170px;margin-left:-85px;height:250px;background:linear-gradient(180deg,rgba(255,236,170,.95),rgba(255,214,110,.35) 55%,rgba(255,214,110,0));animation-name:beamPulse}
+.beam.b2{left:17%;width:130px;margin-left:-65px;height:250px;background:linear-gradient(180deg,rgba(220,232,255,.9),rgba(180,200,240,.3) 55%,rgba(180,200,240,0));transform:rotate(3deg)}
+.beam.b3{left:83%;width:130px;margin-left:-65px;height:250px;background:linear-gradient(180deg,rgba(255,215,185,.9),rgba(235,150,95,.3) 55%,rgba(235,150,95,0));transform:rotate(-3deg);animation-delay:-3.5s}
+.dust{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 22% 30%,rgba(255,255,255,.9),transparent),radial-gradient(1px 1px at 48% 18%,rgba(255,255,255,.8),transparent),radial-gradient(1.4px 1.4px at 58% 42%,rgba(255,240,200,.9),transparent),radial-gradient(1px 1px at 80% 26%,rgba(255,255,255,.8),transparent),radial-gradient(1.2px 1.2px at 35% 52%,rgba(255,255,255,.7),transparent),radial-gradient(1px 1px at 70% 58%,rgba(255,255,255,.7),transparent);animation:dustUp 9s linear infinite;opacity:.8}
+@keyframes beamSway{0%,100%{opacity:.55}50%{opacity:.8}}
+@keyframes beamPulse{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes dustUp{from{transform:translateY(12px)}to{transform:translateY(-12px)}}
+[data-mode="light"] .beam{opacity:.75}
+[data-mode="dark"] .beam{mix-blend-mode:screen}
+.arena-h,.podium{position:relative;z-index:3}
+/* মঞ্চের মেঝেতে আলো পড়া */
+.pl{position:relative}
+.pl::after{content:"";position:absolute;left:8%;right:8%;bottom:-6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 55%,transparent),transparent);filter:blur(2px);z-index:-1}
+/* ✨ চ্যাম্পিয়নের চারপাশে ঝিকিমিকি */
+.sparks{position:absolute;left:50%;top:30px;width:190px;height:150px;margin-left:-95px;z-index:4;pointer-events:none}
+.sparks i{position:absolute;width:12px;height:12px;animation:twk 2.6s ease-in-out infinite}
+.sparks i::before,.sparks i::after{content:"";position:absolute;left:50%;top:50%;width:2px;height:12px;margin:-6px 0 0 -1px;border-radius:2px;background:#fff;box-shadow:0 0 8px #ffd36e}
+.sparks i::after{transform:rotate(90deg)}
+.sparks i:nth-child(1){left:8%;top:22%}.sparks i:nth-child(2){right:6%;top:12%;animation-delay:.6s}.sparks i:nth-child(3){left:18%;top:72%;animation-delay:1.2s;transform:scale(.7)}.sparks i:nth-child(4){right:14%;top:64%;animation-delay:1.8s}.sparks i:nth-child(5){left:48%;top:0;animation-delay:.9s;transform:scale(.6)}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+/* 🔮 কাচের গোলকের ভেতরে ছবি */
+.who .ring.glass{padding:7px;background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.1) 48%,rgba(255,255,255,.3));border:1.5px solid rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(10px) saturate(1.6);backdrop-filter:blur(10px) saturate(1.6);
+  box-shadow:0 0 0 2.5px color-mix(in srgb,var(--c2) 75%,transparent),0 0 26px color-mix(in srgb,var(--c2) 60%,transparent),0 16px 26px -12px color-mix(in srgb,var(--c3) 80%,transparent),inset 0 0 14px rgba(255,255,255,.55),inset 0 -8px 16px color-mix(in srgb,var(--c2) 35%,transparent)}
+.p1 .who .ring.glass{padding:8px;box-shadow:0 0 0 3px color-mix(in srgb,var(--g2) 85%,transparent),0 0 0 9px color-mix(in srgb,var(--g2) 16%,transparent),0 0 44px color-mix(in srgb,var(--g2) 70%,transparent),0 18px 30px -12px var(--g3),inset 0 0 16px rgba(255,255,255,.6),inset 0 -10px 18px color-mix(in srgb,var(--g2) 40%,transparent)}
+.who .ring.glass>.av{position:relative;z-index:1;box-shadow:0 0 0 2px rgba(255,255,255,.95),0 6px 14px -6px rgba(0,0,0,.45)}
+.ring.glass .glow{position:absolute;inset:-22px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--c2) 45%,transparent),transparent 75%);animation:glowP 3.2s ease-in-out infinite}
+.p1 .ring.glass .glow{inset:-30px;background:radial-gradient(closest-side,color-mix(in srgb,var(--g2) 55%,transparent),transparent 75%)}
+@keyframes glowP{50%{transform:scale(1.08);opacity:.75}}
+.ring.glass .shine{position:absolute;left:14%;top:7%;width:52%;height:34%;border-radius:50%;z-index:2;pointer-events:none;transform:rotate(-28deg);
+  background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.12) 70%,rgba(255,255,255,0));opacity:.6}
+.ring.glass .shine2{position:absolute;right:12%;bottom:10%;width:22%;height:12%;border-radius:50%;z-index:2;pointer-events:none;transform:rotate(-30deg);background:rgba(255,255,255,.55);filter:blur(1px);opacity:.6}
+.ring.glass::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;animation:glassSweep 5s ease-in-out infinite}
+.p2 .ring.glass::after{animation-delay:1.5s}.p3 .ring.glass::after{animation-delay:3s}
+@keyframes glassSweep{0%,62%{background-position:130% 0}100%{background-position:-130% 0}}
+[data-mode="dark"] .who .ring.glass{background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.03) 50%,rgba(255,255,255,.12));border-color:rgba(255,255,255,.4)}
+[data-mode="dark"] .ring.glass .shine{opacity:.42}
+[data-mode="dark"] .who .ring.glass>.av{box-shadow:0 0 0 2px rgba(255,255,255,.55),0 6px 14px -6px rgba(0,0,0,.6)}
+.topic{position:relative;z-index:4}
+
+@media (prefers-reduced-motion:reduce){.beam,.dust,.sparks i,.ring.glass::after,.ring.glass .glow{animation:none!important}}
 @media (max-width:380px){.digits span{min-width:32px;height:36px;font-size:16px}.ttl h1{font-size:18px}.who .av{--sz:54px}.p1 .who .av{--sz:74px}.rk{font-size:30px}.p1 .rk{font-size:40px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{body{display:none!important}}
@@ -771,10 +820,10 @@ const youTag = u => isMe(u) ? `<span class="me-tag">${t('you')}</span>` : '';
 const PROF_ON = () => !(data && data.profile_on === false);
 function place(u, r, prize) {
   const topic = r === 1 ? CROWN : `<span class="medal">${IC.medal}</span>`;
-  if (!u) return `<div class="pl p${r} ghost"><div class="who"><div class="topic">${topic}</div><div class="ring"><div class="av">?</div></div><div class="nm">—</div><div class="sc">${IC.bolt}<b>0</b><small>OTP</small></div></div><div class="rk">${r}</div></div>`;
+  if (!u) return `<div class="pl p${r} ghost"><div class="who"><div class="topic">${topic}</div><div class="ring glass"><div class="av">?</div><i class="shine"></i></div><div class="nm">—</div><div class="sc">${IC.bolt}<b>0</b><small>OTP</small></div></div><div class="rk">${r}</div></div>`;
   return `<div class="pl p${r}"${PROF_ON() ? ` data-u="${esc(u.k)}"` : ''}>
     <div class="who"><div class="topic">${topic}</div>
-      <div class="ring">${avatar(u.n, u.p)}</div>
+      <div class="ring glass"><i class="glow"></i>${avatar(u.n, u.p)}<i class="shine"></i><i class="shine2"></i></div>
       <div class="nm">${esc(u.n)}${youTag(u)}</div>
       <div class="sc">${IC.bolt}<b>${fmt(u.o)}</b><small>OTP</small></div><div class="tk">${tk(u.a)}</div>
       ${prize ? `<span class="gift">${IC.gift}${esc(prize)}</span>` : ''}</div>
@@ -782,6 +831,8 @@ function place(u, r, prize) {
 }
 function podiumHtml(top, prizes) {
   return `<div class="arena panel in-up">
+    <div class="lights" aria-hidden="true"><i class="lamp l2"></i><i class="lamp l1"></i><i class="lamp l3"></i><i class="beam b2"></i><i class="beam b1"></i><i class="beam b3"></i><i class="dust"></i></div>
+    <div class="sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="arena-h">${IC.trophy}<b>${esc(t('champs')[PERIOD])}</b></div>
     <div class="podium">${place(top[1], 2, prizes[1])}${place(top[0], 1, prizes[0])}${place(top[2], 3, prizes[2])}</div></div>`;
 }
