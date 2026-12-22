@@ -49,7 +49,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .ib{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-size:18px;transition:transform .15s}
 .ib:active{transform:scale(.9)}
 /* 🔴 লাইভ OTP মঞ্চ */
-.stage{position:relative;z-index:2;margin-top:12px;height:96px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(3,10,40,.55),rgba(3,10,40,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 10px 30px rgba(0,0,0,.25)}
+.stage{position:relative;z-index:2;margin-top:12px;height:106px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(3,10,40,.55),rgba(3,10,40,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 10px 30px rgba(0,0,0,.25)}
 .stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 32px,56px 100%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(120,180,255,.12),transparent);transform:translateX(-100%);animation:scan 3.6s linear infinite;pointer-events:none}
 @keyframes scan{to{transform:translateX(100%)}}
@@ -60,14 +60,16 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .wait{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700;opacity:.65;padding-top:10px}
 .wait span::after{content:"";animation:dots 1.4s steps(4) infinite}
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
-.row{position:absolute;left:0;right:0;top:24px;bottom:6px;z-index:4;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 6px;overflow:hidden}
-.chip{flex:none;display:flex;align-items:center;gap:5px;padding:4px 8px 4px 4px;border-radius:999px;white-space:nowrap;
-  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(232,240,255,.94));color:#0b1730;box-shadow:0 10px 20px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.55);
-  animation:flyIn .75s cubic-bezier(.2,.9,.25,1.2) both}
-@keyframes flyIn{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6) rotate(var(--rt))}to{opacity:1;transform:none}}
-.chip.old{animation:flyOut .45s ease-in forwards}
-@keyframes flyOut{to{opacity:0;transform:scale(.6);width:0;padding:0;margin:0 -4px}}
-.chip .av{width:28px;height:28px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
+.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:999px;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(232,240,255,.93));color:#0b1730;box-shadow:0 10px 20px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.55);
+  animation:flyIn .8s cubic-bezier(.2,.9,.25,1.2) both,drift 3.2s ease-in-out .8s infinite alternate}
+@keyframes flyIn{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.55) rotate(var(--rt))}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+.chip.old{animation:flyOut .5s ease-in forwards}
+@keyframes flyOut{from{opacity:1}to{opacity:0;transform:scale(.6) translateY(-8px)}}
+.burst{position:absolute;z-index:3;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(74,222,128,.65);animation:burst .9s ease-out forwards}
+@keyframes burst{to{box-shadow:0 0 0 46px rgba(74,222,128,0)}}
+.chip .av{width:26px;height:26px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
   background:linear-gradient(145deg,hsl(var(--h) 80% 60%),hsl(calc(var(--h) + 40) 70% 45%));box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80}
 .chip .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .chip .fl{width:20px;height:14px;border-radius:3px;flex:none;overflow:hidden;display:grid;place-items:center;font-size:13px;line-height:1;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
@@ -119,10 +121,17 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .sh span{font-size:12px;color:var(--sub);font-weight:700}
 .sh span.lk{color:var(--ac);font-weight:800}
 :root[data-mode="dark"] .sh span.lk{color:var(--ac2)}
-.fg{width:34px;height:34px;border-radius:50%;flex:none;overflow:hidden;position:relative;background:var(--card2);box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line2),0 6px 12px -6px rgba(0,0,0,.4)}
-.fg img{width:100%;height:100%;object-fit:cover;transform:scale(1.5)}
-.fg b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px}
-
+.fg{width:46px;height:34px;border-radius:9px;flex:none;position:relative;overflow:hidden;background:var(--card2);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent),0 8px 16px -8px rgba(15,23,42,.55)}
+.fg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:wave 4s ease-in-out infinite;transform-origin:left center}
+@keyframes wave{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-1.6deg) scaleX(1.03)}}
+.fg b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
+.fg::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.08) 38%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18));border-radius:inherit}
+.fg::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);animation:fshine 4.5s ease-in-out infinite}
+@keyframes fshine{0%,70%{left:-60%}100%{left:130%}}
+.lv .fg{width:54px;height:39px;border-radius:10px}
+.tr .fg{width:44px;height:32px}
+:root[data-mode="dark"] .fg{box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 0 0 3px rgba(96,165,250,.18),0 8px 18px -8px rgba(0,0,0,.9)}
 /* 🟢 লাইভ কার্ড */
 .lv{position:relative;overflow:hidden;margin-bottom:10px;padding:12px 12px 12px;border-radius:22px;background:linear-gradient(180deg,color-mix(in srgb,var(--okbg) 70%,var(--card)),var(--card));border:1.6px solid var(--okln);box-shadow:var(--sh)}
 .lv.in{animation:inUp .5s cubic-bezier(.2,.9,.3,1.2) both}
@@ -178,6 +187,18 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .toast.on{transform:translate(-50%,0)}
 .tap{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;padding:9px 14px;border-radius:999px;background:rgba(15,23,42,.88);color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);display:none}
 .tap.on{display:block;animation:inUp .4s both}
+.gov{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(8,14,35,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s}
+.gov.on{opacity:1;pointer-events:auto}
+.gbox{width:min(300px,86vw);padding:22px 20px 18px;border-radius:26px;text-align:center;background:var(--card);border:1px solid var(--line2);box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:scale(.9);transition:transform .35s cubic-bezier(.2,.9,.3,1.3)}
+.gov.on .gbox{transform:none}
+.gring{position:relative;width:96px;height:96px;margin:0 auto 12px;display:grid;place-items:center}
+.gring i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#22c55e,#3b82f6,#a78bfa,#22c55e);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gfl .fg{width:56px;height:40px}
+.gbox b{display:block;font-size:17px;font-weight:900}
+.gbox span{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--sub)}
+.gbar{height:7px;margin-top:14px;border-radius:9px;background:var(--line);overflow:hidden}
+.gbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#22c55e,#3b82f6);transition:width .9s cubic-bezier(.3,.8,.3,1)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -189,7 +210,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="bn"><h1>GetPaid OTP <em>2.0</em></h1><p>LIVE TRAFFIC · REAL TIME</p></div>
       <div class="hbtn"><button class="ib" id="modeBtn" aria-label="Theme">🌙</button></div>
     </div>
-    <div class="stage" id="stage"><div class="stl"><i></i>LIVE OTP</div><div class="stc" id="stc"></div><div class="wait" id="wait"><span>Waiting for new OTP</span></div><div class="row" id="row"></div></div>
+    <div class="stage" id="stage"><div class="stl"><i></i>LIVE OTP</div><div class="stc" id="stc"></div><div class="wait" id="wait"><span>Waiting for new OTP</span></div></div>
     <div class="vol">
       <button class="vb" id="vMinus">🔉 Vol –</button>
       <div class="eq" id="eq"></div>
@@ -218,6 +239,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   <div class="foot">GetPaid OTP 2.0 · <span id="upd">—</span></div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="gov" id="gov"><div class="gbox"><div class="gring"><i></i><div class="gfl" id="gfl"></div></div><b id="gtt">Number allocating…</b><span id="gst">বটে নিয়ে যাচ্ছি</span><div class="gbar"><i id="gbi"></i></div></div></div>
 <div class="tap" id="tap">🔈 Tap anywhere to turn on sound</div>
 
 <script>
@@ -286,7 +308,8 @@ setTimeout(() => { if (VOL && (!AC || AC.state !== 'running')) $('tap').classLis
 
 /* ---------- 🔴 লাইভ OTP — চার দিক থেকে উড়ে আসে ---------- */
 let seen = new Set(), since = 0, queue = [], showing = false, lastShow = 0, firstFeed = true;
-const MAXC = () => { const w = $('stage').clientWidth; return w >= 470 ? 4 : w >= 340 ? 3 : 2; };   // একসাথে কতজন দেখাবে (জায়গা অনুযায়ী ৩–৪ জন)
+const MAXC = () => $('stage').clientWidth >= 470 ? 4 : 3;   // একসাথে ৩–৪ জন
+let SLOTS = [];   // মঞ্চের কোন জায়গায় কে বসে আছে
 function chipHtml(i) {
   const pf = i.ph && API ? `<img src="${API}?action=pfp&k=${esc(i.k)}" alt="" onerror="this.remove()">` : '';
   const fi = flagImg(i.cc), fe = flagEmoji(i.cc);
@@ -294,22 +317,34 @@ function chipHtml(i) {
     <span class="fl">${fi ? `<img src="${fi}" alt="" onerror="this.replaceWith(document.createTextNode('${fe}'))">` : fe}</span><span class="plus">+1 OTP</span>`;
 }
 function fly(i) {
-  const row = $('row'); $('wait').style.display = 'none';
+  const st = $('stage'); $('wait').style.display = 'none';
+  const W = st.clientWidth, H = st.clientHeight, cols = W >= 470 ? 4 : 3, cw = W / cols, rows = 2, top0 = 26, rh = (H - top0 - 4) / rows;
+  SLOTS = SLOTS.filter(x => x.el.isConnected && !x.el.classList.contains('old'));
+  while (SLOTS.length >= MAXC()) { const o = SLOTS.shift(); o.el.classList.add('old'); setTimeout(() => o.el.remove(), 520); }
+  const used = new Set(SLOTS.map(x => x.s)), usedCol = new Set(SLOTS.map(x => x.s % cols));
+  let free = [...Array(cols * rows).keys()].filter(k => !used.has(k) && !usedCol.has(k % cols));   // আগে ফাঁকা কলামে — যাতে ঢেকে না যায়
+  if (!free.length) free = [...Array(cols * rows).keys()].filter(k => !used.has(k));
+  const slot = free[Math.floor(Math.random() * free.length)] ?? 0;
   const c = document.createElement('div'); c.className = 'chip new'; c.title = (i.n || '') + ' · ' + (i.c || '') + ' · ' + (i.s || ''); c.innerHTML = chipHtml(i);
-  const side = Math.floor(Math.random() * 4), v = [['-180px', '0px', '-12deg'], ['180px', '0px', '12deg'], ['0px', '-70px', '0deg'], ['0px', '70px', '0deg']][side];
-  c.style.setProperty('--dx', v[0]); c.style.setProperty('--dy', v[1]); c.style.setProperty('--rt', v[2]);
-  row.prepend(c); setTimeout(() => c.classList.remove('new'), 1300);
-  const live = [...row.querySelectorAll('.chip:not(.old)')];
-  live.slice(MAXC()).forEach(o => { o.classList.add('old'); setTimeout(() => o.remove(), 460); });
-  const b = document.createElement('i'); b.className = 'burst'; $('stage').appendChild(b); setTimeout(() => b.remove(), 1000);
+  const col = slot % cols, row = Math.floor(slot / cols) % rows;
+  c.style.visibility = 'hidden'; st.appendChild(c);
+  const cwid = c.offsetWidth || 96;
+  const x = Math.max(4, Math.min(W - cwid - 4, col * cw + (cw - cwid) / 2 + (Math.random() * 18 - 9)));
+  const y = top0 + row * rh + (rh - 32) / 2 + (Math.random() * 8 - 4);    // কেউ একটু উপরে, কেউ নিচে — এলোমেলো
+  c.style.left = x + 'px'; c.style.top = y + 'px'; c.style.visibility = '';
+  const side = Math.floor(Math.random() * 4), v = [['-' + (x + 120) + 'px', '0px', '-14deg'], [(W - x + 40) + 'px', '0px', '14deg'], ['0px', '-' + (y + 40) + 'px', '0deg'], ['0px', (H - y + 20) + 'px', '0deg']][side];
+  c.style.setProperty('--dx', v[0]); c.style.setProperty('--dy', v[1]); c.style.setProperty('--rt', v[2]); c.style.animationDelay = '0s,' + (0.8 + Math.random()).toFixed(2) + 's';
+  SLOTS.push({ el: c, s: slot }); setTimeout(() => c.classList.remove('new'), 1300);
+  setTimeout(() => { if (c.isConnected && !c.classList.contains('old')) { c.classList.add('old'); setTimeout(() => c.remove(), 520); } }, 9000);   // ৯ সেকেন্ড পর নিজে মিলিয়ে যায়
+  const b = document.createElement('i'); b.className = 'burst'; b.style.left = (x + 16) + 'px'; b.style.top = (y + 16) + 'px'; st.appendChild(b); setTimeout(() => b.remove(), 1000);
   ding(); try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {}
   lastShow = Date.now(); $('stc').textContent = hm(i.t);
 }
 function pump() {
   if (showing) return; const i = queue.shift(); if (!i) return;
-  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, queue.length > 4 ? 450 : 900);
+  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, queue.length > 4 ? 500 : 1100);
 }
-setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 30000) { $('row').querySelectorAll('.chip').forEach(c => { c.classList.add('old'); setTimeout(() => c.remove(), 460); }); $('wait').style.display = ''; lastShow = 0; } }, 2000);
+setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 30000) { $('stage').querySelectorAll('.chip').forEach(c => { c.classList.add('old'); setTimeout(() => c.remove(), 460); }); $('wait').style.display = ''; lastShow = 0; } }, 2000);
 async function feed() {
   if (!API || document.hidden) return;
   try {
@@ -382,23 +417,27 @@ async function data() {
 $('pf').addEventListener('click', e => { const b = e.target.closest('.pc'); if (!b || b.dataset.p === PF) return; PF = b.dataset.p; store.set('pf', PF); haptic(); render(); });
 
 /* ---------- ⚡ Get Number — বট থেকে ঐ দেশের নাম্বার ---------- */
+function gov(on, r) {
+  const o = $('gov'); if (!on) { o.classList.remove('on'); $('gbi').style.width = '0'; return; }
+  $('gfl').innerHTML = r ? flag(r.cc) : ''; $('gtt').textContent = 'Number allocating…'; $('gst').textContent = r ? (r.name + ' · ' + r.pl) : 'বটে নিয়ে যাচ্ছি';
+  o.classList.add('on'); $('gbi').style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { $('gbi').style.width = '70%'; }));
+}
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-g]'); if (!b) return;
-  const id = b.dataset.g; haptic('medium'); unlock();
+  const id = b.dataset.g, r = DATA && DATA.rows.find(x => x.id === id); haptic('medium'); unlock();
   const init = tg && tg.initData;
+  gov(true, r);
   if (init && API) {
-    b.classList.add('busy'); const old = b.innerHTML; b.innerHTML = '⏳ ...';
     try {
       const fd = new FormData(); fd.append('action', 'getnum'); fd.append('init', init); fd.append('f', id);
-      const r = await fetch(API, { method: 'POST', body: fd }); const j = await r.json();
-      if (j.ok) { toast('✅ বটে নাম্বার পাঠানো হয়েছে'); try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {} setTimeout(() => { try { tg.close(); } catch (x) {} }, 700); }
-      else toast('⚠️ ' + (j.msg || 'আবার চেষ্টা করুন'));
-    } catch (x) { toast('📡 আবার চেষ্টা করুন'); }
-    b.classList.remove('busy'); b.innerHTML = old; return;
+      const rs = await fetch(API, { method: 'POST', body: fd }); const j = await rs.json();
+      if (j.ok) { $('gbi').style.width = '100%'; $('gtt').textContent = '✅ বটে চলে যাচ্ছি…'; try { tg.HapticFeedback.notificationOccurred('success'); } catch (x) {} setTimeout(() => { try { tg.close(); } catch (x) {} gov(false); }, 900); return; }
+      gov(false); toast('⚠️ ' + (j.msg || 'আবার চেষ্টা করুন')); return;
+    } catch (x) { gov(false); toast('📡 আবার চেষ্টা করুন'); return; }
   }
   const bot = DATA && DATA.bot; const url = bot ? `https://t.me/${bot}?start=gn_${id}` : '';
-  if (!url) return toast('⚠️ বট থেকে মিনি অ্যাপ খুলুন');
-  try { tg && tg.openTelegramLink ? tg.openTelegramLink(url) : (location.href = url); } catch (x) { location.href = url; }
+  if (!url) { gov(false); return toast('⚠️ বট থেকে মিনি অ্যাপ খুলুন'); }
+  setTimeout(() => { try { tg && tg.openTelegramLink ? tg.openTelegramLink(url) : (location.href = url); } catch (x) { location.href = url; } gov(false); }, 700);
 });
 
 data(); feed();
