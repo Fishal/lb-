@@ -509,6 +509,15 @@ html[lang="bn"] .yw-c .yn{font-family:'Hind Siliguri',var(--fd)}
 .yw-r .yp{font:800 14px var(--fd);color:var(--ok)}
 .yw-c .yav img,.yw-r .yav2 img{width:100%;height:100%;object-fit:cover}
 .yw-note{text-align:center;color:var(--sub);font-size:12px;font-weight:600;margin-top:14px;line-height:1.6}
+/* ───── 💡 চ্যাম্পিয়নের আলো on/off ───── */
+.lights,.fixt,.sparks{transition:opacity .5s ease}
+html[data-lights="off"] .lights,html[data-lights="off"] .fixt,html[data-lights="off"] .sparks{opacity:0!important;pointer-events:none}
+html[data-lights="off"] .pl.p1::after{opacity:0;transition:opacity .5s ease}
+.chip.lit{color:var(--g3);background:linear-gradient(180deg,var(--gs),var(--pn2));border-color:color-mix(in srgb,var(--g2) 38%,transparent)}
+[data-mode="dark"] .chip.lit{color:var(--g2)}
+@keyframes lightPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+html[data-lights="on"] .lights .beam{animation-name:none}
+.arena.lightpop .lights .halo,.arena.lightpop .lights .beam{animation:lightPop .55s cubic-bezier(.2,.9,.3,1.2)}
 </style>
 </head>
 <body>
@@ -545,7 +554,7 @@ html[lang="bn"] .yw-c .yn{font-family:'Hind Siliguri',var(--fd)}
   </div>
   <div class="live">
     <div class="live-l"><i class="pulse" id="liveDot"></i><span id="liveText">…</span></div>
-    <div class="chips"><button class="chip" id="themeBtn" aria-label="Theme"></button><button class="chip" id="soundBtn" aria-label="Sound"></button><button class="chip" id="langBtn">বাং</button></div>
+    <div class="chips"><button class="chip" id="lightBtn" aria-label="Spotlight"></button><button class="chip" id="themeBtn" aria-label="Theme"></button><button class="chip" id="soundBtn" aria-label="Sound"></button><button class="chip" id="langBtn">বাং</button></div>
   </div>
 
   <button class="ywbtn in-up" id="ywBtn" style="animation-delay:.055s">
@@ -670,6 +679,8 @@ const IC = {
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>',
   volOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4H4Z"/><path d="M16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/></svg>',
   volOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5l5 4v-13l-5 4H4Z"/><path d="m16.5 9.5 5 5M21.5 9.5l-5 5"/></svg>',
+  bulbOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5 1 1.3 1 2.1V16h5.6v-.3c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/><path d="M12 1v1.2M4 7l1 .5M20 7l-1 .5" opacity=".9"/></svg>',
+  bulbOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.2 18h5.6M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.6.5 1 1.3 1 2.1V16h5.6v-.3c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3Z" opacity=".45"/><path d="m3 3 18 18"/></svg>',
   trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 4h9v4.5a4.5 4.5 0 0 1-9 0V4Z" fill="currentColor" fill-opacity=".25"/><path d="M7.5 5.5H4.8v1.2A3 3 0 0 0 7.8 9.7M16.5 5.5h2.7v1.2a3 3 0 0 1-3 3"/><path d="M12 13v3.5M8.5 20h7M9.7 20l.5-3.5h3.6l.5 3.5"/></svg>',
   flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4.5c4-2 6 2 10 0 1.5-.7 3-.8 4-.5v9c-1 .3-2.500.2-4 .9-4 2-6-2-10 0"/></svg>',
   wifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.500 9.500 0 0 1 13 0M8.700 16a5 5 0 0 1 6.600 0"/><circle cx="12" cy="19.500" r="1" fill="currentColor"/><path d="m3 3 18 18"/></svg>',
@@ -747,6 +758,13 @@ function click(kind) {
 }
 document.addEventListener('pointerdown', e => { if (e.target.closest('button,[data-u],.ticker,#meBox')) click(); }, true);
 function updSoundBtn() { $('soundBtn').innerHTML = SOUND ? IC.volOn : IC.volOff; }
+/* 💡 চ্যাম্পিয়নের স্পটলাইট — on/off, এই ফোনে সেভ থাকে */
+let LIGHTS = store.get('lights', '1') === '1';
+function applyLights(pop) {
+  document.documentElement.dataset.lights = LIGHTS ? 'on' : 'off';
+  const b = $('lightBtn'); if (b) { b.innerHTML = LIGHTS ? IC.bulbOn : IC.bulbOff; b.classList.toggle('lit', LIGHTS); }
+  if (pop && LIGHTS) { const a = document.querySelector('.arena'); if (a) { a.classList.remove('lightpop'); void a.offsetWidth; a.classList.add('lightpop'); } }
+}
 
 /* ================= Telegram + mode ================= */
 let THEME = store.get('theme2', 'light');   // auto = Telegram এর মতো, dark / light = নিজে বাছাই
@@ -1089,6 +1107,7 @@ $('themeBtn').onclick = () => {
   const nowLight = document.documentElement.dataset.mode === 'light';
   THEME = nowLight ? 'dark' : 'light'; store.set('theme2', THEME); applyMode(); haptic();
 };
+$('lightBtn').onclick = () => { LIGHTS = !LIGHTS; store.set('lights', LIGHTS ? '1' : '0'); applyLights(true); haptic(); click(LIGHTS ? 'ok' : 'soft'); };
 function showPeriod(p, quiet) {
   if (!PERIODS.includes(p)) return;
   PERIOD = p; store.set('period', p); setPeriodText(); prevRank = 0; SHOWN = 27;
@@ -1203,7 +1222,7 @@ applyYwLang();
 
 /* ================= Start ================= */
 if (IS_ADMIN) $('admBtn').style.display = '';
-updSoundBtn(); applyLang();
+updSoundBtn(); applyLights(); applyLang();
 // আগের বার যা দেখেছিল সেটা সাথে সাথে দেখায়, তারপর নতুন ডাটা এলে চুপচাপ বদলায়
 showPeriod(PERIOD, true);
 (async function start() {
