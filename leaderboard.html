@@ -509,15 +509,18 @@ html[lang="bn"] .yw-c .yn{font-family:'Hind Siliguri',var(--fd)}
 .yw-r .yp{font:800 14px var(--fd);color:var(--ok)}
 .yw-c .yav img,.yw-r .yav2 img{width:100%;height:100%;object-fit:cover}
 .yw-note{text-align:center;color:var(--sub);font-size:12px;font-weight:600;margin-top:14px;line-height:1.6}
-/* ───── 💡 চ্যাম্পিয়নের আলো on/off ───── */
-.lights,.fixt,.sparks{transition:opacity .5s ease}
+/* ───── 💡 চ্যাম্পিয়নের আলো on/off — সোজা #১ এর উপর পড়ে, এক জায়গায় স্থির ───── */
+.lights,.fixt,.sparks{transition:opacity .6s ease}
 html[data-lights="off"] .lights,html[data-lights="off"] .fixt,html[data-lights="off"] .sparks{opacity:0!important;pointer-events:none}
-html[data-lights="off"] .pl.p1::after{opacity:0;transition:opacity .5s ease}
+html[data-lights="off"] .pl.p1::after{opacity:0;transition:opacity .6s ease}
+/* আলো নড়বে না — সোজা চ্যাম্পিয়নের দিকে স্থির, একটু বড় আর নরম প্রিমিয়াম আভা */
+.beam.bl{animation:none!important;transform:rotate(-50deg)!important}
+.beam.br{animation:none!important;transform:rotate(50deg)!important}
+.beam.bl,.beam.br{width:134px;margin-left:-67px;height:320px}
+.halo{width:270px;height:230px;margin-left:-135px;animation:haloSoft 4.5s ease-in-out infinite!important}
+@keyframes haloSoft{0%,100%{opacity:.8}50%{opacity:1}}
 .chip.lit{color:var(--g3);background:linear-gradient(180deg,var(--gs),var(--pn2));border-color:color-mix(in srgb,var(--g2) 38%,transparent)}
 [data-mode="dark"] .chip.lit{color:var(--g2)}
-@keyframes lightPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
-html[data-lights="on"] .lights .beam{animation-name:none}
-.arena.lightpop .lights .halo,.arena.lightpop .lights .beam{animation:lightPop .55s cubic-bezier(.2,.9,.3,1.2)}
 </style>
 </head>
 <body>
@@ -760,10 +763,9 @@ document.addEventListener('pointerdown', e => { if (e.target.closest('button,[da
 function updSoundBtn() { $('soundBtn').innerHTML = SOUND ? IC.volOn : IC.volOff; }
 /* 💡 চ্যাম্পিয়নের স্পটলাইট — on/off, এই ফোনে সেভ থাকে */
 let LIGHTS = store.get('lights', '1') === '1';
-function applyLights(pop) {
+function applyLights() {
   document.documentElement.dataset.lights = LIGHTS ? 'on' : 'off';
   const b = $('lightBtn'); if (b) { b.innerHTML = LIGHTS ? IC.bulbOn : IC.bulbOff; b.classList.toggle('lit', LIGHTS); }
-  if (pop && LIGHTS) { const a = document.querySelector('.arena'); if (a) { a.classList.remove('lightpop'); void a.offsetWidth; a.classList.add('lightpop'); } }
 }
 
 /* ================= Telegram + mode ================= */
@@ -1107,7 +1109,7 @@ $('themeBtn').onclick = () => {
   const nowLight = document.documentElement.dataset.mode === 'light';
   THEME = nowLight ? 'dark' : 'light'; store.set('theme2', THEME); applyMode(); haptic();
 };
-$('lightBtn').onclick = () => { LIGHTS = !LIGHTS; store.set('lights', LIGHTS ? '1' : '0'); applyLights(true); haptic(); click(LIGHTS ? 'ok' : 'soft'); };
+$('lightBtn').onclick = () => { LIGHTS = !LIGHTS; store.set('lights', LIGHTS ? '1' : '0'); applyLights(); haptic(); click(LIGHTS ? 'ok' : 'soft'); };
 function showPeriod(p, quiet) {
   if (!PERIODS.includes(p)) return;
   PERIOD = p; store.set('period', p); setPeriodText(); prevRank = 0; SHOWN = 27;
