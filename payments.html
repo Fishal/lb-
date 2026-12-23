@@ -33,28 +33,20 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .wrap{max-width:520px;margin:0 auto}
 
-/* ---------- 🏦 হিরো ---------- */
-.hero{position:relative;overflow:hidden;border-radius:26px;padding:16px 16px 14px;color:#fff;background:var(--hero);box-shadow:0 22px 44px -22px #1e40af}
-.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.28),transparent 65%)}
-.hero::after{content:"";position:absolute;left:-40px;bottom:-90px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.35),transparent 65%)}
-.hr{position:relative;z-index:1}
-.htop{display:flex;align-items:center;gap:10px}
-.logo{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);flex:none}
-.logo svg{width:22px;height:22px}
-.htop h1{font-size:17px;font-weight:900;letter-spacing:-.2px}
-.htop p{font-size:11.5px;opacity:.85;font-weight:600;margin-top:1px}
-.livep{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:10px;font-weight:900;letter-spacing:.9px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.livep i{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 0 #4ade80;animation:pulse 1.8s infinite}
+/* ---------- 🔴 ছোট লাইভ বার ---------- */
+.lbar{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;height:54px;padding:0 9px 0 13px;border-radius:19px;color:#fff;background:var(--hero);box-shadow:0 16px 32px -20px #1e40af}
+.lbar::after{content:"";position:absolute;top:0;bottom:0;left:0;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);animation:sweep 5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%,35%{transform:translateX(-110px)}80%,100%{transform:translateX(540px)}}
+.livep{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:900;letter-spacing:.9px;flex:none}
+.livep i{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(74,222,128,.7)}70%{box-shadow:0 0 0 7px rgba(74,222,128,0)}100%{box-shadow:0 0 0 0 rgba(74,222,128,0)}}
-.md{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:15px;flex:none}
+.tick{flex:1;min-width:0;height:100%;position:relative;overflow:hidden}
+.tick div{position:absolute;inset:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.tick .in{transform:translateY(80%);opacity:0}.tick .out{transform:translateY(-80%);opacity:0}
+.tick span.t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tick b{margin-left:auto;padding-right:2px;font-weight:900;color:#bbf7d0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.md{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-size:15px;flex:none;position:relative;z-index:1}
 .md:active{transform:scale(.92)}
-.tot{margin-top:16px;font-size:11px;font-weight:800;letter-spacing:1px;opacity:.8;text-transform:uppercase}
-.big{font-size:36px;font-weight:900;letter-spacing:-1.2px;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums}
-.big small{font-size:13px;font-weight:700;opacity:.85;letter-spacing:0;margin-left:6px}
-.hs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.hs div{padding:10px 12px;border-radius:15px;background:rgba(255,255,255,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.hs b{display:block;font-size:16px;font-weight:900;font-variant-numeric:tabular-nums}
-.hs span{font-size:10.5px;font-weight:700;opacity:.85}
 
 /* ---------- টাইটেল + ফিল্টার ---------- */
 .th{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 4px 10px}
@@ -80,6 +72,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 /* ---------- লিস্ট ---------- */
 .list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
 .it{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh)}
+.it{cursor:pointer;transition:transform .15s}.it:active{transform:scale(.98)}
 .it.new{animation:inNew .8s cubic-bezier(.2,.9,.3,1.2) both;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ok) 55%,transparent),var(--sh)}
 @keyframes inNew{from{opacity:0;transform:translateY(-12px) scale(.97)}to{opacity:1;transform:none}}
 .avw{position:relative;flex:none}
@@ -142,6 +135,13 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .mi2{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .mi2 .mid .nm{font-size:14px}
 .mi2 .mt{font-family:ui-monospace,Menlo,monospace;font-size:11px}
+/* 👤 ইউজারের মোট উইথড্র সংখ্যা */
+.us{text-align:center;padding:20px 0 4px}
+.us .av{width:84px;height:84px;font-size:32px;margin:0 auto}
+.us .nm{font-size:18px;font-weight:900;margin-top:14px}
+.cnt{margin-top:16px;padding:20px 16px;border-radius:22px;color:#fff;background:var(--hero);box-shadow:0 18px 36px -22px #1e40af}
+.cnt b{display:block;font-size:60px;line-height:1;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.cnt span{display:block;margin-top:8px;font-size:14px;font-weight:700;opacity:.92}
 .toast{position:fixed;top:12px;left:50%;transform:translate(-50%,-80px);padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line2);font-size:13px;font-weight:800;
   box-shadow:var(--sh);transition:transform .35s cubic-bezier(.3,1.4,.5,1);z-index:60;white-space:nowrap}
 .toast.on{transform:translate(-50%,0)}
@@ -150,20 +150,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 </head>
 <body>
 <div class="wrap">
-  <div class="hero"><div class="hr">
-    <div class="htop">
-      <div class="logo"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="13" rx="3" stroke="#fff" stroke-width="2"/><path d="M3 10h18" stroke="#fff" stroke-width="2"/><path d="m8 15 2 2 4-4" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div><h1 data-i="title">Payment Proof</h1><p data-i="sub">Real payouts from GetPaid OTP 2.0</p></div>
-      <span class="livep"><i></i>LIVE</span>
-      <button class="md" id="modeBtn" aria-label="Theme">🌙</button>
-    </div>
-    <div class="tot" data-i="sAll">Total paid</div>
-    <div class="big"><span id="sAll">৳0</span><small id="sAllN">0 payouts</small></div>
-    <div class="hs">
-      <div><b id="sToday">৳0</b><span id="sTodayN" data-i="sToday">Paid today</span></div>
-      <div><b id="sLast">—</b><span data-i="sLastL">Latest payout</span></div>
-    </div>
-  </div></div>
+  <div class="lbar"><span class="livep"><i></i>LIVE</span><div class="tick" id="tick"></div><button class="md" id="modeBtn" aria-label="Theme">🌙</button></div>
 
   <div class="th"><b><i></i><span data-i="live">Live Payouts</span></b><span data-i="every">Every payment, as it happens</span></div>
   <div class="fl" id="fl"></div>
@@ -188,6 +175,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   </div>
   <div class="mylist" id="mylist"></div>
 </div>
+<div class="sheet" id="usheet"><div class="grab"></div><button class="shx" id="ushx">✕</button><div class="us" id="us"></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -207,14 +195,14 @@ const store = { get(k, d) { try { const v = localStorage.getItem('pp_' + k); ret
 const lc = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? String(tg.initDataUnsafe.user.language_code || '') : '';
 const LANG = /^bn/.test(lc) ? 'bn' : 'en';
 const L = {
-  en: { title:'Payment Proof', sub:'Real payouts from GetPaid OTP 2.0', sAll:'Total paid', sToday:'Paid today', sLastL:'Latest payout', live:'Live Payouts', every:'Every payment, as it happens',
+  en: { title:'Payment Proof', sub:'Real payouts from GetPaid OTP 2.0', sAll:'Total paid', sToday:'Paid today', sLastL:'Latest payout', live:'Live Payouts', every:'Tap a user to see withdraw count',
         more:'Show more', myp:'My payouts', view:'VIEW', tw:'total withdrawn', all:'All', paid:'Paid', pending:'Pending', processing:'Processing', rejected:'Rejected', rej:'Rejected',
         none:'No payouts yet', n:'{n} payouts', todayN:'today · {n}', last:'last {x}', empty:'No payouts yet', err:'Could not load — try again', mypTitle:'My payout history',
-        myEmpty:'You have no withdrawals yet', now:'just now', m:'{n} min ago', h:'{n} h ago', d:'{n} d ago', newp:'💸 New payout!', to:'to' },
-  bn: { title:'Payment Proof', sub:'GetPaid OTP 2.0 এর আসল পেমেন্ট', sAll:'মোট পেমেন্ট', sToday:'আজ পেমেন্ট', sLastL:'সর্বশেষ পেমেন্ট', live:'লাইভ পেমেন্ট', every:'প্রতিটা পেমেন্ট, সাথে সাথে',
+        myEmpty:'You have no withdrawals yet', now:'just now', m:'{n} min ago', h:'{n} h ago', d:'{n} d ago', newp:'💸 New payout!', to:'to', times:'total withdrawals', time1:'total withdrawal' },
+  bn: { title:'Payment Proof', sub:'GetPaid OTP 2.0 এর আসল পেমেন্ট', sAll:'মোট পেমেন্ট', sToday:'আজ পেমেন্ট', sLastL:'সর্বশেষ পেমেন্ট', live:'লাইভ পেমেন্ট', every:'ইউজারে চাপলে উইথড্র সংখ্যা',
         more:'আরও দেখুন', myp:'আমার পেমেন্ট', view:'দেখুন', tw:'মোট উইথড্র', all:'সব', paid:'Paid', pending:'Pending', processing:'Processing', rejected:'Rejected', rej:'Rejected',
         none:'এখনো কোনো পেমেন্ট নেই', n:'{n} টা পেমেন্ট', todayN:'আজ · {n} টা', last:'শেষ {x}', empty:'এখনো কোনো পেমেন্ট নেই', err:'লোড হয়নি — আবার চেষ্টা করুন', mypTitle:'আমার পেমেন্টের হিসাব',
-        myEmpty:'আপনার এখনো কোনো উইথড্র নেই', now:'এইমাত্র', m:'{n} মি. আগে', h:'{n} ঘ. আগে', d:'{n} দিন আগে', newp:'💸 নতুন পেমেন্ট!', to:'→' }
+        myEmpty:'আপনার এখনো কোনো উইথড্র নেই', now:'এইমাত্র', m:'{n} মি. আগে', h:'{n} ঘ. আগে', d:'{n} দিন আগে', newp:'💸 নতুন পেমেন্ট!', to:'→', times:'বার মোট উইথড্র করেছেন', time1:'বার মোট উইথড্র করেছেন' }
 };
 const t = (k, v) => { let s = L[LANG][k] || L.en[k] || k; if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]); return s; };
 document.documentElement.lang = LANG;
@@ -262,12 +250,19 @@ const avInner = (l, h) => `<span>${esc(l || '?')}</span>${h && API ? `<img src="
 const money = i => { const c = CRYPTO.has(i.m) && i.usd > 0; return `+${c ? usd(i.usd) : tk(i.amt)}${c ? `<small>${tk(i.amt)}</small>` : ''}`; };
 
 /* ---------- ডাটা ---------- */
-let FILTER = 'all', next = 0, seen = new Set(), first = true, busy = false, MEDATA = null, listSig = '';
+let FILTER = 'all', next = 0, seen = new Set(), first = true, busy = false, MEDATA = null, US = {}, TK = [], tkI = 0;
 const keyOf = i => i.h + '|' + i.ts + '|' + i.amt + '|' + i.m;
-const row = (i, isNew) => `<div class="it${isNew ? ' new' : ''}">
+const row = (i, isNew) => (US[i.h] = i, `<div class="it${isNew ? ' new' : ''}" data-h="${esc(i.h)}">
   <div class="avw"><div class="av" style="--h:${hue(i.h)}">${avInner(i.l, i.h)}</div>${wl(i.m)}</div>
   <div class="mid"><div class="nm">${esc(i.n)}</div><div class="mt"><b>${esc(minfo(i.m)[0])}</b> · <span class="ago" data-ts="${i.ts}">${ago(i.ts)}</span></div></div>
-  <div class="rt"><div class="am">${money(i)}</div><span class="pill">✓ ${t('paid')}</span></div></div>`;
+  <div class="rt"><div class="am">${money(i)}</div><span class="pill">✓ ${t('paid')}</span></div></div>`);
+/* 🔴 লাইভ বার: সর্বশেষ পেমেন্টগুলো একটার পর একটা */
+function tick() {
+  if (!TK.length) return; const b = $('tick'), i = TK[tkI++ % TK.length], old = b.lastElementChild, c = CRYPTO.has(i.m) && i.usd > 0;
+  const d = document.createElement('div'); d.className = old ? 'in' : ''; d.innerHTML = `${wl(i.m)}<span class="t">${esc(i.n)}</span><b>+${c ? usd(i.usd) : tk(i.amt)}</b>`;
+  b.appendChild(d); if (old) { d.offsetWidth; d.className = ''; old.className = 'out'; setTimeout(() => old.remove(), 520); }
+}
+setInterval(() => { if (!document.hidden && TK.length > 1) tick(); }, 3000);
 let flSig = '';
 function renderFilters(methods, all) {
   const sg = FILTER + '|' + all + '|' + JSON.stringify(methods || {}); if (sg === flSig) return; flSig = sg;   // 🤫 কিছু না বদলালে হাত দেয় না
@@ -284,11 +279,8 @@ async function api(params) {
   const j = await r.json(); if (!j || !j.ok) throw new Error('bad'); return j;
 }
 function paint(j) {
-  setTx('sAll', tk0(j.paid_all)); setTx('sAllN', t('n', { n: fmt(j.all) }));
-  setTx('sToday', tk0(j.paid_today)); setTx('sTodayN', t('todayN', { n: fmt(j.today) }));
-  if (j.items && j.items.length && FILTER === 'all') setTx('sLast', ago(j.items[0].ts));
   renderFilters(j.methods, j.all);
-  $('more').classList.toggle('on', !!j.more); setTx('moreN', '+' + fmt(Math.max(0, j.total - next)));
+  $('more').classList.toggle('on', j.total > next); setTx('moreN', '+' + fmt(Math.max(0, j.total - next)));
   if (j.me) {
     const firstMe = !MEDATA; MEDATA = j.me; $('dock').classList.add('on');
     if (firstMe || $('meAv').dataset.h !== String(j.me.h)) [$('meAv'), $('shAv')].forEach(av => { av.dataset.h = String(j.me.h); av.style.setProperty('--h', hue(j.me.h)); av.innerHTML = avInner(j.me.l, j.me.h); });   // ছবি বারবার লোড হয় না
@@ -300,22 +292,19 @@ async function load(reset) {
   if (busy) return; busy = true;
   try {
     if (reset) next = 0;
-    const j = await api({ off: 0, n: Math.max(20, next || 20) });
+    const poll = !first && !reset, j = await api({ off: 0, n: 20 });
+    if (FILTER === 'all') { const s0 = TK.length ? keyOf(TK[0]) : ''; TK = j.items.slice(0, 8); if (TK.length && keyOf(TK[0]) !== s0) { tkI = 0; tick(); } }
+    j.items.forEach(i => { US[i.h] = i; });
     const fresh = j.items.filter(i => !seen.has(keyOf(i)));
-    const quiet = !first && !reset;   // 🤫 পেছনের আপডেট: টোস্ট / কাঁপুনি / ঝলক কিছুই না — ইউজার বুঝবে না
+    const quiet = poll;   // 🤫 পেছনের আপডেট: টোস্ট / কাঁপুনি / ঝলক কিছুই না — ইউজার বুঝবে না
     j.items.forEach(i => seen.add(keyOf(i)));
-    next = j.next;
-    const sig = j.items.map(keyOf).join(',');
-    if (!quiet || sig !== listSig) {
-      const L2 = $('list'), top = fresh.length && quiet && j.items.slice(fresh.length).map(keyOf).join(',') === listSig.split(',').slice(0, j.items.length - fresh.length).join(',');
-      if (top && L2.querySelector('.it')) {   // শুধু নতুনগুলো উপরে বসে — বাকি লিস্ট, ছবি, স্ক্রল যেমন ছিল তেমনই
-        const y = window.scrollY, h0 = document.body.scrollHeight;
-        L2.insertAdjacentHTML('afterbegin', fresh.map(i => row(i, false)).join(''));
-        if (y > 80) window.scrollTo(0, y + (document.body.scrollHeight - h0));   // নিচে স্ক্রল করা থাকলে লেখা লাফ দেয় না
-      } else {
-        L2.innerHTML = j.items.length ? j.items.map(i => row(i, false)).join('') : `<div class="empty"><b>💸</b>${t('empty')}</div>`;
-      }
-      listSig = sig;
+    if (quiet && fresh.length < 20 && $('list').querySelector('.it')) {   // শুধু নতুনগুলো উপরে বসে — খোলা লিস্ট, ছবি, স্ক্রল যেমন ছিল তেমনই
+      if (fresh.length) { const y = window.scrollY, h0 = document.body.scrollHeight; next += fresh.length;
+        $('list').insertAdjacentHTML('afterbegin', fresh.map(i => row(i, false)).join(''));
+        if (y > 80) window.scrollTo(0, y + (document.body.scrollHeight - h0)); }
+    } else {
+      next = j.next; seen = new Set(j.items.map(keyOf));
+      $('list').innerHTML = j.items.length ? j.items.map(i => row(i, false)).join('') : `<div class="empty"><b>💸</b>${t('empty')}</div>`;
     }
     paint(j);
     first = false;
@@ -324,14 +313,22 @@ async function load(reset) {
 }
 async function more() {
   if (busy) return; busy = true; const b = $('more'); b.style.opacity = '.6';
-  try { const j = await api({ off: next, n: 20 }); j.items.forEach(i => seen.add(keyOf(i))); next = j.next;
-    $('list').insertAdjacentHTML('beforeend', j.items.map(i => row(i, false)).join('')); listSig = (listSig ? listSig + ',' : '') + j.items.map(keyOf).join(','); paint(j); haptic(); }
+  try { const j = await api({ off: next, n: 20 }), add = j.items.filter(i => !seen.has(keyOf(i))); add.forEach(i => seen.add(keyOf(i))); next = j.next;
+    $('list').insertAdjacentHTML('beforeend', add.map(i => row(i, false)).join('')); paint(j); haptic(); }
   catch (e) { toast(t('err')); } finally { busy = false; b.style.opacity = ''; }
 }
 
 /* ---------- 🙋 আমার পেমেন্টের হিসাব ---------- */
 function openSheet(on) { $('sheet').classList.toggle('on', on); $('scrim').classList.toggle('on', on);
   try { tg && tg.BackButton && (on ? tg.BackButton.show() : tg.BackButton.hide()); } catch (e) {} }
+/* 👤 যেকোনো ইউজারে চাপলে — শুধু মোট কতবার উইথড্র করেছে (টাকা নয়) */
+function openUser(on, i) {
+  if (on) { haptic('medium'); $('us').innerHTML = `<div class="av" style="--h:${hue(i.h)}">${avInner(i.l, i.h)}</div><div class="nm">${esc(i.n)}</div><div class="cnt"><b>${i.w ? fmt(i.w) : '—'}</b><span>${t(i.w === 1 ? 'time1' : 'times')}</span></div>`; }
+  $('usheet').classList.toggle('on', on); $('scrim').classList.toggle('on', on);
+  try { tg && tg.BackButton && (on ? tg.BackButton.show() : tg.BackButton.hide()); } catch (e) {}
+}
+$('list').addEventListener('click', e => { const b = e.target.closest('.it'); if (b && US[b.dataset.h]) openUser(true, US[b.dataset.h]); });
+$('ushx').onclick = () => openUser(false);
 async function openMine() {
   if (!API || !ME || !KEY) return;
   haptic('medium'); openSheet(true);
@@ -349,13 +346,13 @@ async function openMine() {
   } catch (e) { $('mylist').innerHTML = `<div class="empty"><b>📡</b>${t('err')}</div>`; }
 }
 $('dock').onclick = openMine;
-$('scrim').onclick = () => openSheet(false); $('shx').onclick = () => openSheet(false);
-try { tg && tg.BackButton && tg.BackButton.onClick(() => openSheet(false)); } catch (e) {}
+$('scrim').onclick = () => { openUser(false); openSheet(false); }; $('shx').onclick = () => openSheet(false);
+try { tg && tg.BackButton && tg.BackButton.onClick(() => { openUser(false); openSheet(false); }); } catch (e) {}
 
 $('more').onclick = more;
 $('fl').addEventListener('click', e => { const b = e.target.closest('.fc'); if (!b || b.dataset.m === FILTER) return; FILTER = b.dataset.m; haptic();
   document.querySelectorAll('.fc').forEach(x => x.classList.toggle('on', x === b));
-  $('list').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; seen = new Set(); first = true; listSig = ''; flSig = ''; load(true); });
+  $('list').innerHTML = '<div class="sk"></div><div class="sk"></div><div class="sk"></div>'; seen = new Set(); first = true; flSig = ''; load(true); });
 setInterval(() => document.querySelectorAll('.ago').forEach(el => { const v = ago(+el.dataset.ts); if (el.textContent !== v) el.textContent = v; }), 30000);
 setInterval(() => { if (!document.hidden) load(false); }, 5000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(false); });
