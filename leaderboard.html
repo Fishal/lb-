@@ -489,6 +489,8 @@ html[lang="bn"] .ywbtn .yt b{font-family:'Hind Siliguri',var(--fd);font-weight:7
 .yw-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:end;gap:8px;margin:16px 0 4px}
 .yw-c{position:relative;border-radius:18px 18px 0 0;padding:14px 6px 12px;text-align:center;background:linear-gradient(180deg,var(--pn1),var(--pn2));border:1px solid var(--edge)}
 .yw-c.c1{background:linear-gradient(180deg,var(--gs),var(--panel2))}
+.yw-c[data-u],.yw-r[data-u]{cursor:pointer}
+.yw-c[data-u]:active,.yw-r[data-u]:active{transform:scale(.97)}
 .yw-c .yav{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;overflow:hidden;display:grid;place-items:center;font:800 21px var(--fd);color:#fff;background:linear-gradient(145deg,hsl(var(--h) 80% 62%),hsl(calc(var(--h) + 40) 74% 46%));box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px var(--g2)}
 .yw-c.c1 .yav{width:64px;height:64px;font-size:25px}
 .yw-c .ym{font-size:26px;line-height:1;margin-bottom:5px}
@@ -1189,10 +1191,10 @@ function renderYwin(j) {
   const av = (n, photo, cls) => `<div class="${cls}" style="--h:${hueOf(n || '?')}">${okPhoto(photo) ? `<img src="${photo}" alt="" decoding="async">` : esc(initial(n).toUpperCase())}</div>`;
   const by = r => w.find(x => x.rank === r);
   const cell = r => { const x = by(r); if (!x) return '<div class="yw-c"></div>';
-    return `<div class="yw-c c${r}">${av(x.name, x.photo, 'yav')}<div class="ym">${YMEDAL[r]}</div><div class="yn">${esc(x.name)}</div><div class="yo">${fmt(x.otp)} OTP</div><div class="yp">+${tk(x.prize)}</div><div class="yb">#${r}</div></div>`; };
+    return `<div class="yw-c c${r}"${PROF_ON() && x.k ? ` data-u="${esc(x.k)}"` : ''}>${av(x.name, x.photo, 'yav')}<div class="ym">${YMEDAL[r]}</div><div class="yn">${esc(x.name)}</div><div class="yo">${fmt(x.otp)} OTP</div><div class="yp">+${tk(x.prize)}</div><div class="yb">#${r}</div></div>`; };
   const rest = w.filter(x => x.rank > 3);
   $('ywBody').innerHTML = `<div class="yw-pod">${cell(2)}${cell(1)}${cell(3)}</div>`
-    + (rest.length ? `<div class="yw-list">${rest.map(x => `<div class="yw-r"><div class="yr">#${x.rank}</div>${av(x.name, x.photo, 'yav2')}<div class="ymid"><b>${esc(x.name)}</b><span>${fmt(x.otp)} OTP</span></div><div class="yp">+${tk(x.prize)}</div></div>`).join('')}</div>` : '')
+    + (rest.length ? `<div class="yw-list">${rest.map(x => `<div class="yw-r"${PROF_ON() && x.k ? ` data-u="${esc(x.k)}"` : ''}><div class="yr">#${x.rank}</div>${av(x.name, x.photo, 'yav2')}<div class="ymid"><b>${esc(x.name)}</b><span>${fmt(x.otp)} OTP</span></div><div class="yp">+${tk(x.prize)}</div></div>`).join('')}</div>` : '')
     + `<div class="yw-note">${LANG === 'bn' ? '🏆 প্রতিদিন সবচেয়ে বেশি OTP দেওয়া Top 3 মেম্বার পুরস্কার পায়।' : '🏆 Top 3 members with the most OTP win prizes every day.'}</div>`;
 }
 $('ywBtn').onclick = openYwin;
