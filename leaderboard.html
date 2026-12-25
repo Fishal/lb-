@@ -521,6 +521,21 @@ html[data-lights="off"] .pl.p1::after{opacity:0;transition:opacity .6s ease}
 @keyframes haloSoft{0%,100%{opacity:.8}50%{opacity:1}}
 .chip.lit{color:var(--g3);background:linear-gradient(180deg,var(--gs),var(--pn2));border-color:color-mix(in srgb,var(--g2) 38%,transparent)}
 [data-mode="dark"] .chip.lit{color:var(--g2)}
+/* 🏅 ব্যাজ */
+.bz-h{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 0}.bz-h b{font:800 17px var(--fd)}html[lang="bn"] .bz-h b{font-family:'Hind Siliguri',var(--fd)}.bz-h span{font:800 13px var(--fd);color:var(--sub)}.bz-h span u{text-decoration:none;font-size:17px;color:#f59e0b}
+.bz-bar{height:8px;border-radius:8px;background:var(--line2);margin:10px 2px 12px;overflow:hidden}.bz-bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#f59e0b,#ffd873)}
+.bz-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 0;padding:16px 6px 6px;border-radius:22px;background:linear-gradient(180deg,var(--pn1),var(--pn2));border:1px solid var(--edge);box-shadow:0 10px 18px -14px rgba(30,70,190,.5)}
+.bz-i{display:flex;flex-direction:column;align-items:center;padding:4px 1px 12px;text-align:center;min-width:0;background:none;border:0;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.bz-i:active .bsvg{transform:scale(.93)}
+.bsvg{width:100%;max-width:82px;height:auto;overflow:visible;transition:transform .15s;display:block}.bz-i b{font:800 12px/1.2 var(--fb);margin-top:5px;max-width:100%;overflow-wrap:anywhere}.bz-i small{font:700 10.5px/1.3 var(--fb);color:var(--sub);margin-top:2px}html[lang="bn"] .bz-i small{font-family:'Hind Siliguri',var(--fb);font-weight:600;font-size:11.5px}
+.bz-i.off b{color:var(--sub)}.bz-i.off .bsvg{opacity:.9}.bz-i .pg{width:50px;height:4px;border-radius:4px;background:var(--line2);margin-top:5px;overflow:hidden}.bz-i .pg i{display:block;height:100%;border-radius:4px;background:var(--ac2)}
+.bfeat{display:flex;gap:3px;margin-top:8px}.bfeat .bsvg{width:36px;flex:none}
+.bshine{animation:bsh 5s ease-in-out infinite}@keyframes bsh{0%,62%{transform:rotate(22deg) translateX(0)}82%,100%{transform:rotate(22deg) translateX(175px)}}
+.btw{transform-box:fill-box;transform-origin:center;animation:btw 3.2s ease-in-out infinite}@keyframes btw{0%,60%,100%{transform:scale(.55);opacity:.35}78%{transform:scale(1.15);opacity:1}}
+.bzv{position:fixed;inset:0;z-index:400;display:grid;place-items:center;padding:22px;background:rgba(3,7,20,.95);opacity:0;pointer-events:none;transition:opacity .2s}.bzv.on{opacity:1;pointer-events:auto}
+.bzv>div{width:100%;max-width:340px;text-align:center;color:#fff}.bzv .bsvg{width:210px;max-width:210px;margin:0 auto;transform:scale(.7) rotateY(-50deg);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}.bzv.on .bsvg{transform:none}
+.bzv h3{font:800 26px var(--fd);margin-top:12px;color:#fff}.bzv p{font-size:15px;font-weight:600;color:#b9c4de;margin-top:6px}.bzv .got{display:inline-block;margin-top:16px;padding:10px 18px;border-radius:99px;font-weight:800;font-size:14px;background:rgba(34,197,94,.2);color:#5ef0a0}.bzv .got.no{background:rgba(255,255,255,.1);color:#d5dcf0}
+.bzv .pb{height:9px;border-radius:9px;background:rgba(255,255,255,.14);margin:18px 24px 0;overflow:hidden}.bzv .pb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#f59e0b,#ffd873)}
+@media(prefers-reduced-motion:reduce){.bshine,.btw{animation:none}}
 </style>
 </head>
 <body>
@@ -879,6 +894,44 @@ async function pollLive() {
 }
 function startLivePoll() { clearInterval(livePoll); livePoll = setInterval(pollLive, 3000); pollLive(); }
 
+/* ================= 🏅 ব্যাজ ================= */
+/* 🏅 3D ব্যাজ: পুরু ছয়কোনা + ধাতব কিনারা + রত্নের ভেতর + উঁচু আইকন */
+let BU=0;const HC={green:['#b6ffd3','#2fdb80','#0c9a51','#04492a'],blue:['#c3e4ff','#38a5ff','#0f5fe0','#062a73'],purple:['#ecd4ff','#b55cff','#6f1fe0','#300a70'],red:['#ffd0cc','#ff5a55','#c4162c','#560612'],orange:['#ffe0ae','#ff9330','#dc4708','#651b02'],teal:['#c0fff2','#27dcc0','#07877b','#033f3a'],indigo:['#d6d8ff','#7b7eff','#3e35cf','#191462'],cyan:['#d0fbff','#2fd6ff','#0784c6','#033c66'],pink:['#ffd4ee','#ff62bd','#c71683','#5c0439'],night:['#e3ccff','#8e4fe0','#40168c','#1a063f'],gold:['#fff7c4','#ffcf33','#e08a00','#6b3a00'],silver:['#ffffff','#c9d5e6','#74859f','#2f3b50'],bronze:['#ffe0c0','#eb9a58','#a2531c','#4a2006'],crimson:['#ffc4d2','#ef2f64','#8f0a35','#3f0216']};
+const HX=(r,cy=56)=>Array.from({length:6},(_,i)=>{const a=(i*60-90)*Math.PI/180;return[+(60+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)]}),PS=a=>a.map(p=>p.join(',')).join(' ');
+function badgeSvg(color,emo,locked){
+ const u='h'+(++BU),c=locked?['#8c9ab5','#56647f','#333f57','#161e2e']:HC[color],O=HX(52),B=HX(45),I=HX(38.5),mt=locked?['#aab6cc','#7b89a3','#56637c','#3d485e','#4a566d','#8f9cb5']:['#fff6d2','#ffd873','#c98412','#8a5203','#d9971f','#ffe9a6'];
+ const rim=O.map((p,i)=>{const q=O[(i+1)%6],b=B[(i+1)%6],a=B[i];return`<polygon points="${PS([p,q,b,a])}" fill="${[mt[1],mt[2],mt[3],mt[4],mt[5],mt[0]][i]}"/>`}).join('');
+ const rim2=B.map((p,i)=>{const q=B[(i+1)%6],b=I[(i+1)%6],a=I[i];return`<polygon points="${PS([p,q,b,a])}" fill="${[c[2],c[1],c[1],c[2],c[3],c[3]][i]}"/>`}).join('');
+ const fac=I.map((p,i)=>`<polygon points="${PS([p,I[(i+1)%6],[60,56]])}" fill="${[1,0,0,0,0,1][i]?'#fff':'#000'}" opacity="${[.2,.0,.13,.2,.06,.3][i]}"/>`).join('');
+ const dp=9,L=[O[5],O[4],O[3],O[2],O[1]],side=(a,b,f)=>`<polygon points="${PS([a,b,[b[0],b[1]+dp],[a[0],a[1]+dp]])}" fill="${f}"/>`;
+ const em=(dy,st)=>`<text x="60" y="${73+dy}" font-size="46" text-anchor="middle" style="font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;${st}">${emo}</text>`;
+ const sp=(x,y,s,d)=>`<path class="btw" style="animation-delay:${d}s" d="M${x} ${y-s}l${s*.24} ${s*.76} ${s*.76} ${s*.24}-${s*.76} ${s*.24}-${s*.24} ${s*.76}-${s*.24}-${s*.76}-${s*.76}-${s*.24} ${s*.76}-${s*.24}z" fill="#fff"/>`;
+ return`<svg class="bsvg" viewBox="0 0 120 126" role="img"><defs>
+<radialGradient id="${u}a"><stop offset=".45" stop-color="${c[1]}" stop-opacity=".55"/><stop offset="1" stop-color="${c[1]}" stop-opacity="0"/></radialGradient>
+<radialGradient id="${u}g" cx=".36" cy=".2" r=".95"><stop stop-color="${c[0]}"/><stop offset=".34" stop-color="${c[1]}"/><stop offset=".76" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[3]}"/></radialGradient>
+<linearGradient id="${u}s" x1="0" x2="1" y1="0" y2="0"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="${u}t" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+<clipPath id="${u}c"><polygon points="${PS(O)}"/></clipPath><clipPath id="${u}i"><polygon points="${PS(I)}"/></clipPath></defs>
+${locked?'':`<circle cx="60" cy="60" r="62" fill="url(#${u}a)"/>`}<ellipse cx="60" cy="119" rx="35" ry="5" fill="#000" opacity=".38"/>
+${side(O[4],O[3],locked?'#2a3447':'#8a5203')}${side(O[3],O[2],locked?'#1b2435':'#5a3300')}
+${rim}<polygon points="${PS(O)}" fill="none" stroke="#fff" stroke-opacity="${locked?.18:.55}" stroke-width="1"/>
+${rim2}<polygon points="${PS(I)}" fill="url(#${u}g)"/><g clip-path="url(#${u}i)">${fac}<ellipse cx="60" cy="92" rx="30" ry="12" fill="${c[0]}" opacity="${locked?.05:.28}"/></g>
+<polygon points="${PS(I)}" fill="none" stroke="${c[0]}" stroke-opacity="${locked?.25:.8}" stroke-width="1.1"/>
+${locked?em(0,'filter:grayscale(1) brightness(.85);opacity:.42'):`${em(3.4,'filter:brightness(0);opacity:.34')}${em(1.8,'filter:brightness(.42) saturate(1.2)')}${em(0,'filter:saturate(1.15) contrast(1.05)')}`}
+<g clip-path="url(#${u}i)"><path d="M20 12H100V34C76 36 44 44 22 62z" fill="url(#${u}t)" opacity="${locked?.18:.62}"/></g>
+${locked?'':`<g clip-path="url(#${u}c)"><rect class="bshine" x="-52" y="-34" width="24" height="200" fill="url(#${u}s)" transform="rotate(22)"/></g>${sp(26,24,7,0)}${sp(97,38,4.6,1.1)}${sp(88,92,5.4,2)}`}</svg>`}
+const BZT = { bn: { h:'ব্যাজ', total:'মোট {n} OTP', day:'দিনে {n} OTP', r1:'১ম {n} বার', r2:'২য় {n} বার', r3:'৩য় {n} বার', top3:'Top 3, {n} বার', Ltotal:'মোট {n} টা OTP হলে পাওয়া যায়', Lday:'একদিনে {n} টা OTP হলে পাওয়া যায়', Lr1:'Leaderboard এ {n} বার ১ম হলে পাওয়া যায়', Lr2:'Leaderboard এ {n} বার ২য় হলে পাওয়া যায়', Lr3:'Leaderboard এ {n} বার ৩য় হলে পাওয়া যায়', Ltop3:'Leaderboard এ {n} বার Top 3 এ থাকলে পাওয়া যায়', got:'✓ পেয়েছেন', no:'🔒 এখনো পাওয়া হয়নি' },
+  en: { h:'Badges', total:'{n} OTP', day:'{n} in a day', r1:'#1, {n}×', r2:'#2, {n}×', r3:'#3, {n}×', top3:'Top 3, {n}×', Ltotal:'Reach {n} OTP in total', Lday:'Get {n} OTP in a single day', Lr1:'Finish #1 on the leaderboard {n}×', Lr2:'Finish #2 on the leaderboard {n}×', Lr3:'Finish #3 on the leaderboard {n}×', Ltop3:'Finish in the Top 3 {n}×', got:'✓ Unlocked', no:'🔒 Not unlocked yet' } };
+const bzT = (k, n) => (BZT[LANG] || BZT.en)[k].replace('{n}', n === undefined ? '' : fmt(n)), bzSvg = (x, l) => badgeSvg(HC[x.c] ? x.c : 'blue', esc(x.e), l), bzDay = d => /^\d{8}$/.test(d || '') ? jdate(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6)) : '';
+const bzFeat = p => { const W = { r1: 6, top3: 5, r2: 4, r3: 3, total: 2, day: 1 }, g = (p.badges || []).filter(x => x.on), pick = [], pop = f => { const l = g.filter(x => f(x.t) && !pick.includes(x)).sort((a, b) => W[b.t] - W[a.t] || b.q - a.q); if (l[0]) pick.push(l[0]); };
+  pop(t => t === 'r1' || t === 'r2' || t === 'r3' || t === 'top3'); pop(t => t === 'total'); pop(t => t === 'day'); return pick.length ? `<div class="bfeat">${pick.map(x => bzSvg(x)).join('')}</div>` : ''; };
+const bzHtml = p => { const l = p.badges || []; if (!l.length) return ''; const n = l.filter(x => x.on).length;
+  return `<div class="bz-h"><b>${bzT('h')}</b><span><u>${fmt(n)}</u> / ${fmt(l.length)}</span></div><div class="bz-bar"><i style="width:${n / l.length * 100}%"></i></div><div class="bz-g">${l.map((x, i) => `<button class="bz-i ${x.on ? '' : 'off'}" data-bz="${i}">${bzSvg(x, !x.on)}<b>${esc(x.n)}</b><small>${x.on || x.v < 1 ? bzT(x.t, x.q) : fmt(x.v) + ' / ' + cmp(x.q)}</small>${x.on ? '' : `<span class="pg"><i style="width:${Math.min(100, x.v / x.q * 100).toFixed(1)}%"></i></span>`}</button>`).join('')}</div>`; };
+function bzOpen(x) { let v = $('bzv'); if (!v) { v = document.createElement('div'); v.id = 'bzv'; v.className = 'bzv'; v.onclick = () => v.classList.remove('on'); document.body.appendChild(v); }
+  v.innerHTML = `<div>${bzSvg(x, !x.on)}<h3>${esc(x.n)}</h3><p>${bzT('L' + x.t, x.q)}</p>${x.on ? `<span class="got">${bzT('got')}${bzDay(x.d) ? ' · ' + bzDay(x.d) : ''}</span>` : `<div class="pb"><i style="width:${Math.min(100, x.v / x.q * 100).toFixed(1)}%"></i></div><p><b>${fmt(x.v)}</b> / ${fmt(x.q)}</p><span class="got no">${bzT('no')}</span>`}</div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => v.classList.add('on'))); haptic(x.on ? 'medium' : undefined); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-bz]'); if (b && PROF) { const x = (PROF.p.badges || [])[b.dataset.bz]; if (x) bzOpen(x); } });
+
 /* ================= 👤 প্রোফাইল ================= */
 const DOW = { en: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], bn: ['রবি','সোম','মঙ্গল','বুধ','বৃহঃ','শুক্র','শনি'] };
 let PROF = null, PTAB = 'otp', PLT = store.get('plt', 't') === '7' ? '7' : 't';
@@ -912,9 +965,10 @@ function paintProfile() {
   const stat = (o, a) => earn ? `<b class="sm">৳${cmp(a || 0)}</b>` : `<b>${fmt(o)}</b>`;
   b.innerHTML = `
     <div class="pf-h"><div class="ring">${avatar(p.name, p.photo)}</div><div style="min-width:0"><div class="pf-nm">${esc(p.name)}${k === ME_KEY ? `<span class="me-tag">${t('you')}</span>` : ''}</div><div class="pf-id">ID ${esc(p.id)}</div>${p.joined ? `<div class="pf-jn">${IC.cal}${t('joined', {d: jdate(p.joined)})} · ${p.joined_days ? t('jdays', {n: fmt(p.joined_days)}) : t('jtoday')}</div>` : ''}
-      ${m ? `<div class="badge2">${appTag(appKey(m.app), m.app)}<span><b>${esc(m.app)} ${badgeTitle(rank)}</b>${starsHtml(m.stars)}</span></div>` : ''}</div></div>
+      ${m ? `<div class="badge2">${appTag(appKey(m.app), m.app)}<span><b>${esc(m.app)} ${badgeTitle(rank)}</b>${starsHtml(m.stars)}</span></div>` : ''}${bzFeat(p)}</div></div>
     <div class="pf-st"><div><small>${t('pRank')}</small><b>${rank ? '#' + fmt(rank) : '—'}</b></div><div><small>${t('pToday')}</small>${stat(p.today, p.today_a)}</div><div><small>${t('p7')}</small>${stat(p.d7, p.d7_a)}</div><div><small>${t('pAll')}</small>${stat(p.all, p.all_a)}</div></div>
     <div class="pf-card"><span class="ic">${IC.rocket}</span><div class="tx"><small>${t('pNext')} · ${esc(t('tabs')[PERIOD])}</small>${nextHtml}</div></div>
+    ${bzHtml(p)}
     <div class="seg2" id="pTabs"><button data-t="otp" class="${earn ? '' : 'on'}">${t('pOtp')}</button><button data-t="earn" class="${earn ? 'on' : ''}">${t('pEarn')}</button></div>
     <div class="pf-chart"><div class="ct">${t('pLast7')}<span>${earn ? '৳' + fmt(Math.round(sum7 * 100) / 100) : fmt(sum7) + ' OTP'}</span></div>
     <div class="pf-7">${days.map(x => { const dd = new Date(Date.UTC(+x.d.slice(0, 4), +x.d.slice(4, 6) - 1, +x.d.slice(6, 8))), v = val(x);
