@@ -49,7 +49,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .ib{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);font-size:18px;transition:transform .15s}
 .ib:active{transform:scale(.9)}
 /* 🔴 লাইভ OTP মঞ্চ */
-.stage{position:relative;z-index:2;margin-top:12px;height:106px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(3,10,40,.55),rgba(3,10,40,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 10px 30px rgba(0,0,0,.25)}
+.stage{position:relative;z-index:2;margin-top:12px;height:196px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,rgba(3,10,40,.55),rgba(3,10,40,.35));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 10px 30px rgba(0,0,0,.25)}
 .stage::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 32px,56px 100%;pointer-events:none}
 .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(120,180,255,.12),transparent);transform:translateX(-100%);animation:scan 3.6s linear infinite;pointer-events:none}
 @keyframes scan{to{transform:translateX(100%)}}
@@ -60,24 +60,20 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .wait{position:absolute;inset:0;display:grid;place-items:center;font-size:12.5px;font-weight:700;opacity:.65;padding-top:10px}
 .wait span::after{content:"";animation:dots 1.4s steps(4) infinite}
 @keyframes dots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
-.chip{position:absolute;z-index:4;display:flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:999px;white-space:nowrap;
-  background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(232,240,255,.93));color:#0b1730;box-shadow:0 10px 20px -10px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.55);
-  will-change:transform,opacity}
-@keyframes flyIn{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.55) rotate(var(--rt))}to{opacity:1;transform:none}}
-@keyframes drift{from{transform:translateY(0)}to{transform:translateY(-4px)}}
-.chip.old{animation:flyOut .5s ease-in forwards}
-@keyframes flyOut{from{opacity:1}to{opacity:0;transform:scale(.6) translateY(-8px)}}
-.burst{position:absolute;z-index:3;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 0 rgba(74,222,128,.4);animation:burst .8s ease-out forwards}
-@keyframes burst{to{box-shadow:0 0 0 30px rgba(74,222,128,0)}}
-.chip .av{width:26px;height:26px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;
-  background:linear-gradient(145deg,hsl(var(--h) 80% 60%),hsl(calc(var(--h) + 40) 70% 45%));box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80}
-.chip .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.chip .fl{width:20px;height:14px;border-radius:3px;flex:none;overflow:hidden;display:grid;place-items:center;font-size:13px;line-height:1;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
-.chip .fl img{width:100%;height:100%;object-fit:cover}
-.chip .plus{font-size:12px;font-weight:900;color:#15803d;word-spacing:1px}
-.chip.new .av{animation:ringP 1.2s ease-out}
-@keyframes ringP{0%{box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80,0 0 0 3.2px rgba(74,222,128,.7)}100%{box-shadow:0 0 0 2px #fff,0 0 0 3.2px #4ade80,0 0 0 14px rgba(74,222,128,0)}}
-@media(max-width:370px){.chip .fl{display:none}}
+/* লাইভ OTP: ছবি + অ্যাপ + দেশ, এলোমেলো জায়গায় ভেসে ওঠে, একটা আরেকটার উপরে পড়ে না */
+.rows{position:absolute;left:10px;right:10px;top:32px;bottom:8px;z-index:4}
+.lc{position:absolute;left:0;top:0;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .55s ease;will-change:transform,opacity;backface-visibility:hidden}
+.lf{position:relative;display:flex;align-items:center;gap:7px;height:42px;padding:0 10px 0 3px;border-radius:99px;overflow:hidden;color:#fff;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24),0 8px 18px -10px rgba(0,0,0,.7);animation:lcF var(--d) ease-in-out infinite alternate;transition:background-color .8s}@keyframes lcF{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+.lc.new .lf{background:rgba(255,255,255,.32)}
+.lf::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-120%);pointer-events:none}.lc.go .lf::after{animation:lrS .95s .35s cubic-bezier(.4,0,.2,1)}@keyframes lrS{to{transform:translateX(340%)}}
+.lf .av{width:36px;height:36px;border-radius:50%;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-size:15px;font-weight:900;color:#fff;background:linear-gradient(145deg,hsl(var(--h) 75% 58%),hsl(calc(var(--h) + 40) 65% 42%));box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.lf .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lf .lo{display:contents}.lf .al{width:30px;height:30px;border-radius:9px;font-size:14px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.45)}
+.lf .fl{width:37px;height:26px;border-radius:6px;flex:none;overflow:hidden;display:grid;place-items:center;font-size:23px;line-height:1;box-shadow:0 0 0 1.5px rgba(255,255,255,.65)}.lf .fl img{width:100%;height:100%;object-fit:cover}
+.lf .plus{flex:none;font-size:15px;font-weight:900;color:#5cf08f;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.lc.go .al{animation:lrP .55s .2s cubic-bezier(.3,1.6,.5,1) both}.lc.go .fl{animation:lrP .55s .3s cubic-bezier(.3,1.6,.5,1) both}.lc.go .plus{animation:lrP .55s .4s cubic-bezier(.3,1.6,.5,1) both}@keyframes lrP{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:374px){.lf{gap:6px;padding-right:8px}.lf .av{width:32px;height:32px}.lf .al{width:26px;height:26px}.lf .fl{width:31px;height:22px}.lf .plus{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.lf,.lf::after,.lc .al,.lc .fl,.lc .plus{animation:none!important}.lc{transition:opacity .2s}}
 /* ভলিউম */
 .vol{position:relative;z-index:2;display:flex;align-items:center;gap:10px;margin-top:10px}
 .vb{height:36px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;background:rgba(5,15,60,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);transition:transform .15s}
@@ -267,7 +263,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       <div class="bn"><h1>GetPaid OTP <em>2.0</em></h1><p>LIVE TRAFFIC · REAL TIME</p></div>
       <div class="hbtn"><button class="ib" id="admBtn" aria-label="Admin">🛠</button><button class="ib" id="modeBtn" aria-label="Theme">🌙</button></div>
     </div>
-    <div class="stage" id="stage"><div class="stl"><i></i>LIVE OTP</div><div class="stc" id="stc"></div><div class="wait" id="wait"><span>Waiting for new OTP</span></div></div>
+    <div class="stage" id="stage"><div class="stl"><i></i>LIVE OTP</div><div class="stc" id="stc"></div><div class="wait" id="wait"><span>Waiting for new OTP</span></div><div class="rows" id="rows"></div></div>
     <div class="vol">
       <button class="vb" id="vMinus">🔉 Vol –</button>
       <div class="eq" id="eq"></div>
@@ -371,49 +367,42 @@ $('vPlus').onclick = () => { VOL = Math.min(5, VOL + 1); store.set('vol', VOL); 
 paintVol();
 setTimeout(() => { if (VOL && (!AC || AC.state !== 'running')) $('tap').classList.add('on'); }, 1500);
 
-/* ---------- 🔴 লাইভ OTP — চার দিক থেকে উড়ে আসে ---------- */
+/* ---------- 🔴 লাইভ OTP — এলোমেলো জায়গায় মসৃণভাবে ভেসে ওঠে ---------- */
 let PT = '', SPEED_LV = 3, seenItems = [], seen = new Set(), since = 0, queue = [], showing = false, lastShow = 0, firstFeed = true;
-const MAXC = () => 4;
-let SLOTS = [];   // মঞ্চের কোন জায়গায় কে বসে আছে
-function chipHtml(i) {
+const MAXC = () => 4;   // একসাথে সর্বোচ্চ ৪টা
+let ROWS = [];   // এখন বক্সে যারা আছে (নতুন আগে)
+function rowInner(i) {
   const pf = i.ph && API && PT ? `<img src="${API}?action=pfp&k=${esc(i.k)}&t=${PT}" alt="" onerror="this.remove()">` : '';
-  const fi = flagImg(i.cc), fe = flagEmoji(i.cc);
-  return `<div class="av" style="--h:${hue(i.k)}">${esc((i.n || '?').trim().charAt(0).toUpperCase())}${pf}</div>
-    <span class="fl">${fi ? `<img src="${fi}" alt="" onerror="this.replaceWith(document.createTextNode('${fe}'))">` : fe}</span><span class="plus">+1 OTP</span>`;
+  const fi = flagImg(i.cc), fe = flagEmoji(i.cc), sv = i.s && i.s !== 'OTP' ? i.s : '';
+  return `<div class="lf" style="--d:${(2.2 + Math.random() * 1.4).toFixed(2)}s"><div class="av" style="--h:${hue(i.k)}">${esc((i.n || '?').trim().charAt(0).toUpperCase())}${pf}</div><span class="lo">${sv ? app(sv) : ''}</span>${i.cc ? `<span class="fl">${fi ? `<img src="${fi}" alt="" onerror="this.replaceWith(document.createTextNode('${fe}'))">` : fe}</span>` : ''}<span class="plus">+1</span></div>`;
 }
-function fly(i) {
-  // ✈️ এক দিক দিয়ে ঢোকে, না থেমে অন্য দিক দিয়ে বেরিয়ে যায় (প্রায় ১.৪ সেকেন্ডে) — একসাথে কয়েকজন উড়তে পারে
-  const st = $('stage'); $('wait').style.display = 'none';
-  const W = st.clientWidth, H = st.clientHeight, top0 = 24;
-  const c = document.createElement('div'); c.className = 'chip'; c.title = (i.n || '') + ' · ' + (i.c || '') + ' · ' + (i.s || ''); c.innerHTML = chipHtml(i);
-  c.style.visibility = 'hidden'; st.appendChild(c);
-  const cw = c.offsetWidth || 110, ch = c.offsetHeight || 32;
-  const ry = () => top0 + Math.random() * Math.max(4, H - top0 - ch - 4), rx = () => Math.random() * Math.max(4, W - cw);
-  const P = {   // চার দিকের বাইরে থেকে শুরু / শেষ
-    L: () => [-cw - 10, ry()], R: () => [W + 10, ry()], T: () => [rx(), -ch - 6], B: () => [rx(), H + 6] };
-  const sides = ['L', 'R', 'T', 'B'], a = sides[Math.floor(Math.random() * 4)];
-  const opp = { L: ['R', 'R', 'T', 'B'], R: ['L', 'L', 'T', 'B'], T: ['B', 'B', 'L', 'R'], B: ['T', 'T', 'L', 'R'] }[a];
-  const z = opp[Math.floor(Math.random() * opp.length)];
-  const [x0, y0] = P[a](), [x1, y1] = P[z](), mx = (x0 + x1) / 2 + (Math.random() * 60 - 30), my = Math.max(top0, Math.min(H - ch - 2, (y0 + y1) / 2 + (Math.random() * 24 - 12)));
-  const rot = (Math.random() * 10 - 5).toFixed(1), dur = ({ 1: 2800, 2: 2100, 3: 1500, 4: 1100, 5: 800 }[SPEED_LV] || 1500) * (0.9 + Math.random() * 0.2);
-  c.style.left = '0px'; c.style.top = '0px'; c.style.visibility = '';
-  const an = c.animate([
-    { transform: `translate(${x0}px,${y0}px) rotate(${-rot}deg) scale(.9)`, opacity: 0 },
-    { transform: `translate(${(x0 * 2 + mx) / 3}px,${(y0 * 2 + my) / 3}px) rotate(0deg) scale(1)`, opacity: 1, offset: .3 },
-    { transform: `translate(${mx}px,${my}px) scale(1.06)`, opacity: 1, offset: .5 },
-    { transform: `translate(${(x1 * 2 + mx) / 3}px,${(y1 * 2 + my) / 3}px) rotate(0deg) scale(1)`, opacity: 1, offset: .7 },
-    { transform: `translate(${x1}px,${y1}px) rotate(${rot}deg) scale(.9)`, opacity: 0 }
-  ], { duration: dur, easing: 'linear', fill: 'forwards' });
-  an.onfinish = () => c.remove(); setTimeout(() => c.isConnected && c.remove(), dur + 500);
-  setTimeout(() => { if (!st.isConnected) return; const b = document.createElement('i'); b.className = 'burst'; b.style.left = (mx + cw / 2) + 'px'; b.style.top = (my + ch / 2) + 'px'; st.appendChild(b); setTimeout(() => b.remove(), 1000); }, dur * .45);
-  ding(); try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {}
+let GONE = [];   // এইমাত্র যারা যাচ্ছে
+function leave(x) { GONE.push(x); setTimeout(() => { GONE = GONE.filter(y => y !== x); }, 600); x.el.style.transitionDuration = '.28s'; x.el.style.opacity = 0; x.el.style.transform = `translate3d(${x.x}px,${x.y - 10}px,0) scale(.8)`; setTimeout(() => x.el.remove(), 650); }
+/* 🎲 ফাঁকা জায়গায় এলোমেলো বসায়, কেউ কারো উপরে পড়ে না */
+function spot(w, h, W, H) {
+  const hit = (x, y, l) => l.some(o => x < o.x + o.w + 9 && o.x < x + w + 9 && y < o.y + o.h + 7 && o.y < y + h + 7), last = ROWS[0];
+  for (let pass = 0; pass < 2; pass++) { let best = null, bd = -1; for (let n = 0; n < 260; n++) { const x = Math.random() * Math.max(0, W - w), y = Math.random() * Math.max(0, H - h); if (hit(x, y, pass ? ROWS : ROWS.concat(GONE))) continue;
+    const d = (last ? Math.min(90, Math.hypot(x - last.x, (y - last.y) * 2)) : 0) + Math.random() * 70; if (d > bd) { bd = d; best = [Math.round(x), Math.round(y)]; } } if (best) return best; }
+  return null;
+}
+function fly(i, quiet) {
+  $('wait').style.display = 'none';
+  const box = $('rows'), W = box.clientWidth, H = box.clientHeight, el = document.createElement('div'); el.className = 'lc'; el.title = [i.s, i.c].filter(Boolean).join(' · '); el.innerHTML = rowInner(i); el.style.opacity = 0; box.appendChild(el);
+  const w = el.offsetWidth, h = el.offsetHeight; let p = null;
+  while (ROWS.length >= MAXC()) leave(ROWS.pop());
+  while (!(p = spot(w, h, W, H)) && ROWS.length) leave(ROWS.pop());
+  const [x, y] = p || [0, 0];
+  const an = Math.random() * 6.28; el.style.transform = `translate3d(${Math.round(x + Math.cos(an) * 26)}px,${Math.round(y + Math.sin(an) * 16)}px,0) scale(.7)`; void el.offsetWidth;
+  ROWS.forEach(r => r.el.classList.remove('new')); ROWS.unshift({ el, i, x, y, w, h }); el.classList.add('go', 'new'); el.style.opacity = 1; el.style.transform = `translate3d(${x}px,${y}px,0) scale(1)`;
+  setTimeout(() => el.classList.remove('go'), 1500);
+  if (!quiet) { ding(); try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} }
   lastShow = Date.now(); $('stc').textContent = hm(i.t);
 }
+function relogo() { ROWS.forEach(x => { const l = x.el.querySelector('.lo'), v = x.i.s && x.i.s !== 'OTP' ? app(x.i.s) : ''; if (l && x.lv !== v) { x.lv = v; l.innerHTML = v; } }); }   // আইকনের তালিকা এলে / বদলালে
 function pump() {
   if (showing) return; const i = queue.shift(); if (!i) return;
-  showing = true; fly(i); setTimeout(() => { showing = false; pump(); }, (queue.length > 4 ? 280 : 520) * ({ 1: 1.6, 2: 1.3, 3: 1, 4: .8, 5: .6 }[SPEED_LV] || 1));
+  showing = true; fly(i, i.q); setTimeout(() => { showing = false; pump(); }, i.q ? 160 : (queue.length > 4 ? 620 : 950) * ({ 1: 1.8, 2: 1.4, 3: 1, 4: .8, 5: .62 }[SPEED_LV] || 1));
 }
-setInterval(() => { if (!showing && !queue.length && lastShow && Date.now() - lastShow > 6000) { $('wait').style.display = ''; lastShow = 0; } }, 1000);
 async function feed() {
   if (!API || document.hidden) return;
   try {
@@ -422,8 +411,8 @@ async function feed() {
     const fresh = j.items.filter(x => !seen.has(x.id)).sort((a, b) => a.t - b.t);
     fresh.forEach(x => seen.add(x.id)); if (j.items.length) seenItems = j.items;
     if (j.items.length) since = Math.max(since, ...j.items.map(x => x.t)) - 1;
-    if (firstFeed) { firstFeed = false; queue.push(...fresh.filter(x => now() - x.t < 600).slice(-MAXC())); }   // খোলার সময় শেষ কয়েকজন
-    else queue.push(...fresh.slice(-8));
+    if (firstFeed) { firstFeed = false; queue.push(...fresh.slice(-MAXC()).map(x => Object.assign({ q: 1 }, x))); }   // খোলার সময় শেষ কয়েকজন, শব্দ ছাড়া
+    else { queue.push(...fresh.slice(-8)); if (queue.length > 8) queue = queue.slice(-8); }
     pump();
   } catch (e) {}
 }
@@ -485,7 +474,7 @@ async function data() {
   if (!API) { $('live').innerHTML = `<div class="empty">⚠️ বট থেকে খুলুন (লিংক ঠিক নেই)</div>`; return; }
   if (document.hidden) return;
   try { const r = await fetch(`${API}?action=data&_=${Date.now()}`, { cache: 'no-store', headers: HDR }); const j = await r.json(); if (!j.ok) throw 0;
-    skew = j.now - Math.floor(Date.now() / 1000); DATA = j; PT = j.pt || PT; if (!$('adm').classList.contains('on')) SPEED_LV = j.speed || 3; $('admBtn').classList.toggle('on', !!j.admin); render(); }
+    skew = j.now - Math.floor(Date.now() / 1000); DATA = j; PT = j.pt || PT; relogo(); if (!$('adm').classList.contains('on')) SPEED_LV = j.speed || 3; $('admBtn').classList.toggle('on', !!j.admin); render(); }
   catch (e) { if (!DATA) $('live').innerHTML = `<div class="empty">📡 লোড হয়নি — একটু পরে আবার চেষ্টা করুন</div>`; }
 }
 $('pf').addEventListener('click', e => { const b = e.target.closest('.pc'); if (!b || b.dataset.p === PF) return; PF = b.dataset.p; store.set('pf', PF); haptic(); render(); });
@@ -519,7 +508,7 @@ function admOpen() {
   if (!ADM_APP) ADM_APP = apps[0] || '';
   $('adm').innerHTML = `<div class="ash"><div class="grab"></div><button class="ax" id="admX">✕</button>
     <h3>🛠 Admin Panel</h3><p class="ad">এখান থেকে যা বদলাবেন, সব মেম্বারের পেজে সাথে সাথে বদলে যাবে।</p>
-    <div class="abx"><b>✈️ Live OTP এর গতি</b><span>উপরের বক্সে OTP কত দ্রুত উড়ে যাবে</span>
+    <div class="abx"><b>✈️ Live OTP এর গতি</b><span>উপরের বক্সে একটার পর একটা OTP কত দ্রুত আসবে</span>
       <div class="spd5">${[1, 2, 3, 4, 5].map(n => `<button data-sp="${n}" class="${SPEED_LV === n ? 'on' : ''}">${n}<small>${SPD_NAME[n]}</small></button>`).join('')}</div>
       <div class="arow"><button class="abtn gh" id="admTest">▶ টেস্ট করে দেখুন</button><button class="abtn" id="admSpd">💾 গতি সেভ</button></div></div>
     <div class="abx"><b>🖼 অ্যাপের আইকন</b><span>যে অ্যাপ বাছবেন, তার আইকন আপনার দেওয়া ছবি দিয়ে বদলাবে (বট আর লিডারবোর্ডেও)</span>
@@ -535,7 +524,7 @@ $('adm').addEventListener('click', async e => {
   if (e.target === $('adm') || e.target.closest('#admX')) return admClose();
   const sp = e.target.closest('[data-sp]'); if (sp) { SPEED_LV = +sp.dataset.sp; admOpen(); return; }
   const ap = e.target.closest('[data-ap]'); if (ap) { ADM_APP = ap.dataset.ap; admOpen(); return; }
-  if (e.target.closest('#admTest')) { const it = (seenItems[0] || { n: 'Test', k: 'test', c: 'Norway', cc: 'no', s: 'TikTok', t: now() }); for (let k = 0; k < 3; k++) setTimeout(() => fly(Object.assign({}, it, { t: now() })), k * 450); return; }
+  if (e.target.closest('#admTest')) { const it = (seenItems[0] || { n: 'Test', k: 'test', c: 'Norway', cc: 'no', s: 'TikTok', t: now() }); for (let k = 0; k < 3; k++) setTimeout(() => fly(Object.assign({}, it, { t: now() })), k * 800); return; }
   if (e.target.closest('#admSpd')) { const fd = new FormData(); fd.append('action', 'admin_set'); fd.append('speed', SPEED_LV);
     try { const j = await admPost(fd); toast(j.msg || (j.ok ? '✅' : '⚠️')); if (j.ok && DATA) DATA.speed = j.speed; } catch (x) { toast('📡 আবার চেষ্টা করুন'); } return; }
   if (e.target.closest('#admRst')) { if (!confirm(ADM_APP + ' এর আগের আইকন ফিরিয়ে আনবেন?')) return; const fd = new FormData(); fd.append('action', 'icon_reset'); fd.append('a', appKey(ADM_APP));
