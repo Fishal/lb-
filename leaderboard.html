@@ -614,7 +614,7 @@ html[data-skin] .me-tag{background:var(--ac);color:#fff}
 .hero .fr{--z:calc(var(--U)*142)}
 /* 🔴 লাইভ OTP: স্টোরির মতো গোল ছবি */
 html .ticker{margin-top:14px;padding:0!important;background:none!important;border-radius:0!important;overflow:visible!important;box-shadow:none!important;color:var(--ptx,var(--tx))}
-.ticker .tl{position:static!important;display:flex;align-items:center;gap:7px;padding:0 4px 10px;font:700 14.5px var(--fd)!important;color:var(--ptx,var(--tx))!important}html[lang="bn"] .ticker .tl{font-family:'Hind Siliguri',var(--fd)!important}.ticker .tl i{width:8px;height:8px;border-radius:50%;background:#ff3b4f!important;animation:lpu 1.1s ease-out infinite}@keyframes lpu{0%{box-shadow:0 0 0 0 rgba(255,59,79,.6)}100%{box-shadow:0 0 0 8px rgba(255,59,79,0)}}.ticker.idle .tl i{background:#93a5c6!important;animation:none}
+.ticker .tl{position:static!important;display:flex;align-items:center;gap:7px;padding:0 4px 13px;font:700 14.5px var(--fd)!important;color:var(--ptx,var(--tx))!important}html[lang="bn"] .ticker .tl{font-family:'Hind Siliguri',var(--fd)!important}.ticker .tl i{width:8px;height:8px;border-radius:50%;background:#ff3b4f!important;animation:lpu 1.1s ease-out infinite}@keyframes lpu{0%{box-shadow:0 0 0 0 rgba(255,59,79,.6)}100%{box-shadow:0 0 0 8px rgba(255,59,79,0)}}.ticker.idle .tl i{background:#93a5c6!important;animation:none}
 .lf{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;height:auto!important;overflow:visible!important}
 .lc{position:relative;min-width:0;text-align:center;will-change:transform;cursor:pointer}
 .lc .rg{position:relative;width:62px;height:62px;margin:0 auto;border-radius:50%}.lc .rg::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 40deg,var(--rg));-webkit-mask:radial-gradient(closest-side,transparent 88.5%,#000 90%);mask:radial-gradient(closest-side,transparent 88.5%,#000 90%);animation:frr 6s linear infinite}
@@ -696,6 +696,19 @@ html[data-skin="7"] .lst{padding:8px;gap:0;border-radius:22px;background:var(--c
 
 html[data-skin="3"] .lv,html[data-skin="4"] .lv,html[data-skin][data-mode="dark"] .lv{color:#fff;background:rgba(255,59,79,.75)}html[data-skin="3"] .lv .pulse,html[data-skin="4"] .lv .pulse,html[data-skin][data-mode="dark"] .lv .pulse{background:#fff}html[data-skin="3"] .lv .pulse::after,html[data-skin="4"] .lv .pulse::after,html[data-skin][data-mode="dark"] .lv .pulse::after{border-color:#fff}html[data-skin="2"][data-mode="light"] .lv{background:#fff}
 html[data-skin="6"] .lv,html[data-skin="7"] .lv{color:#fff;background:#d92b45}html[data-skin="6"] .lv .pulse,html[data-skin="7"] .lv .pulse{background:#fff}
+/* ✉️ Top 10 এ উড়ে যাওয়া খাম */
+.fxl{position:fixed;inset:0;z-index:45;pointer-events:none}.fxl.ab{position:absolute;inset:auto;left:0;top:0;width:0;height:0;z-index:25}
+.mail{position:absolute;left:0;top:0;width:56px;height:40px;filter:drop-shadow(0 9px 12px rgba(10,20,50,.38));will-change:transform}.mail svg{width:56px;height:40px}.mail .fl{position:absolute;left:-9px;bottom:-8px;margin:0;width:28px;height:20px;border-radius:5px;font-size:17px;background:#fff;box-shadow:0 0 0 2px #fff}.mail .al{position:absolute;right:-9px;top:-9px;width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2px #fff}.mail .al img{border-radius:50%}
+.fxl .tr{position:absolute;left:0;top:0;width:12px;height:12px;border-radius:50%;background:#ffc531;opacity:0}
+.fxl .gl{position:absolute;border:2.5px solid var(--fc);box-shadow:0 0 18px var(--fc);animation:fgl 1.3s ease-out forwards}.fxl .gl.ln{background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--fc) 34%,transparent) 50%,transparent 70%) -140% 0/220% 100% no-repeat;animation:fgl 1.3s ease-out forwards,fsw .9s ease-out forwards}@keyframes fgl{0%{opacity:0}12%{opacity:1}60%{opacity:1}100%{opacity:0}}@keyframes fsw{to{background-position:240% 0}}
+.fxl .rp{position:absolute;width:44px;height:44px;margin:-22px;border-radius:50%;border:3px solid var(--fc);animation:frp .75s ease-out forwards}.fxl .rp.b{border-color:#ffc531;animation-delay:.12s;opacity:0}@keyframes frp{0%{transform:scale(.6);opacity:1}100%{transform:scale(2.3);opacity:0}}
+.fxl .sp{position:absolute;width:8px;height:8px;border-radius:50%}
+.fxl .pop{position:absolute;display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font:800 14px/1 'Plus Jakarta Sans',system-ui,sans-serif;color:#fff;background:#0f9d63;white-space:nowrap;box-shadow:0 5px 12px rgba(6,60,40,.35);animation:fpo 1.4s cubic-bezier(.2,.9,.3,1) forwards}.fxl .pop .fl{margin:0;width:20px;height:14px;font-size:12px}@keyframes fpo{0%{transform:translateY(12px) scale(.4);opacity:0}18%{transform:translateY(-3px) scale(1.12);opacity:1}28%{transform:none}72%{transform:none;opacity:1}100%{transform:translateY(-16px);opacity:0}}
+.tpill{position:fixed;left:50%;z-index:29;display:flex;align-items:center;gap:8px;max-width:calc(100% - 40px);height:46px;padding:0 14px 0 5px;border-radius:99px;background:#fff;color:#14203c;font:700 14px var(--fb);box-shadow:0 10px 26px rgba(8,20,50,.35);opacity:0;pointer-events:none;transform:translate(-50%,24px);transition:opacity .2s,transform .3s cubic-bezier(.2,1.3,.4,1)}.tpill.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}.tpill .av{--sz:36px;border-radius:50%!important}.tpill .av::after{display:none}.tpill b{font:800 15px var(--fd);color:#1f5fe0}.tpill>span:not(.fl){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpill .fl{margin:0}.tpill em{font:800 14px/1 var(--fd);color:#0f8a57}
+/* 🔊 সাউন্ড বাছাই */
+.sn-r{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}.sn-r b{font:700 15px var(--fb)}.sn-r .seg{min-width:210px}.sn-r .seg button{white-space:nowrap;padding:9px 6px}
+.sn-g{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.sn-g button{display:flex;align-items:center;gap:11px;height:54px;padding:0 13px;border-radius:16px;background:var(--card);border:2px solid var(--bd);color:var(--tx);text-align:left;transition:transform .12s,border-color .15s}.sn-g button:active{transform:scale(.97)}.sn-g b{flex:1;min-width:0;font:700 14.5px/1.2 var(--fb);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html[lang="bn"] .sn-g b,html[lang="bn"] .sn-r b,html[lang="bn"] .sn-n,html[lang="bn"] .sn-r .seg button{font-family:'Hind Siliguri',var(--fb)}.sn-g u{display:none;width:22px;height:22px;border-radius:50%;place-items:center;background:var(--ac);color:#fff;font:800 12px/1 var(--fd);text-decoration:none}.sn-g .on{border-color:var(--ac)}.sn-g .on u{display:grid}
+.eq{display:flex;align-items:center;gap:2.5px;height:22px;flex:none}.eq i{width:3.5px;border-radius:3px;background:var(--ac);height:8px}.eq i:nth-child(2){height:18px}.eq i:nth-child(3){height:12px}.eq i:nth-child(4){height:6px}.sn-pl .eq i{animation:eqb .32s ease-in-out infinite alternate}.sn-pl .eq i:nth-child(2){animation-delay:-.12s}.sn-pl .eq i:nth-child(3){animation-delay:-.22s}.sn-pl .eq i:nth-child(4){animation-delay:-.05s}@keyframes eqb{from{height:5px}to{height:21px}}.sn-n{margin:12px 2px 0;font:600 13px/1.5 var(--fb);color:var(--sub)}
 </style>
 </head>
 <body>
@@ -716,7 +729,7 @@ html[data-skin="6"] .lv,html[data-skin="7"] .lv{color:#fff;background:#d92b45}ht
     <div class="ttl"><h1><span data-i="title">Today's Leaderboard</span></h1><p><span id="clkLbl">Resets in</span> <span class="digits" id="cReset"><span id="tH">--</span><i>:</i><span id="tM">--</span><i>:</i><span id="tS">--</span></span><span class="lv"><i class="pulse" id="liveDot"></i><span id="liveText">Live</span></span></p></div>
     <button class="ib" id="soundBtn" aria-label="Sound"></button>
     <button class="ib" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.200"/><circle cx="12" cy="12" r="2.200"/><circle cx="19" cy="12" r="2.200"/></svg></button>
-    <div class="mn" id="menu"><button id="refreshBtn"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></span><span data-f="ref"></span></button><button id="themeBtn"><span class="g"></span><span data-f="theme"></span></button><button id="langBtn"><span class="g"></span><span data-f="lang"></span></button><button id="ywBtn"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span data-i2="ywBtnT"></span><span data-i2="ywBtnS" hidden></span></button><button id="admBtn" style="display:none"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Admin Panel</span></button></div>
+    <div class="mn" id="menu"><button id="refreshBtn"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></span><span data-f="ref"></span></button><button id="sndBtn"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/></svg></span><span data-f="snd"></span></button><button id="themeBtn"><span class="g"></span><span data-f="theme"></span></button><button id="langBtn"><span class="g"></span><span data-f="lang"></span></button><button id="ywBtn"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><span data-i2="ywBtnT"></span><span data-i2="ywBtnS" hidden></span></button><button id="admBtn" style="display:none"><span class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Admin Panel</span></button></div>
     <span id="botTitle" hidden></span><span id="clkSeason" hidden></span><span id="allTime" hidden></span>
   </div>
 
@@ -758,6 +771,9 @@ html[data-skin="6"] .lv,html[data-skin="7"] .lv{color:#fff;background:#d92b45}ht
   <button class="x" data-close style="position:absolute;top:16px;right:16px" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="wrapin" id="profBody"></div>
 </div>
+
+<!-- ===== 🔊 সাউন্ড ===== -->
+<div class="sheet" id="sndSheet"><div class="grab"></div><div class="wrapin"><div class="sh-h"><b id="sndTtl"></b><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="sndBody"></div></div></div>
 
 <!-- ===== Admin Panel ===== -->
 <div class="sheet" id="admSheet">
@@ -929,8 +945,8 @@ function click(kind) {
 document.addEventListener('pointerdown', e => { if (e.target.closest('button,[data-u],.ticker,#meBox')) click(); }, true);
 function updSoundBtn() { $('soundBtn').innerHTML = SOUND ? IC.volOn : IC.volOff; }
 /* ⋯ মেনু */
-const MT = { en: { ref: 'Refresh', dark: 'Dark mode', light: 'Light mode', lang: 'বাংলা' }, bn: { ref: 'রিফ্রেশ', dark: 'ডার্ক মোড', light: 'লাইট মোড', lang: 'English' } };
-function menuTxt() { const m = MT[LANG] || MT.en, q = k => document.querySelector('[data-f=' + k + ']'); q('ref').textContent = m.ref; q('lang').textContent = m.lang; q('theme').textContent = document.documentElement.dataset.mode === 'light' ? m.dark : m.light; $('langBtn').firstElementChild.textContent = LANG === 'bn' ? 'EN' : 'বাং'; }
+const MT = { en: { snd: 'Change sound', ref: 'Refresh', dark: 'Dark mode', light: 'Light mode', lang: 'বাংলা' }, bn: { snd: 'সাউন্ড বদলান', ref: 'রিফ্রেশ', dark: 'ডার্ক মোড', light: 'লাইট মোড', lang: 'English' } };
+function menuTxt() { const m = MT[LANG] || MT.en, q = k => document.querySelector('[data-f=' + k + ']'); q('ref').textContent = m.ref; q('snd').textContent = m.snd; q('lang').textContent = m.lang; q('theme').textContent = document.documentElement.dataset.mode === 'light' ? m.dark : m.light; $('langBtn').firstElementChild.textContent = LANG === 'bn' ? 'EN' : 'বাং'; }
 document.addEventListener('click', e => { const m = $('menu'), b = e.target.closest('#menuBtn'); if (b) { m.classList.toggle('on'); haptic(); } else if (!e.target.closest('#refreshBtn')) m.classList.remove('on'); });
 /* ================= Telegram + mode ================= */
 let THEME = store.get('theme2', 'light');   // auto = Telegram এর মতো, dark / light = নিজে বাছাই
@@ -1106,11 +1122,11 @@ const GL = (() => {
   return {
     start(h) { this.stop(); el = h; cv = h.querySelector('canvas'); cx = cv.getContext('2d'); if (!pts) load(); ['l', 'd'].forEach(k => { if (!sph[k]) { sph[k] = new Image(); sph[k].src = art('sph' + k); } }); size(); last = 0; seen = true; if (window.IntersectionObserver) { io = new IntersectionObserver(l => seen = l[0].isIntersecting); io.observe(cv); } raf = requestAnimationFrame(frame); },
     stop() { cancelAnimationFrame(raf); raf = 0; if (io) io.disconnect(); io = null; el = null; pins = []; ev = []; },
-    hit(x) { const now = performance.now(); if (!raf || !el) return; const p = CPOS[x.c] || HUB, v = vec(...p), col = COL[ci++ % COL.length];
+    hit(x, nw) { const now = performance.now(); if (!raf || !el) return; const p = CPOS[x.c] || HUB, v = vec(...p), col = COL[ci++ % COL.length];
       if (ev.length > 7) ev.shift(); if (CPOS[x.c]) ev.push({ v, t: now, c: col }); else hubP = now;
       const d = wrap((p[0] - HUB[0]) * D2R); tgt = HUB[0] * D2R + Math.max(-.85, Math.min(.85, d * .5)); idleAt = now + 5200;
       let g = pins.find(q => q.k === x.k); if (!g) { if (pins.length > 3) { const o = pins.reduce((a, b) => a.at < b.at ? a : b); pins.splice(pins.indexOf(o), 1); o.el.animate([{ opacity: 1 }, { opacity: 0 }], 180).onfinish = () => o.el.remove(); } g = { k: x.k, el: document.createElement('div') }; el.querySelector('.tgs').appendChild(g.el); pins.push(g); }
-      g.v = v; g.c = col; g.at = now; g.w = 0; g.d = x; this.paint(g, true); },
+      g.v = v; g.c = col; g.at = now; g.w = 0; g.d = x; this.paint(g, nw); },
     paint(g, nw) { const x = g.d; g.el.className = 'gpin'; g.el.style.setProperty('--c', g.c); if (x.k && PROF_ON()) g.el.dataset.u = x.k; g.el.innerHTML = `<span class="pv${nw ? ' nw' : ''}">${avatarK(x.n, x.p, x.k)}${x.c ? flagTag(x.c) : ''}</span><span class="pt"><b>${esc(x.n)}</b><em>${totHtml(x.k)}</em></span>${nw ? '<i class="p1x" style="font-style:normal">+1</i>' : ''}`; }
   };
 })();
@@ -1135,14 +1151,99 @@ function flyTo(k, c) {
   const x1 = r.left + r.width / 2 - 22, y1 = r.top + r.height / 2 - 15, x0 = Math.random() < .5 ? -50 : innerWidth + 10, y0 = 40 + Math.random() * 120, mx = (x0 + x1) / 2, my = Math.min(y0, y1) - 40, P = []; for (let i = 0; i <= 14; i++) { const t = i / 14, q = 1 - t; P.push({ transform: `translate(${q * q * x0 + 2 * q * t * mx + t * t * x1}px,${q * q * y0 + 2 * q * t * my + t * t * y1}px) rotate(${(x0 < 0 ? -1 : 1) * 22 * q}deg) scale(${1.15 - .5 * t})`, opacity: t > .92 ? 0 : 1 }); }
   f.animate(P, { duration: 620, easing: 'cubic-bezier(.35,.1,.4,1)' }).onfinish = () => f.remove(); setTimeout(() => f.remove(), 900);
 }
+/* ================= 🔊 ১৬টা সাউন্ড (ফোনের ভেতরেই তৈরি হয়, কোনো ফাইল লাগে না) ================= */
+const SN = [['Classic', 'ক্লাসিক'], ['Coin', 'কয়েন'], ['Bubble', 'বুদবুদ'], ['Bell', 'ঘণ্টা'], ['Marimba', 'মারিম্বা'], ['Crystal', 'ক্রিস্টাল'], ['Message', 'মেসেজ'], ['Level up', 'লেভেল আপ'], ['Laser', 'লেজার'], ['Drum', 'ড্রাম'], ['Cash', 'ক্যাশ'], ['Water drop', 'পানির ফোঁটা'], ['Harp', 'হার্প'], ['Radar', 'রাডার'], ['Swoosh', 'সুইশ'], ['Win', 'বিজয়']];
+let SND = Math.max(0, Math.min(SN.length - 1, +store.get('snd', '1') || 0)), SVOL = Math.max(1, Math.min(3, +store.get('svol', '2') || 2)), SWHO = store.get('swho', 'all') === 'top' ? 'top' : 'all', sBus = null, sNoise = null, sLast = 0;
+function actxOn() { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; actx = actx || new AC(); if (actx.state === 'suspended') actx.resume(); if (!sBus) { sBus = actx.createDynamicsCompressor(); sBus.threshold.value = -14; sBus.ratio.value = 6; sBus.connect(actx.destination); } return actx; }
+/* একটা সুর: f শুরু, f2 শেষ, d কতক্ষণ, g জোর, w ধরন */
+function tone(out, t, f, d, g, w = 'sine', f2 = 0, a = .004) { const o = actx.createOscillator(), v = actx.createGain(); o.type = w; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * .8); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + a); v.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(v); v.connect(out); o.start(t); o.stop(t + d + .03); }
+function hiss(out, t, d, g, f, f2, q = 1, type = 'bandpass') { if (!sNoise) { sNoise = actx.createBuffer(1, actx.sampleRate * .6 | 0, actx.sampleRate); const b = sNoise.getChannelData(0); for (let i = 0; i < b.length; i++) b[i] = Math.random() * 2 - 1; } const s = actx.createBufferSource(), v = actx.createGain(), l = actx.createBiquadFilter(); s.buffer = sNoise; l.type = type; l.Q.value = q; l.frequency.setValueAtTime(f, t); l.frequency.exponentialRampToValueAtTime(f2, t + d); v.gain.setValueAtTime(.0001, t); v.gain.exponentialRampToValueAtTime(g, t + d * .3); v.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(l); l.connect(v); v.connect(out); s.start(t); s.stop(t + d + .02); }
+const bellT = (o, t, f, d, g) => [[1, 1], [2.01, .5], [2.99, .28], [4.2, .14]].forEach(([m, k]) => tone(o, t, f * m, d / Math.sqrt(m), g * k));
+const SPLAY = [
+  (o, t) => { tone(o, t, 880, .14, .3, 'sine', 1180); tone(o, t + .08, 1320, .2, .2); },
+  (o, t) => { tone(o, t, 988, .09, .16, 'square'); tone(o, t + .075, 1319, .42, .16, 'square'); tone(o, t + .075, 2637, .3, .06); },
+  (o, t) => { tone(o, t, 260, .11, .5, 'sine', 900); tone(o, t + .09, 420, .1, .35, 'sine', 1300); },
+  (o, t) => bellT(o, t, 1046, 1.1, .26),
+  (o, t) => [523, 784].forEach((f, i) => { tone(o, t + i * .1, f, .38, .42); tone(o, t + i * .1, f * 3.93, .09, .14); }),
+  (o, t) => [2093, 2637, 3136, 4186].forEach((f, i) => tone(o, t + i * .05, f, .55, .11)),
+  (o, t) => { tone(o, t, 784, .16, .3, 'triangle'); tone(o, t + .13, 1175, .34, .32, 'triangle'); },
+  (o, t) => [523, 659, 784, 1047, 1319].forEach((f, i) => tone(o, t + i * .065, f, i === 4 ? .4 : .13, .2, 'triangle')),
+  (o, t) => { tone(o, t, 1900, .22, .14, 'sawtooth', 210); tone(o, t, 950, .22, .14, 'square', 105); },
+  (o, t) => { tone(o, t, 170, .3, .8, 'sine', 48); hiss(o, t, .09, .3, 2600, 1200, .7); tone(o, t + .16, 210, .26, .6, 'sine', 60); },
+  (o, t) => { hiss(o, t, .06, .3, 6000, 5000, 2); hiss(o, t + .08, .06, .3, 6500, 5000, 2); bellT(o, t + .15, 1568, .8, .24); },
+  (o, t) => { tone(o, t, 1500, .07, .3, 'sine', 700); tone(o, t + .06, 520, .22, .42, 'sine', 1250); },
+  (o, t) => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => { tone(o, t + i * .05, f, .8 - i * .06, .15, 'triangle'); }),
+  (o, t) => { tone(o, t, 1245, .7, .34, 'sine', 1200, .01); tone(o, t + .28, 1245, .6, .1, 'sine', 1200, .01); },
+  (o, t) => { hiss(o, t, .32, .55, 500, 5200, 1.2); tone(o, t + .22, 1568, .28, .16); },
+  (o, t) => { [[523, 0], [523, .1], [523, .2], [784, .3]].forEach(([f, d], i) => { tone(o, t + d, f, i === 3 ? .55 : .09, .15, 'square'); tone(o, t + d, f * 1.26, i === 3 ? .55 : .09, .1, 'triangle'); }); }];
+const SGN = [2.4, 2, 2.1, 1.1, 1.15, 1.6, 1.6, 1.7, 3.2, 1.3, 1.1, 1.8, 1.1, 1.3, 2.6, 1.4];   // সব সাউন্ড সমান জোরে
+function playSnd(i, k = 1, force) { if (!force && (!SOUND || !actx || actx.state !== 'running' || document.hidden || Date.now() - sLast < 150)) return; try { if (!actxOn()) return; sLast = Date.now(); const v = actx.createGain(); v.gain.value = [0, .3, .62, 1.1][SVOL] * k * SGN[i]; v.connect(sBus); SPLAY[i](v, actx.currentTime + .012); setTimeout(() => v.disconnect(), 2200); } catch (e) {} }
+const ST = { en: { ttl: 'OTP sound', on: 'Sound', vol: 'Volume', v: ['Low', 'Medium', 'High'], who: 'Play for', w: ['Every OTP', 'Top 10 only'], note: 'Tap a sound to hear it. It is saved on your phone.' }, bn: { ttl: 'OTP এর সাউন্ড', on: 'সাউন্ড', vol: 'আওয়াজ', v: ['কম', 'মাঝারি', 'বেশি'], who: 'কখন বাজবে', w: ['সব OTP তে', 'শুধু Top 10'], note: 'যেটায় চাপবেন সেটা বাজবে আর আপনার ফোনে সেভ থাকবে।' } };
+function drawSnd() {
+  const m = ST[LANG] || ST.en; $('sndTtl').textContent = m.ttl;
+  $('sndBody').innerHTML = `<div class="sn-r"><b>${m.on}</b><button class="tg${SOUND ? ' on' : ''}" data-son aria-label="${m.on}"></button></div>
+    <div class="sn-r"><b>${m.vol}</b><div class="seg">${m.v.map((x, i) => `<button data-sv="${i + 1}" class="${SVOL === i + 1 ? 'on' : ''}">${x}</button>`).join('')}</div></div>
+    <div class="sn-r"><b>${m.who}</b><div class="seg">${m.w.map((x, i) => `<button data-sw="${i ? 'top' : 'all'}" class="${SWHO === (i ? 'top' : 'all') ? 'on' : ''}">${x}</button>`).join('')}</div></div>
+    <div class="sn-g">${SN.map((x, i) => `<button data-sn="${i}" class="${i === SND ? 'on' : ''}"><span class="eq"><i></i><i></i><i></i><i></i></span><b>${LANG === 'bn' ? x[1] : x[0]}</b><u>✓</u></button>`).join('')}</div><p class="sn-n">${m.note}</p>`;
+}
+$('sndBtn').onclick = () => { haptic(); drawSnd(); openSheet('sndSheet'); };
+$('sndSheet').addEventListener('click', e => {
+  const q = s => e.target.closest(s); let b;
+  if (q('[data-son]')) { SOUND = !SOUND; store.set('sound', SOUND ? '1' : '0'); updSoundBtn(); drawSnd(); if (SOUND) playSnd(SND, 1, true); }
+  else if (b = q('[data-sv]')) { SVOL = +b.dataset.sv; store.set('svol', SVOL); drawSnd(); playSnd(SND, 1, true); }
+  else if (b = q('[data-sw]')) { SWHO = b.dataset.sw; store.set('swho', SWHO); drawSnd(); }
+  else if (b = q('[data-sn]')) { SND = +b.dataset.sn; store.set('snd', SND); if (!SOUND) { SOUND = true; store.set('sound', '1'); updSoundBtn(); } drawSnd(); playSnd(SND, 1, true); const n = $('sndBody').querySelector('[data-sn].on'); n.classList.add('sn-pl'); setTimeout(() => n.classList.remove('sn-pl'), 900); }
+  else return; haptic();
+});
+
+/* ================= ✉️ Top 10 এর কেউ OTP পেলে খাম উড়ে তার কাছে যায় (সব ডিজাইনে) ================= */
+const rankOf = k => { const r = data && data.ranks && data.ranks[k], u = r ? null : (data && data.top || []).find(q => q.k === k); return r ? r[0] : u ? u.r : 0; };
+const seat = k => { const s = `[data-k="${CSS.escape(k)}"]`; return document.querySelector('#podBox .cA' + s) || document.querySelector('.rk-row' + s); };
+const seatPic = e => e.querySelector('.pn5,.hd6,.av') || e;
+const dockTop = () => $('meBox').classList.contains('on') ? $('meBox').getBoundingClientRect().top : innerHeight;
+const inView = r => r.top > 4 && r.bottom < dockTop() + 6;
+let nFly = 0;
+function topHit(x) {
+  const e = seat(x.k); if (!e) { playSnd(SND, 1); return; }
+  const rk = rankOf(x.k), see = inView(seatPic(e).getBoundingClientRect()); if (!see) topPill(x, rk);
+  if (!see || calmM || nFly > 4 || document.querySelector('.sheet.on')) { if (see) impact(x, e); else playSnd(SND, 1); return; }
+  const src = DES === 1 ? document.querySelector(`.gpin[data-u="${CSS.escape(x.k)}"] .pv`) : $('tickV').querySelector(`[data-t="${CSS.escape(liveKey(x))}"] .rg`), s = src && src.getBoundingClientRect(), t = seatPic(e).getBoundingClientRect();
+  const ok = s && s.width && s.bottom > 0 && s.top < innerHeight, x1 = t.left + t.width / 2, y1 = t.top + t.height / 2, x0 = ok ? s.left + s.width / 2 : x1 > innerWidth / 2 ? -40 : innerWidth + 40, y0 = ok ? s.top + s.height / 2 : 90;
+  const side = x0 < x1 ? -1 : 1, bow = Math.min(150, 60 + Math.hypot(x1 - x0, y1 - y0) * .35), mx = Math.max(30, Math.min(innerWidth - 30, (x0 + x1) / 2 - side * (Math.abs(x1 - x0) < 90 ? bow : 0))), my = Math.min(y0, y1) - (Math.abs(y1 - y0) < 160 ? bow : bow * .3);
+  const path = (w, h, s0, s1, op) => { const P = []; for (let i = 0; i <= 18; i++) { const a = i / 18, q = 1 - a, X = q * q * x0 + 2 * q * a * mx + a * a * x1, Y = q * q * y0 + 2 * q * a * my + a * a * y1, sc = s0 + (s1 - s0) * a + Math.sin(Math.PI * a) * .28; P.push({ transform: `translate(${(X - w / 2).toFixed(1)}px,${(Y - h / 2).toFixed(1)}px) rotate(${(side * 16 * Math.sin(Math.PI * a * 2)).toFixed(1)}deg) scale(${sc.toFixed(2)})`, opacity: i ? op : 0 }); } return P; };
+  const T = { duration: 720, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' }, box = document.createElement('div'); box.className = 'fxl'; nFly++;
+  for (let i = 5; i > 0; i--) { const d = document.createElement('i'); d.className = 'tr'; box.appendChild(d); d.animate(path(12, 12, 1.1 - i * .12, .5, .75 - i * .11), { ...T, delay: 26 * i }); }
+  const f = document.createElement('div'); f.className = 'mail'; f.innerHTML = `<svg viewBox="0 0 56 40"><rect x="1" y="1" width="54" height="38" rx="7" fill="#fff"/><path d="M2 36 21 19M54 36 35 19" stroke="#cfd9ea" stroke-width="2" fill="none"/><path d="M3 4.500Q5 2 8 2H48Q51 2 53 4.500L31.500 22Q28 24.800 24.500 22Z" fill="var(--mc)"/></svg>${x.c ? flagTag(x.c) : ''}${x.s ? appTag(appKey(x.s), x.s) : ''}`; f.style.setProperty('--mc', (APPS[appKey(x.s)] || ['#2f6bf2'])[0]); box.appendChild(f); document.body.appendChild(box);
+  let done = false; const end = () => { if (done) return; done = true; nFly--; box.remove(); const n = seat(x.k); if (n) impact(x, n); }; f.animate(path(56, 40, .45, .62, 1), T).onfinish = end; setTimeout(end, 950);
+}
+/* খাম পৌঁছালে: রিং, আলোর কণা, +1 */
+function impact(x, e) {
+  playSnd(SND, 1); if (isMe({ k: x.k })) haptic('medium'); if (document.querySelector('.sheet.on')) return;
+  const pic = seatPic(e), p = pic.getBoundingClientRect(), row = e.matches('.rk-row,.l6'), r = row ? e.getBoundingClientRect() : p; if (!p.width) return;
+  const b = document.createElement('div'); b.className = 'fxl ab'; const Y = scrollY, cx = p.left + p.width / 2, cy = p.top + p.height / 2 + Y, c = (APPS[appKey(x.s)] || ['#12b06f'])[0], col = c === '#111111' ? '#fe2c55' : c;
+  b.style.setProperty('--fc', col); const rad = row ? getComputedStyle(e).borderRadius : '50%', g = row ? 0 : 4;
+  b.innerHTML = `<i class="gl${row ? ' ln' : ''}" style="left:${r.left - g}px;top:${r.top + Y - g}px;width:${r.width + g * 2}px;height:${r.height + g * 2}px;border-radius:${rad}"></i><i class="rp" style="left:${cx}px;top:${cy}px"></i><i class="rp b" style="left:${cx}px;top:${cy}px"></i>`
+    + `<span class="pop" style="left:${row ? r.right - 84 : Math.max(4, Math.min(innerWidth - 72, cx - 30))}px;top:${row ? r.top + Y - 13 : Math.max(4, p.top + Y - 24)}px">+1${x.c ? flagTag(x.c) : ''}</span>`;
+  for (let i = 0; i < 10; i++) { const s = document.createElement('i'), a = i / 10 * 6.283 + Math.random() * .5, d = p.width * .5 + 16 + Math.random() * 20; s.className = 'sp'; s.style.cssText = `left:${cx}px;top:${cy}px;background:${[col, '#ffc531', '#fff'][i % 3]}`; b.appendChild(s); if (!calmM) s.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${(Math.cos(a) * d).toFixed(0)}px),calc(-50% + ${(Math.sin(a) * d).toFixed(0)}px)) scale(.2)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'both' }); }
+  document.body.appendChild(b); setTimeout(() => b.remove(), 1500);
+  if (!calmM) { (row ? e : pic).animate([{ scale: 1 }, { scale: row ? 1.03 : 1.16 }, { scale: row ? .995 : .97 }, { scale: 1 }], { duration: 480, easing: 'ease-out' }); if (e.matches('.l6')) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); setTimeout(() => e.classList.remove('hit'), 850); } }
+}
+/* যে পেয়েছে সে পর্দার বাইরে থাকলে নিচে ছোট খবর, চাপলে তার কাছে যায় */
+let pillT = 0;
+function topPill(x, rk) {
+  let p = $('topPill'); if (!p) { p = document.createElement('button'); p.id = 'topPill'; p.className = 'tpill'; document.body.appendChild(p); p.onclick = () => { const e = seat(p.dataset.q); p.classList.remove('on'); if (e) { const r = seatPic(e).getBoundingClientRect(); scrollTo({ top: scrollY + r.top - innerHeight * .4, behavior: 'smooth' }); } }; }
+  p.dataset.q = x.k; p.style.bottom = innerHeight - dockTop() + 10 + 'px'; p.innerHTML = `${avatarK(x.n, x.p, x.k)}<b>#${rk}</b><span>${esc(x.n)}</span>${x.c ? flagTag(x.c) : ''}<em>+1</em>`; p.classList.remove('on'); void p.offsetWidth; p.classList.add('on'); clearTimeout(pillT); pillT = setTimeout(() => p.classList.remove('on'), 2600);
+}
 /* একটা নতুন OTP এলে ডিজাইনের নড়াচড়া */
-function heroHit(x) {
-  if (DES === 1) GL.hit(x); else if (DES === 2 || DES === 5 || DES === 7) flyTo(x.k, x.c); else if (DES === 3) wave(['#ffe08a', '#fff', '#ffb3d9'][Math.random() * 3 | 0]); else if (DES === 4 && x.c) mapHit(x);
-  const sel = `[data-k="${CSS.escape(x.k)}"]`, el = document.querySelector('.hero .cA' + sel) || document.querySelector('.rk-row' + sel); if (el && DES) setTimeout(() => { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 850); }, DES === 2 || DES === 5 || DES === 7 ? 540 : 0);
+function heroHit(x, old) {      // old = পেজ খোলার সময়ের পুরোনো OTP: শুধু ম্যাপে দেখায়, +1 বা সাউন্ড না
+  const rk = rankOf(x.k), t10 = !old && rk > 0 && rk <= 10;
+  if (DES === 1) GL.hit(x, !old); else if (DES === 3) wave(['#ffe08a', '#fff', '#ffb3d9'][Math.random() * 3 | 0]); else if (DES === 4 && x.c) mapHit(x);
+  if (old) return;
+  if (t10) setTimeout(() => topHit(x), DES === 1 ? 420 : 260); else { if (SWHO === 'all') playSnd(SND, .55); if (DES === 2) flyTo(x.k, x.c); }
 }
 
 /* ================= 🔴 লাইভ OTP: স্টোরির মতো গোল ছবি, নতুন এলে সাথে সাথে সামনে ================= */
-let tickSig = '', livePoll = null, idleTimer = null, srvSkew = 0, srcSrv = false; const LQ = [], LSEEN = new Set(), LSHOW = innerWidth < 350 ? 4 : 5; let lPlay = 0, lastHit = 0, sndAt = 0;
+let tickSig = '', livePoll = null, idleTimer = null, srvSkew = 0, srcSrv = false; const LQ = [], LSEEN = new Set(), LSHOW = innerWidth < 350 ? 4 : 5; let lPlay = 0, lastHit = 0;
 const liveKey = x => x.id || (x.k + '|' + x.t + '|' + (x.s || ''));
 /* মেম্বারের মোট OTP (যে ট্যাব খোলা সেটার) */
 const totOf = k => { const r = data && data.ranks && data.ranks[k], u = r ? null : (data && data.top || []).find(q => q.k === k); return Math.max(1, r ? r[1] : u ? u.o : 1); };
@@ -1159,7 +1260,7 @@ function renderTicker(live, srv) {
   if (!tickSig || (srv && !srcSrv)) {      // প্রথমবার: শেষ ৪ জন
     if (srv) srcSrv = true; tickSig = '1'; l.forEach(x => LSEEN.add(liveKey(x))); const v = $('tickV'); v.innerHTML = ''; l.slice(0, LSHOW).forEach(x => v.appendChild(lcNode(x))); T.classList.add('on');
     const age = now - l[0].t; lastHit = age < 25 ? Date.now() : 0; liveHead(age > 25); if (age <= 25) armIdle(25000 - Math.max(0, age) * 1000);
-    if (srv) l.slice(0, 4).reverse().forEach((x, i) => setTimeout(() => heroHit(x), 700 + i * 650)); return;
+    if (srv) l.slice(0, 4).reverse().forEach((x, i) => setTimeout(() => heroHit(x, true), 700 + i * 650)); return;
   }
   const nw = l.filter(x => !LSEEN.has(liveKey(x))).reverse(); if (!nw.length) { l.slice(0, LSHOW).forEach(x => { if (!x.c) return; const e = $('tickV').querySelector(`[data-t="${CSS.escape(liveKey(x))}"]`); if (e && !e.querySelector('.fl') && !e.classList.contains('c')) { e.classList.add('c'); e.innerHTML = lcHTML(x); } }); return; }
   nw.forEach(x => { LSEEN.add(liveKey(x)); LQ.push(x); }); while (LQ.length > 12) LQ.shift(); if (LSEEN.size > 600) { const a = [...LSEEN].slice(-200); LSEEN.clear(); a.forEach(k => LSEEN.add(k)); }
@@ -1169,7 +1270,7 @@ function playLive() {
   const x = LQ.shift(); if (!x) { lPlay = 0; return; }
   const v = $('tickV'), old = [...v.children], pos = old.map(e => e.getBoundingClientRect()), e = lcNode(x, true); v.insertBefore(e, v.firstChild); while (v.children.length > LSHOW) v.lastElementChild.remove();
   if (!calmM) { old.forEach((o, i) => { if (!o.isConnected) return; const r = o.getBoundingClientRect(); o.animate([{ transform: `translate(${pos[i].left - r.left}px,${pos[i].top - r.top}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }); }); e.animate([{ transform: 'translateX(-70%) scale(.5)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 240, easing: 'cubic-bezier(.2,1.2,.3,1)' }); }
-  liveHead(false); armIdle(25000); heroHit(x); if (actx && actx.state === 'running' && Date.now() - sndAt > 380) { sndAt = Date.now(); click('live'); }
+  liveHead(false); armIdle(25000); heroHit(x);
   lPlay = setTimeout(playLive, Math.max(200, Math.min(620, 1500 / (LQ.length + 1))));
 }
 /* সার্ভার থেকে সরাসরি: OTP আসতে থাকলে ১.৫ সেকেন্ড পর পর, চুপ থাকলে ৩ সেকেন্ড */
@@ -1319,7 +1420,7 @@ const SPK = [0, 7, 4, 4].map(n => Array.from({ length: n }, (_, i) => `<i class=
 let podSig = '';
 function place(u, r, prize) {
   const on = u && PROF_ON(), fn = FNO(), LUX = luxOf(fn), sp = c => `<img class="${c}" src="${LUX[r + 's']}" alt="" draggable="false">`;
-  return `<div class="cA p${r}${u ? '' : ' ghost'}"${on ? ` data-u="${esc(u.k)}" role="button"` : ''}><div class="fr"><div class="bx"><i class="hl"></i>${fn === 3 ? '' : sp('s1')}${u ? avatar(u.n, u.p) : '<div class="av">?</div>'}${fn === 3 ? sp('s1') + sp('s2') : ''}<img src="${LUX[r + 'b']}" alt="" draggable="false"><i class="sw"></i>${SPK[r]}<b class="no">${r}</b></div></div>
+  return `<div class="cA p${r}${u ? '' : ' ghost'}"${u ? ` data-k="${esc(u.k)}"` : ''}${on ? ` data-u="${esc(u.k)}" role="button"` : ''}><div class="fr"><div class="bx"><i class="hl"></i>${fn === 3 ? '' : sp('s1')}${u ? avatar(u.n, u.p) : '<div class="av">?</div>'}${fn === 3 ? sp('s1') + sp('s2') : ''}<img src="${LUX[r + 'b']}" alt="" draggable="false"><i class="sw"></i>${SPK[r]}<b class="no">${r}</b></div></div>
     <div class="n">${u ? esc(u.n) + youTag(u) : '—'}</div>${u ? otpHtml(u, u.k) : '<span class="otp">0 <small>OTP</small></span>'}${prize ? `<span class="pz">${LANG === 'bn' ? 'প্রাইজ' : 'Prize'} ${esc(prize)}</span>` : ''}</div>`;
 }
 const podiumHtml = (top, prizes) => `<div class="pod f${FNO()}">${place(top[1], 2, prizes[1])}${place(top[0], 1, prizes[0])}${place(top[2], 3, prizes[2])}</div>`;
@@ -1475,7 +1576,7 @@ function showPeriod(p, quiet) {
   tick(); if (!quiet) { haptic(); load(false, true); }
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { if (b.dataset.p !== PERIOD) showPeriod(b.dataset.p); });
-$('soundBtn').onclick = () => { SOUND = !SOUND; store.set('sound', SOUND ? '1' : '0'); updSoundBtn(); if (SOUND) click('ok'); haptic(); };
+$('soundBtn').onclick = () => { SOUND = !SOUND; store.set('sound', SOUND ? '1' : '0'); updSoundBtn(); if (SOUND) playSnd(SND, 1, true); haptic(); };
 
 /* ================= Sheets ================= */
 function openSheet(id) {
