@@ -800,6 +800,7 @@ html{--stg:#0d1d52}html[data-skin="2"]{--stg:#07443e}html[data-skin="3"]{--stg:#
 .ticker.q30>.l30{height:46px;gap:9px;padding:0 10px}.ticker.q30 .l30 .rd{width:28px;height:28px}.ticker.q30 .l30 .rd svg{width:15px;height:15px}.ticker.q30 .l30 b{font-size:13.8px}.ticker.q30 .l30 small{display:none}
 .lx{height:32px}.lx b.nm{max-width:66px}@media(max-width:424px){.lx u{display:none}}@media(max-width:379px){.lx b.nm{max-width:56px}}@media(max-width:345px){.lx .rg,.lx .rg .av{width:24px;height:24px}.lx .rg .av{--sz:24px}.lx b.nm{max-width:48px}.lx{gap:4px;padding-right:6px}}
 .lx .al{position:relative;overflow:hidden}.lx .al.lg{background:#fff}.lx .al img{position:absolute;inset:0;width:100%;height:100%}.lx>*{flex:none}.lo-r .al.lg{background:#fff}
+.lx.pr{box-shadow:0 0 0 3px #ffd257,0 9px 20px -8px rgba(0,0,0,.7)}.lo-r{transition:transform .12s}.lo-r:active{transform:scale(.98)}.lo-r::after{content:"";flex:none;width:8px;height:8px;margin-left:-2px;border:solid var(--sub);border-width:2.2px 2.2px 0 0;transform:rotate(45deg);opacity:.7}
 </style>
 </head>
 <body>
@@ -1424,7 +1425,7 @@ const ringOf = s => { const k = appKey(s), c = BAR[k] || (APPS[k] ? APPS[k][0] :
 const lcTot = k => { const v = fmt(totOf(k)); return `<i data-tot="${esc(k)}">${v}</i>${v.length > (innerWidth < 380 ? 2 : 5) ? "" : " OTP"}`; };
 const lcName = x => { if (!x.c) return ''; if (LANG !== 'bn' && x.cn) return x.cn; try { return new Intl.DisplayNames([LANG === 'bn' ? 'bn' : 'en'], { type: 'region' }).of(x.c.toUpperCase()); } catch (e) { return x.cn || ''; } };
 const lcHTML = x => `<div class="rg">${avatarK(x.n, x.p, x.k)}</div><b class="nm">${esc(x.n)}</b>${x.c ? flagTag(x.c) : ''}${x.s ? appTag(appKey(x.s), x.s) : ''}<u>+1</u>`;
-function lcNode(x, fresh) { const e = document.createElement('div'); e.className = 'lx' + (fresh ? ' new' : ''); if (fresh) setTimeout(() => e.classList.remove('new'), 1700); e.dataset.t = liveKey(x); e.innerHTML = lcHTML(x); return e; }
+function lcNode(x, fresh) { const e = document.createElement('div'); e.className = 'lx' + (fresh ? ' new' : ''); if (fresh) setTimeout(() => e.classList.remove('new'), 1700); e.dataset.t = liveKey(x); if (x.k) e.dataset.pu = x.k; e.innerHTML = lcHTML(x); return e; }
 let QUIET = false, liveOk = 0;
 const L30 = '<span class="rd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v11H9l-5 4Z"/><path d="M9.500 11.500h.01M12 11.500h.01M14.500 11.500h.01" stroke-width="2.600"/></svg></span><span><b></b><small></small></span>';
 function quiet30() {      // 🔕 শেষ ৩০ সেকেন্ডে কোনো OTP না এলে (সার্ভার থেকে উত্তর আসছে নিশ্চিত হলে তবেই)
@@ -1477,8 +1478,15 @@ function drawLast() {
   $('loBody').innerHTML = LAST.length ? LAST.map(x => `<div class="lo-r${f && !f.has(liveKey(x)) ? ' nw' : ''}"${x.k && PROF_ON() ? ` data-u="${esc(x.k)}"` : ''}>${avatarK(x.n, x.p, x.k)}<div class="m"><b class="n">${esc(x.n)}</b><div class="s">${x.c ? flagTag(x.c) + `<span>${esc(lcName(x))}</span>` : `<span>${esc(x.s || 'OTP')}</span>`}</div></div><div class="e">${x.s ? appTag(appKey(x.s), x.s) : ''}<span data-lt="${x.t}">${loAgo(x)}</span></div></div>`).join('') : `<div class="empty"><h3>${t('q30')}</h3></div>`;
   loSeen = new Set(LAST.map(liveKey));
 }
-function openLast() { haptic(); loSeen = null; drawLast(); openSheet('loSheet'); clearInterval(loT); loT = setInterval(() => { if (!$('loSheet').classList.contains('on')) { clearInterval(loT); return; } document.querySelectorAll('[data-lt]').forEach(e => { e.textContent = loAgo({ t: +e.dataset.lt }); }); }, 1000); }
-document.addEventListener('click', e => { if (e.target.closest('[data-lo],.l30,.lv')) openLast(); });
+function openLast(back) { if (back !== true) haptic(); loSeen = null; drawLast(); openSheet('loSheet'); clearInterval(loT); loT = setInterval(() => { if (!$('loSheet').classList.contains('on')) { clearInterval(loT); return; } document.querySelectorAll('[data-lt]').forEach(e => { e.textContent = loAgo({ t: +e.dataset.lt }); }); }, 1000); }
+/* 👤 লাইভ বক্সে কারো উপর চাপ → তার প্রোফাইল (সে নড়তে থাকলেও ঠিক তাকেই ধরে) · ফাঁকা জায়গা বা "শেষ OTP গুলো" → তালিকা */
+let hitU = null, BACKLO = false;
+const chipAt = (x, y) => { let b = null, bd = 1e9; document.querySelectorAll('#tickV .lx[data-pu]').forEach(e => { const q = e.getBoundingClientRect(); if (x < q.left - 9 || x > q.right + 9 || y < q.top - 9 || y > q.bottom + 9) return; const d = Math.abs(x - q.left - q.width / 2); if (d < bd) { bd = d; b = e; } }); return b; };
+$('tickV').addEventListener('pointerdown', e => { const c = PROF_ON() && !QUIET ? chipAt(e.clientX, e.clientY) : null; hitU = c ? c.dataset.pu : null; if (c) { c.classList.add('pr'); setTimeout(() => c.classList.remove('pr'), 450); } });
+document.addEventListener('click', e => { if (e.target.closest('#tickV') && hitU) { const k = hitU; hitU = null; BACKLO = false; openProfile(k); return; } if (e.target.closest('[data-lo],.l30,.lv')) openLast(); });
+$('loBody').addEventListener('click', e => { if (e.target.closest('[data-u]')) BACKLO = true; }, true);
+/* তালিকা থেকে প্রোফাইলে গেলে, বন্ধ করলে আবার তালিকায় ফেরে */
+const closeSh = () => { if (BACKLO && $('profSheet').classList.contains('on')) { BACKLO = false; openLast(true); } else { BACKLO = false; openSheet(null); } };
 function playLive() {
   const x = LQ.shift(); if (!x) { lPlay = 0; return; }
   slotIn(lcNode(x, true));
@@ -1551,7 +1559,7 @@ let PREQ = null;
 async function openProfile(k) {
   if (!k || (data && data.profile_on === false)) return;
   haptic('medium'); openSheet('profSheet');
-  const b = $('profBody'), fromList = (data && data.top || []).find(u => u.k === k), rk = data && data.ranks ? data.ranks[k] : null;
+  const b = $('profBody'), fromList = (data && data.top || []).find(u => u.k === k) || LAST.find(u => u.k === k), rk = data && data.ranks ? data.ranks[k] : null;
   b.innerHTML = `<div class="pf-h"><div class="ring">${avatar(fromList ? fromList.n : '?', fromList ? fromList.p : '')}</div><div style="min-width:0"><div class="pf-nm">${esc(fromList ? fromList.n : '…')}</div><div class="pf-id">${t('loading')}</div></div></div>
     <div class="sk pf-sk"></div><div class="sk pf-sk"></div><div class="sk pf-sk" style="height:200px"></div>`;
   let j;
@@ -1799,9 +1807,9 @@ function openSheet(id) {
   $('scrim').classList.toggle('on', !!id);
   try { tg.BackButton && (id ? tg.BackButton.show() : tg.BackButton.hide()); } catch (e) {}
 }
-$('scrim').onclick = () => openSheet(null);
-document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => openSheet(null));
-try { tg.BackButton && tg.BackButton.onClick(() => openSheet(null)); } catch (e) {}
+$('scrim').onclick = () => { BACKLO = false; openSheet(null); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = closeSh);
+try { tg.BackButton && tg.BackButton.onClick(closeSh); } catch (e) {}
 
 /* ================= Admin panel ================= */
 /* ================= ⚙️ সেটিং + থিম বাছাই (মেম্বার নিজের) ================= */
